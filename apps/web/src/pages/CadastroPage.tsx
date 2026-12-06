@@ -10,7 +10,7 @@ import {
 } from "@ederson-agencia/shared";
 import { CadastroMediaSlot } from "../components/cadastro/CadastroMediaSlot";
 import { BrandLogo } from "../components/brand/BrandLogo";
-import { streamEmbedUrl } from "../components/portal/funnel-ui";
+import { isDirectVideoUrl, safeExternalVideoUrl } from "../lib/direct-video";
 import { apiGet, apiPost, type LoginResponse } from "../api";
 import { useAuthStore } from "../stores/authStore";
 import "../styles/cadastro-page.css";
@@ -336,10 +336,8 @@ export function CadastroPage() {
       .catch(() => setPublishedLive(null));
   }, []);
 
-  const videoEmbed = useMemo(() => {
-    const url = publishedLive?.replayUrl || publishedLive?.streamUrl || "";
-    return url ? streamEmbedUrl(url) : null;
-  }, [publishedLive?.replayUrl, publishedLive?.streamUrl]);
+  const videoSource = publishedLive?.replayUrl || publishedLive?.streamUrl || "";
+  const externalVideoUrl = safeExternalVideoUrl(videoSource);
 
   const dateLine = useMemo(() => {
     if (!publishedLive?.scheduledAt) return copy.urgency.dates;
@@ -421,13 +419,14 @@ export function CadastroPage() {
       <main className="landing-container space-y-10 py-8 sm:py-10">
         <section className="cadastro-vsl-block space-y-4" aria-label="Vídeo de apresentação">
           <div className="cadastro-vsl">
-            {videoEmbed ? (
-              <iframe
-                title={publishedLive?.title ?? copy.video.fallbackTitle}
-                src={`${videoEmbed}?rel=0`}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
+            {isDirectVideoUrl(videoSource) ? (
+              <video src={videoSource} controls playsInline preload="metadata" aria-label={publishedLive?.title ?? copy.video.fallbackTitle} />
+            ) : externalVideoUrl ? (
+              <div className="flex h-full items-center justify-center p-6">
+                <a href={externalVideoUrl} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex">
+                  Assistir ao vídeo na plataforma
+                </a>
+              </div>
             ) : (
               <CadastroMediaSlot slot={{ ...copy.images.vslPoster, variant: "video" }} />
             )}

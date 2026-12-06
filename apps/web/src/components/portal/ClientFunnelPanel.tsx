@@ -20,6 +20,7 @@ import {
 } from "@ederson-agencia/shared";
 import { ApiError, apiGet, apiPost } from "../../api";
 import { useAgencySession } from "../../stores/authStore";
+import { isDirectVideoUrl, safeExternalVideoUrl } from "../../lib/direct-video";
 import { ClientDeliveryProgress } from "./ClientDeliveryProgress";
 import { ClientNotificationsBanner } from "./ClientNotificationsBanner";
 import {
@@ -27,7 +28,7 @@ import {
   createInitialPartyDetails
 } from "./ClientFunnelContractPartyForm";
 import { ClientFunnelContractPreview } from "./ClientFunnelContractPreview";
-import { ClientFunnelStepper, funnelStepIndex, FunnelStepPanel, streamEmbedUrl } from "./funnel-ui";
+import { ClientFunnelStepper, funnelStepIndex, FunnelStepPanel } from "./funnel-ui";
 
 type ContractSummary = {
   tierLabel: string;
@@ -440,10 +441,8 @@ export function ClientFunnelPanel({
   const currentIdx = funnelStepIndex(currentStep);
   const stepEyebrow = (n: number) => `Etapa ${n} de ${AGENCY_FUNNEL_COPY.steps.length}`;
 
-  const liveEmbed =
-    funnelConfig.live?.streamUrl ? streamEmbedUrl(funnelConfig.live.streamUrl) : null;
-  const replayEmbed =
-    funnelConfig.live?.replayUrl ? streamEmbedUrl(funnelConfig.live.replayUrl) : null;
+  const liveUrl = safeExternalVideoUrl(funnelConfig.live?.streamUrl);
+  const replayUrl = safeExternalVideoUrl(funnelConfig.live?.replayUrl);
 
   const contractPreview =
     summary && pendingPkg && partyDetails
@@ -524,31 +523,18 @@ export function ClientFunnelPanel({
                     </p>
                   ) : null}
                 </div>
-                {liveEmbed ? (
-                  <div className="aspect-video overflow-hidden rounded-xl border border-[var(--app-border)] shadow-lg">
-                    <iframe
-                      title="Live de apresentação"
-                      src={liveEmbed}
-                      className="h-full w-full"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
-                  </div>
-                ) : funnelConfig.live.streamUrl ? (
-                  <a href={funnelConfig.live.streamUrl} target="_blank" rel="noreferrer" className="btn-primary inline-flex">
-                    Abrir live em nova aba
+                {funnelConfig.live.streamUrl && isDirectVideoUrl(funnelConfig.live.streamUrl) ? (
+                  <video src={funnelConfig.live.streamUrl} controls playsInline preload="metadata" className="aspect-video w-full rounded-xl bg-black" aria-label="Live de apresentação" />
+                ) : liveUrl ? (
+                  <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex">
+                    Abrir live na plataforma
                   </a>
                 ) : null}
-                {replayEmbed ? (
-                  <div className="space-y-2">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[var(--app-text-subtle)]">Replay</p>
-                    <div className="aspect-video overflow-hidden rounded-xl border border-[var(--app-border)]">
-                      <iframe title="Replay" src={replayEmbed} className="h-full w-full" allowFullScreen />
-                    </div>
-                  </div>
-                ) : funnelConfig.live.replayUrl ? (
-                  <a href={funnelConfig.live.replayUrl} target="_blank" rel="noreferrer" className="btn-secondary inline-flex text-sm">
-                    Ver replay
+                {funnelConfig.live.replayUrl && isDirectVideoUrl(funnelConfig.live.replayUrl) ? (
+                  <video src={funnelConfig.live.replayUrl} controls playsInline preload="metadata" className="aspect-video w-full rounded-xl bg-black" aria-label="Replay" />
+                ) : replayUrl ? (
+                  <a href={replayUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary inline-flex text-sm">
+                    Ver replay na plataforma
                   </a>
                 ) : null}
               </div>
