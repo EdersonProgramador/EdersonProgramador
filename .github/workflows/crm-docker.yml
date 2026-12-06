@@ -1,0 +1,58 @@
+name: CRM Docker image
+
+# Publica a imagem do CRM no GitHub Container Registry (GHCR) do projeto.
+# O workflow antigo ficava em apps/amplifica-crm/.github/workflows/docker.yml,
+# caminho que o GitHub não executa.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "apps/amplifica-crm/**"
+      - "packages/shared/**"
+      - ".github/workflows/crm-docker.yml"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Ler versão do CRM
+        id: version
+        run: |
+          VERSION=$(node -p "require('./apps/amplifica-crm/package.json').version")
+          MINOR=$(node -p "require('./apps/amplifica-crm/package.json').version.split('.').slice(0,2).join('.')")
+          OWNER=$(echo "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "minor=$MINOR" >> "$GITHUB_OUTPUT"
+          echo "owner=$OWNER" >> "$GITHUB_OUTPUT"
+
+      - name: Login no GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build e Push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/amplifica-crm/Dockerfile
+          push: true
+          tags: |
+            ghcr.io/${{ steps.version.outputs.owner }}/amplifica-crm:${{ steps.version.outputs.version }}
+            ghcr.io/${{ steps.version.outputs.owner }}/amplifica-crm:${{ steps.version.outputs.minor }}
+            ghcr.io/${{ steps.version.outputs.owner }}/amplifica-crm:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

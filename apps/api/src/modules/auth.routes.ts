@@ -1,3 +1,4 @@
+import { createHash, randomBytes } from "node:crypto";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import { homePathAfterLogin } from "@ederson-agencia/shared";
@@ -5,6 +6,7 @@ import { assertEligibleForAcademyLogin, isAcademyStoreCustomer } from "../auth-a
 import { getAuthUser, hashPassword, toAuthUser, verifyPassword } from "../auth.js";
 import { prisma } from "../prisma.js";
 import { ensureClientFunnelLead } from "../agency/client-funnel.js";
+import { sendPasswordResetEmail, passwordResetUrl } from "../mail/send-password-reset-email.js";
 import { registerUploadRoutes } from "./uploads.routes.js";
 
 const authContextSchema = z.enum(["agency", "academy"]);
@@ -50,6 +52,23 @@ const profilePatchSchema = z
       });
     }
   });
+
+const passwordForgotSchema = z.object({
+  email: z.string().email()
+});
+
+const passwordResetSchema = z.object({
+  token: z.string().trim().min(20).max(200),
+  password: z.string().min(8, "A nova senha deve ter pelo menos 8 caracteres.").max(128)
+});
+
+const PASSWORD_RESET_MESSAGE =
+  "Se este e-mail estiver cadastrado, enviaremos as instruções de redefinição.";
+const PASSWORD_RESET_INVALID_MESSAGE = "Link inválido ou expirado. Solicite uma nova redefinição.";
+
+function hashResetToken(token: string): string {
+  return createHash("sha256").update(token).digest("hex");
+}
 
 async function loadActiveUserForToken(tokenUser: NonNullable<Awaited<ReturnType<typeof getAuthUser>>>) {
   const dbUser = await prisma.user.findUnique({ where: { id: tokenUser.id } });
@@ -225,6 +244,86 @@ export async function registerAuthRoutes(app: FastifyInstance) {
       message: "Perfil atualizado."
     };
   });
+
+  app.post(
+    "/auth/password/forgot",
+    { config: { rateLimit: { max: 5, timeWindow: "15 minutes" } } },
+    async (request) => {
+      const body = passwordForgotSchema.parse(request.body);
+      const email = body.email.trim().toLowerCase();
+
+      const user = await prisma.user.findUnique({ where: { email } });
+      if (!user || user.status !== "ACTIVE") {
+        return { message: PASSWORD_RESET_MESSAGE };
+      }
+
+      // Evita reenvio imediato e reduz uso indevido do envio de e-mail.
+      const recent = await prisma.passwordResetToken.findFirst({
+        where: { userId: user.id, createdAt: { gt: new Date(Date.now() - 60_000) } },
+        orderBy: { createdAt: "desc" }
+      });
+      if (recent) {
+        return { message: PASSWORD_RESET_MESSAGE };
+      }
+
+      const token = randomBytes(32).toString("base64url");
+      const tokenHash = hashResetToken(token);
+      const expiresAt = new Date(Date.now() + 60 * 60 * 1000);
+
+      // Um pedido novo invalida os links anteriores da mesma conta.
+      await prisma.passwordResetToken.deleteMany({ where: { userId: user.id } });
+      await prisma.passwordResetToken.create({
+        data: { userId: user.id, tokenHash, expiresAt }
+      });
+
+      await sendPasswordResetEmail(
+        { to: user.email, name: user.name, resetUrl: passwordResetUrl(token) },
+        request.log
+      );
+
+      return { message: PASSWORD_RESET_MESSAGE };
+    }
+  );
+
+  app.post(
+    "/auth/password/reset",
+    { config: { rateLimit: { max: 10, timeWindow: "15 minutes" } } },
+    async (request, reply) => {
+      const body = passwordResetSchema.parse(request.body);
+      const tokenHash = hashResetToken(body.token);
+
+      const record = await prisma.passwordResetToken.findUnique({
+        where: { tokenHash },
+        include: { user: true }
+      });
+
+      const expired =
+        !record ||
+        Boolean(record.usedAt) ||
+        new Date(record.expiresAt).getTime() < Date.now() ||
+        record.user.status !== "ACTIVE";
+
+      if (expired) {
+        return reply.code(400).send({ message: PASSWORD_RESET_INVALID_MESSAGE });
+      }
+
+      const passwordHash = await hashPassword(body.password);
+
+      await prisma.user.update({
+        where: { id: record.userId },
+        data: { passwordHash }
+      });
+      await prisma.passwordResetToken.update({
+        where: { id: record.id },
+        data: { usedAt: new Date() }
+      });
+      await prisma.passwordResetToken.deleteMany({
+        where: { userId: record.userId, id: { not: record.id } }
+      });
+
+      return { message: "Senha redefinida. Entre com a nova senha." };
+    }
+  );
 
   await registerUploadRoutes(app);
 }
