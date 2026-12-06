@@ -414,6 +414,9 @@ async function startServer() {
       credentials: true
     }
   });
+  if (process.env.CRM_DISABLE_SOCKETS === 'true') {
+    io.use((_socket, next) => next(new Error('Conexões em tempo real indisponíveis')));
+  }
 
   const pool = process.env.DATABASE_URL ? new Pool({ connectionString: process.env.DATABASE_URL }) : null;
   if (pool && process.env.CRM_DISABLE_STARTUP_MIGRATIONS !== 'true') {
