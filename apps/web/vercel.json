@@ -10,6 +10,7 @@
     { "source": "/agencia/admin/academia/:path*", "destination": "/index.html" },
     { "source": "/agencia/admin/crm/:path*", "destination": "/index.html" },
     { "source": "/agencia/admin/cursos/:path*", "destination": "/index.html" },
+    { "source": "/agencia/admin/", "destination": "https://ederson-agencia-crm.onrender.com/agencia/admin/" },
     { "source": "/agencia/admin", "destination": "https://ederson-agencia-crm.onrender.com/agencia/admin" },
     { "source": "/agencia/admin/:path*", "destination": "https://ederson-agencia-crm.onrender.com/agencia/admin/:path*" },
     { "source": "/((?!assets/).*)", "destination": "/index.html" }
