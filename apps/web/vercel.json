@@ -5,6 +5,9 @@
   "buildCommand": "cd ../.. && npm run vercel-build",
   "outputDirectory": "dist",
   "framework": null,
+  "redirects": [
+    { "source": "/agencia/admin/", "destination": "/agencia/admin", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/agencia/admin/studio/:path*", "destination": "/index.html" },
     { "source": "/agencia/admin/academia/:path*", "destination": "/index.html" },

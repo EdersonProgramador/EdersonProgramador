@@ -24,6 +24,7 @@ async function assignCrmWithSso(dest: string) {
     window.location.assign(dest);
     return;
   }
+  if (target.pathname === `${AGENCY_CRM_BASE}/`) target.pathname = AGENCY_CRM_BASE;
   let ssoOk = false;
   try {
     // Sempre same-origin HTTP do Vite (:5174). https://localhost:5174 não tem TLS → 404/SSL.

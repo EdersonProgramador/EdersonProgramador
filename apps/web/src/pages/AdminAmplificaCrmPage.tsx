@@ -32,7 +32,7 @@ export function AdminAmplificaCrmPage() {
     let cancelled = false;
 
     const enter = async () => {
-      const target = new URL(AGENCY_CRM_BASE + "/", window.location.origin);
+      const target = new URL(AGENCY_CRM_BASE, window.location.origin);
       target.searchParams.set("view", view);
 
       try {
