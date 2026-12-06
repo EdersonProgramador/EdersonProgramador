@@ -161,6 +161,7 @@ async function startServer() {
     for (const root of roots) {
       const apiPaths = [
         `${root}/api`,
+        `${root}/assets`,
         `${root}/env-config.js`,
         `${root}/socket.io`,
         `${root}/sw.js`,
@@ -415,7 +416,7 @@ async function startServer() {
   });
 
   const pool = process.env.DATABASE_URL ? new Pool({ connectionString: process.env.DATABASE_URL }) : null;
-  if (pool) {
+  if (pool && process.env.CRM_DISABLE_STARTUP_MIGRATIONS !== 'true') {
     console.log("[STARTUP] Conexão SQL Direta (PG Pool) configurada.");
     
     // Auto-migration for missing columns (Run in background to avoid blocking server boot)
@@ -561,7 +562,7 @@ async function startServer() {
         console.error("[STARTUP] Falha não fatal no hotpatch:", err);
       }
     })();
-  } else {
+  } else if (!pool) {
     console.warn("[STARTUP] DATABASE_URL não encontrada. SQL Editor não funcionará.");
   }
 
@@ -1428,14 +1429,32 @@ async function startServer() {
     const embedSecret = process.env.EMBED_SECRET?.trim();
     const provided = String(req.headers["x-agency-embed"] || req.body?.secret || "");
     const allowDev = process.env.NODE_ENV !== "production";
-    if (!allowDev && (!embedSecret || provided !== embedSecret)) {
+    let verifiedEmail: string | undefined;
+    if (!allowDev && req.headers.authorization?.startsWith("Bearer ")) {
+      const agencyApi = process.env.AGENCY_AUTH_URL?.trim();
+      if (!agencyApi) return res.status(503).json({ error: "Autenticação da agência não configurada" });
+      try {
+        const response = await fetch(new URL("/auth/me", agencyApi), {
+          headers: { Authorization: req.headers.authorization }, signal: AbortSignal.timeout(10000)
+        });
+        if (!response.ok) return res.status(401).json({ error: "Sessão da agência inválida" });
+        const identity = await response.json() as { user?: { email?: string; role?: string; authContext?: string } };
+        if (identity.user?.role !== "ADMIN" || identity.user?.authContext !== "agency" || !identity.user.email) {
+          return res.status(403).json({ error: "Conta sem acesso administrativo" });
+        }
+        verifiedEmail = identity.user.email.trim().toLowerCase();
+      } catch {
+        return res.status(503).json({ error: "Não foi possível verificar a sessão" });
+      }
+    }
+    if (!allowDev && !verifiedEmail && (!embedSecret || provided !== embedSecret)) {
       return res.status(403).json({ error: "Embed session forbidden" });
     }
     if (embedSecret && provided && provided !== embedSecret && !allowDev) {
       return res.status(403).json({ error: "Embed session forbidden" });
     }
     try {
-      const embedEmail = (
+      const embedEmail = verifiedEmail || (
         process.env.ADMIN_EMAIL ||
         process.env.VITE_ADMIN_EMAIL ||
         "edersonprogramador@gmail.com"
@@ -1446,6 +1465,9 @@ async function startServer() {
       const byEmail = await supabase.from("users").select("*").eq("email", embedEmail).maybeSingle();
       if (byEmail.error) throw byEmail.error;
       userRaw = byEmail.data;
+      if (verifiedEmail && (!userRaw || !["OWNER", "ADMIN"].includes(String(userRaw.role)))) {
+        return res.status(403).json({ error: "Conta administrativa não encontrada no CRM" });
+      }
       // Fallback: qualquer OWNER/ADMIN no CRM (dev local sem seed do e-mail canônico).
       if (!userRaw) {
         const byRole = await supabase
@@ -1475,7 +1497,7 @@ async function startServer() {
         subscriptionStatus: user.subscriptionStatus || "active"
       };
       const token = jwt.sign(tokenPayload, JWT_SECRET!, { expiresIn: "24h" });
-      const { password: _, ...userSafe } = user;
+      const { password: _, apiKey: _apiKey, ...userSafe } = user;
       res.json({ success: true, user: userSafe, token });
     } catch (err: any) {
       res.status(500).json({ error: err.message });
@@ -1484,6 +1506,9 @@ async function startServer() {
 
   // --- Authentication ---
   app.post("/api/login", async (req, res) => {
+    if (process.env.CRM_AGENCY_AUTH_ONLY === "true") {
+      return res.status(403).json({ error: "Acesse pela página de login da agência" });
+    }
     let { email, password } = req.body;
     if (!email || !password) return res.status(400).json({ error: "Campos obrigatórios" });
     email = email.trim().toLowerCase();
@@ -1530,6 +1555,9 @@ async function startServer() {
   });
 
   app.post("/api/signup", async (req, res) => {
+    if (process.env.CRM_AGENCY_AUTH_ONLY === "true") {
+      return res.status(403).json({ error: "Cadastro indisponível" });
+    }
     let { name, email, password, acceptedTerms, accepted_terms, sessionId, planId: reqPlanId } = req.body;
     const finalAcceptedTerms = acceptedTerms !== undefined ? acceptedTerms : accepted_terms;
     email = email.trim().toLowerCase();
@@ -1596,6 +1624,9 @@ async function startServer() {
   });
 
   app.post("/api/forgot-password", async (req, res) => {
+    if (process.env.CRM_AGENCY_AUTH_ONLY === "true") {
+      return res.status(403).json({ error: "Use a recuperação de senha da agência" });
+    }
     let { email } = req.body;
     if (!email) return res.status(400).json({ error: "E-mail obrigatório" });
     
@@ -2002,7 +2033,7 @@ async function startServer() {
   });
 
   // --- LGPD Data Retention Job (Runs every Sunday at 3 AM) ---
-  cron.schedule('0 3 * * 0', async () => {
+  if (process.env.CRM_DISABLE_BACKGROUND_JOBS !== 'true') cron.schedule('0 3 * * 0', async () => {
     console.log("[CRON] Iniciando limpeza de dados conforme política de retenção (LGPD)...");
     try {
       // 1. Delete inactive leads older than 2 years (730 days)
@@ -2430,6 +2461,7 @@ async function startServer() {
     } catch (err) { console.error("[DEMANDS] Erro ao processar demandas:", err); }
   }
 
+  if (process.env.CRM_DISABLE_BACKGROUND_JOBS !== 'true') {
   processDemands().catch(console.error);
   setInterval(processDemands, 1000 * 60 * 60);
 
@@ -2455,6 +2487,7 @@ async function startServer() {
     const filtered = chats.filter((c: any) => c.chatType !== 'team' || new Date(c.createdAt) > oneDayAgo);
     writeChats(filtered);
   }, 1000 * 60 * 60); // Limpeza a cada hora
+  }
 
   console.log(`[STARTUP] Configurando Vite/Estáticos (NODE_ENV: ${process.env.NODE_ENV})...`);
   // --- VITE / STATIC ---
@@ -2626,7 +2659,7 @@ async function startServer() {
   };
 
   // Run worker every minute
-  cron.schedule("* * * * *", processSocialSchedules);
+  if (process.env.CRM_DISABLE_BACKGROUND_JOBS !== 'true') cron.schedule("* * * * *", processSocialSchedules);
 
   console.log(`🚀 [STARTUP] Inicialização concluída com sucesso.`);
 }

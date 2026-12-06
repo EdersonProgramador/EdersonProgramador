@@ -560,8 +560,12 @@ export default function App() {
   // Check persisted auth + Agency Admin embed SSO (?embedToken=&embedUser=)
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const embedToken = params.get('embedToken') || embedBoot.embedToken;
-    const embedUserRaw = params.get('embedUser');
+    const storedBoot = sessionStorage.getItem('crm_embed_boot');
+    sessionStorage.removeItem('crm_embed_boot');
+    let boot: { token?: string; user?: unknown } = {};
+    try { if (storedBoot) boot = JSON.parse(storedBoot); } catch { /* invalid session */ }
+    const embedToken = boot.token || params.get('embedToken') || embedBoot.embedToken;
+    const embedUserRaw = boot.user ? JSON.stringify(boot.user) : params.get('embedUser');
 
     if (embedToken && embedUserRaw) {
       try {

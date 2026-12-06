@@ -6,6 +6,7 @@ import {
   AMPLIFICA_CRM_VIEWS,
   type AmplificaCrmView
 } from "@ederson-agencia/shared";
+import { getStoredToken } from "../api";
 
 const ADMIN = `${AGENCY_APP_BASE}/admin`;
 
@@ -38,10 +39,10 @@ export function AdminAmplificaCrmPage() {
         const res = await Promise.race([
           fetch(`${AGENCY_CRM_BASE}/api/embed/session`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", ...(getStoredToken("agency") ? { Authorization: `Bearer ${getStoredToken("agency")}` } : {}) },
             body: "{}"
           }),
-          new Promise<null>((resolve) => setTimeout(() => resolve(null), 4000))
+          new Promise<null>((resolve) => setTimeout(() => resolve(null), 35000))
         ]);
 
         if (!res || !res.ok || !res.headers.get("content-type")?.includes("application/json")) {
@@ -52,8 +53,7 @@ export function AdminAmplificaCrmPage() {
         if (!data.token || !data.user) {
           throw new Error("O serviço do CRM não retornou uma sessão válida.");
         }
-        target.searchParams.set("embedToken", data.token);
-        target.searchParams.set("embedUser", JSON.stringify(data.user));
+        sessionStorage.setItem("crm_embed_boot", JSON.stringify(data));
       } catch (cause) {
         if (!cancelled) {
           setError(

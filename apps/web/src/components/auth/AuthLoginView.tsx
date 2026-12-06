@@ -31,16 +31,15 @@ async function assignCrmWithSso(dest: string) {
     const res = await Promise.race([
       fetch(embedUrl, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...(getStoredToken("agency") ? { Authorization: `Bearer ${getStoredToken("agency")}` } : {}) },
         body: "{}"
       }),
-      new Promise<null>((resolve) => setTimeout(() => resolve(null), 4000))
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 35000))
     ]);
     if (res && "ok" in res && res.ok) {
       const data = (await res.json()) as { token?: string; user?: unknown };
       if (data.token && data.user) {
-        target.searchParams.set("embedToken", data.token);
-        target.searchParams.set("embedUser", JSON.stringify(data.user));
+        sessionStorage.setItem("crm_embed_boot", JSON.stringify(data));
         ssoOk = true;
       }
     } else if (res && "status" in res) {
@@ -50,6 +49,7 @@ async function assignCrmWithSso(dest: string) {
     console.warn("[SSO] embed/session erro:", err);
   }
   if (!ssoOk) {
+    if (import.meta.env.PROD) throw new Error("Não foi possível abrir o CRM. Confira sua permissão e tente novamente.");
     target.searchParams.set("nossso", "1");
   }
   window.location.assign(target.pathname + target.search);
@@ -124,14 +124,19 @@ export function AuthLoginView({
     // CRM é app em página cheia (sem iframe). Code Studio continua no React.
     if (context === "agency" && dest.startsWith(crmRoot.replace(/\/?$/, "")) && !dest.includes("/studio")) {
       setRedirecting(true);
-      await assignCrmWithSso(dest);
+      try {
+        await assignCrmWithSso(dest);
+      } catch (cause) {
+        setError(cause instanceof Error ? cause.message : "Não foi possível abrir o CRM.");
+        setRedirecting(false);
+      }
       return;
     }
     navigate(dest, { replace: true });
   }
 
   useEffect(() => {
-    if (!sessionForContext?.user || redirecting) return;
+    if (!sessionForContext?.user || redirecting || error) return;
     // Após logout, não reentrar automático (agência SSO / academia).
     if (context === "agency" && sessionStorage.getItem("agency_logged_out") === "1") {
       return;
@@ -141,7 +146,7 @@ export function AuthLoginView({
     }
     void goToDestination(sessionForContext.user.role);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- session/context drive redirect
-  }, [sessionForContext, context, returnPath]);
+  }, [sessionForContext, context, returnPath, error]);
 
   useEffect(() => {
     // Só em background — nunca no caminho crítico do login (API remota já adiciona latência).
