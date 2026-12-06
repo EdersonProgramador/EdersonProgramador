@@ -1,0 +1,31 @@
+name: CRM build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/amplifica-crm/**"
+      - "packages/shared/**"
+      - ".github/workflows/crm-build.yml"
+  pull_request:
+    paths:
+      - "apps/amplifica-crm/**"
+      - "packages/shared/**"
+      - ".github/workflows/crm-build.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            apps/amplifica-crm/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix apps/amplifica-crm
+      - run: npm run typecheck:crm
+      - run: npm run build --prefix apps/amplifica-crm

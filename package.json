@@ -19,7 +19,7 @@
     "build:api:render": "npm run build --workspace=@ederson-agencia/shared && npm run prisma:generate --workspace=@ederson-agencia/api && npm run build --workspace=@ederson-agencia/api",
     "typecheck": "npm run build --workspace @ederson-agencia/shared && npm run typecheck --workspaces --if-present",
     "test:shared": "npm run build --workspace @ederson-agencia/shared && node --test packages/shared/test/*.test.mjs",
-    "typecheck:crm": "npm run lint --prefix apps/amplifica-crm",
+    "typecheck:crm": "npm run build --workspace @ederson-agencia/shared && npm run lint --prefix apps/amplifica-crm",
     "prisma:generate": "npm run prisma:generate --workspace @ederson-agencia/api",
     "prisma:migrate": "npm run prisma:migrate --workspace @ederson-agencia/api",
     "prisma:seed": "npm run prisma:seed --workspace @ederson-agencia/api",
