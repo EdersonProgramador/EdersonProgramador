@@ -1,10 +1,12 @@
-version: '3.8'
-
 services:
   app:
-    build:
-      context: ../..
-      dockerfile: apps/amplifica-crm/Dockerfile
+    # Imagem publicada pelo workflow .github/workflows/crm-docker.yml no GHCR do projeto.
+    # Tags disponíveis: 2.9.54, 2.9 e latest. Sobrescreva com CRM_IMAGE se precisar.
+    image: "${CRM_IMAGE:-ghcr.io/edersonprogramador/amplifica-crm:2.9.54}"
+    # Para construir localmente a partir do monorrepo, comente a linha acima e use:
+    # build:
+    #   context: ../..
+    #   dockerfile: apps/amplifica-crm/Dockerfile
     ports:
       - "3009:3000"
     env_file:
@@ -12,6 +14,3 @@ services:
     environment:
       - NODE_ENV=production
     restart: always
-
-  # Example of how they might run locally with a different port
-  # in accordance with their "3009:3009" comment, I'll map 3009 to 3000

@@ -60,6 +60,28 @@ No **plano free**, as migrations rodam no **start** do serviço (não há `preDe
 
 **Local:** a API usa **PostgreSQL** (não SQLite). Suba um Postgres local ou use a URL do Render só em dev se preferir.
 
+## Imagem do CRM (GHCR)
+
+O workflow [`.github/workflows/crm-docker.yml`](.github/workflows/crm-docker.yml) publica a imagem do CRM no GitHub Container Registry a cada push em `main` que altere `apps/amplifica-crm/**` ou `packages/shared/**` (também pode ser disparado manualmente).
+
+- Imagem: `ghcr.io/edersonprogramador/amplifica-crm`
+- Tags: `2.9.54`, `2.9` e `latest`
+- Pacote público: o host baixa sem login.
+
+```bash
+docker pull ghcr.io/edersonprogramador/amplifica-crm:2.9.54
+```
+
+No host Docker (ZimaOS/CasaOS), use `apps/amplifica-crm/docker-compose.yml` e atualize com `docker compose pull && docker compose up -d`. Instruções completas em [`apps/amplifica-crm/ZIMAOS_INSTALL.md`](apps/amplifica-crm/ZIMAOS_INSTALL.md).
+
+## Recuperação de senha
+
+- Páginas: `/recuperar-senha` e `/redefinir-senha` (link **Esqueci minha senha** no login).
+- API: `POST /auth/password/forgot` e `POST /auth/password/reset`.
+- Token de 32 bytes aleatórios, salvo apenas como SHA-256, validade de 60 minutos e uso único.
+- O envio usa o provedor transacional configurado (`RESEND_API_KEY`/`MAIL_FROM` ou Brevo). Sem provedor configurado, a resposta continua genérica e nenhum e-mail é enviado.
+- Sessões JWT já emitidas não são revogadas ao trocar a senha (JWT é stateless, sem versão de token).
+
 ## Portal logado (Agência + Cursos)
 
 Após login → **`/app`** (hub):
