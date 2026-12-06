@@ -230,6 +230,7 @@ async function startServer() {
             imgSrc: ["'self'", "data:", "blob:", "https://*.supabase.co", "https://*.facebook.com", "https://*.google.com"],
             connectSrc: [
               "'self'",
+              "https://ederson-agencia-api.onrender.com",
               "https://*.supabase.co",
               "https://graph.facebook.com",
               "https://www.googleapis.com",
