@@ -14,11 +14,11 @@ export type LibraryBook = {
   id: string;
   slug: string;
   title: string;
-  subtitle: string | null;
-  author: string | null;
-  summary: string | null;
-  coverUrl: string | null;
-  pageCount: number | null;
+  subtitle?: string | null;
+  author?: string | null;
+  summary?: string | null;
+  coverUrl?: string | null;
+  pageCount?: number | null;
   lastPage?: number;
   pdfStreamPath?: string;
   publicPdfPath?: string;
