@@ -7,9 +7,8 @@ import {
   PORTFOLIO_GITHUB,
   PORTFOLIO_PRODUCTION
 } from "@ederson-agencia/shared";
-import { isAcademyStoreCustomer } from "../auth-access.js";
 import { hashPassword, toAuthUser } from "../auth.js";
-import { fulfillAcademyPurchase, listPublicSaleCourses } from "../courses/academy-purchase.js";
+import { listPublicSaleCourses } from "../courses/academy-purchase.js";
 import { getPublicCourseProgram } from "../courses/course-program-public.js";
 import { funnelConfigPublicDto, getAgencyFunnelConfigRow } from "../agency/funnel-config.js";
 import { registerSeedLaunchClient } from "../agency/seed-launch-signup.js";
@@ -140,38 +139,24 @@ export async function registerPublicRoutes(app: FastifyInstance) {
       .parse(request.body);
 
     const email = body.email.trim().toLowerCase();
-    const passwordHash = await hashPassword(body.password);
     const existing = await prisma.user.findUnique({ where: { email } });
-
-    let user;
     if (existing) {
-      const fromStoreOrPurchase =
-        isAcademyStoreCustomer(existing.company) ||
-        !existing.company ||
-        existing.company.startsWith("WhatsApp:");
-      if (existing.role !== "CLIENT" || !fromStoreOrPurchase) {
-        return reply.code(409).send({ message: "Já existe uma conta com este e-mail. Faça login." });
-      }
-      user = await prisma.user.update({
-        where: { email },
-        data: {
-          name: body.name.trim(),
-          passwordHash,
-          status: "ACTIVE",
-          company: ACADEMY_STORE_CUSTOMER_MARKER
-        }
-      });
-    } else {
+      return reply.code(409).send({ message: "J\u00e1 existe uma conta com este e-mail. Fa\u00e7a login." });
+    }
+    const passwordHash = await hashPassword(body.password);
+    let user;
+    try {
       user = await prisma.user.create({
         data: {
-          name: body.name.trim(),
-          email,
-          passwordHash,
-          role: "CLIENT",
-          status: "ACTIVE",
-          company: ACADEMY_STORE_CUSTOMER_MARKER
+          name: body.name.trim(), email, passwordHash,
+          role: "CLIENT", status: "ACTIVE", company: ACADEMY_STORE_CUSTOMER_MARKER
         }
       });
+    } catch (error) {
+      if ((error as { code?: string }).code === "P2002") {
+        return reply.code(409).send({ message: "J\u00e1 existe uma conta com este e-mail. Fa\u00e7a login." });
+      }
+      throw error;
     }
 
     const authUser = toAuthUser(user, "academy");
@@ -244,43 +229,9 @@ export async function registerPublicRoutes(app: FastifyInstance) {
     });
   });
 
-  app.post("/public/academy/purchase", async (request, reply) => {
-    const body = z
-      .object({
-        courseSlug: z.string().min(1).max(120),
-        name: z.string().min(2).max(120),
-        email: z.string().email(),
-        phone: z.string().max(40).optional(),
-        paymentMethod: z.enum(["PIX", "CARD"]),
-        acceptTerms: z.literal(true, {
-          errorMap: () => ({ message: "Aceite os termos para continuar." })
-        })
-      })
-      .parse(request.body);
-
-    const course = await prisma.course.findUnique({ where: { slug: body.courseSlug } });
-    if (
-      !course ||
-      course.status !== "PUBLISHED" ||
-      course.visibility !== "PUBLIC_SALE" ||
-      course.priceCents == null ||
-      course.priceCents <= 0
-    ) {
-      return reply.code(400).send({ message: "Curso indisponível para compra." });
-    }
-
-    const result = await fulfillAcademyPurchase({
-      course,
-      name: body.name,
-      email: body.email,
-      phone: body.phone,
-      paymentMethod: body.paymentMethod,
-      log: request.log
-    });
-
-    return reply.code(201).send({
-      message: "Compra confirmada. Enviamos o acesso ao e-mail informado.",
-      ...result
+  app.post("/public/academy/purchase", async (_request, reply) => {
+    return reply.code(503).send({
+      message: "Checkout temporariamente indispon\u00edvel durante a integra\u00e7\u00e3o de pagamento."
     });
   });
 
