@@ -1,0 +1,11 @@
+﻿.git
+**/node_modules
+**/dist
+.env
+**/.env
+**/.env.*
+**/whatsapp_auth_sessions
+**/whatsapp_auth_info
+**/whatsapp_polls.json
+**/whatsapp_interaction_logs.txt
+**/n8n_interaction_logs.txt

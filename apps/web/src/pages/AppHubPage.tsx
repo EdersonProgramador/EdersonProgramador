@@ -6,7 +6,7 @@ import { useAuthStore } from "../stores/authStore";
 import "../styles/course-study.css";
 
 export function AppHubPage() {
-  const user = useAuthStore((s) => s.user);
+  const user = useAuthStore((s) => s.academy?.user ?? s.agency?.user);
   if (!user) return null;
 
   const agencyPath = agencyHomePathForRole(user.role);

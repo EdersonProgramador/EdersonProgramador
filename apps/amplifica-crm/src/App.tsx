@@ -69,12 +69,14 @@ import TermsOfUse from './components/TermsOfUse';
 import CheckoutSuccess from './components/CheckoutSuccess';
 import CheckoutError from './components/CheckoutError';
 
-type ViewType = 'dashboard' | 'leads' | 'clients' | 'finance' | 'design' | 'videos' | 'recordings' | 'partners' | 'demands' | 'tickets' | 'admin' | 'prospecting' | 'productivity' | 'drive' | 'personalization' | 'social_posts' | 'checkout_success' | 'checkout_error' | 'agency_kpis' | 'academy';
+const CodeStudioView = React.lazy(() => import('./studio/CodeStudioView'));
+
+type ViewType = 'dashboard' | 'leads' | 'clients' | 'finance' | 'design' | 'videos' | 'recordings' | 'partners' | 'demands' | 'tickets' | 'admin' | 'prospecting' | 'productivity' | 'drive' | 'personalization' | 'social_posts' | 'checkout_success' | 'checkout_error' | 'agency_kpis' | 'academy' | 'code_studio';
 
 const VALID_VIEWS = new Set<string>([
   'dashboard', 'leads', 'clients', 'finance', 'design', 'videos', 'recordings', 'partners',
   'demands', 'tickets', 'admin', 'prospecting', 'productivity', 'drive', 'personalization',
-  'social_posts', 'checkout_success', 'checkout_error', 'agency_kpis', 'academy'
+  'social_posts', 'checkout_success', 'checkout_error', 'agency_kpis', 'academy', 'code_studio'
 ]);
 
 function readEmbedBoot() {
@@ -142,6 +144,7 @@ const VIEW_LABELS: Record<ViewType, string> = {
   checkout_error: 'Erro no Pagamento',
   agency_kpis: 'KPIs da Agência',
   academy: 'Academia',
+  code_studio: 'Code Studio',
   admin: 'Configurações'
 };
 
@@ -747,7 +750,7 @@ export default function App() {
       { id: 'prospecting', label: 'Prospecção', icon: Target, roles: ['ADMIN'] },
       { id: 'productivity', label: 'Produtividade', icon: Activity, roles: ['ADMIN', 'DESIGNER', 'EDITOR', 'OWNER'] },
       { id: 'drive', label: 'Arquivos Drive', icon: HardDrive, roles: ['ADMIN', 'OWNER'] },
-      { id: 'code_studio', label: 'Code Studio', icon: Code2, roles: ['ADMIN', 'OWNER'], external: '/agencia/admin/studio' },
+      { id: 'code_studio', label: 'Code Studio', icon: Code2, roles: ['ADMIN', 'OWNER'] },
       { id: 'academy', label: 'Academia', icon: GraduationCap, roles: ['ADMIN', 'OWNER'] },
       { id: 'partners', label: isPartner ? 'Solicitações' : 'Parceiros', icon: Handshake, roles: ['ADMIN', 'PARTNER', 'OWNER'] },
       { id: 'tickets', label: 'Suporte', icon: MessageSquare, roles: ['ADMIN', 'PARTNER', 'OWNER', 'DESIGNER', 'EDITOR'] },
@@ -898,6 +901,8 @@ export default function App() {
         />;
       case 'academy':
         return <AcademyHubView />;
+      case 'code_studio':
+        return <React.Suspense fallback={<p>Carregando Code Studio...</p>}><CodeStudioView /></React.Suspense>;
       case 'admin': 
         return <AdminView 
           integrations={integrations} 
@@ -1262,7 +1267,7 @@ export default function App() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2 }}
-                className="max-w-7xl mx-auto"
+                className={activeView === 'code_studio' ? "w-full" : "max-w-7xl mx-auto"}
               >
                 {renderView()}
               </motion.div>

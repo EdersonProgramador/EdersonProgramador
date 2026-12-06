@@ -49,7 +49,7 @@ export function AcademyStoreShell({
     !booting &&
     hasAcademyToken &&
     Boolean(academyUser) &&
-    (academyUser.authContext ?? "academy") === "academy" &&
+    (academyUser?.authContext ?? "academy") === "academy" &&
     !academyLoggedOut &&
     !agencyGuest;
 

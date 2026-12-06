@@ -10,7 +10,7 @@ const STEP_ICONS: Record<string, typeof Radio> = {
   delivery: Rocket
 };
 
-const STEP_ORDER = AGENCY_FUNNEL_COPY.steps.map((s) => s.key);
+const STEP_ORDER: string[] = AGENCY_FUNNEL_COPY.steps.map((s) => s.key);
 
 export function funnelStepIndex(key: string) {
   return STEP_ORDER.indexOf(key);
@@ -121,27 +121,4 @@ export function FunnelStepPanel({
       </div>
     </div>
   );
-}
-
-export function streamEmbedUrl(streamUrl: string): string | null {
-  try {
-    const u = new URL(streamUrl);
-    if (u.hostname.includes("youtu.be")) {
-      const id = u.pathname.replace("/", "");
-      return id ? `https://www.youtube.com/embed/${id}` : null;
-    }
-    if (u.hostname.includes("youtube.com")) {
-      const v = u.searchParams.get("v");
-      if (v) return `https://www.youtube.com/embed/${v}`;
-      const parts = u.pathname.split("/").filter(Boolean);
-      if (parts[0] === "embed" && parts[1]) return `https://www.youtube.com/embed/${parts[1]}`;
-    }
-    if (u.hostname.includes("vimeo.com")) {
-      const id = u.pathname.split("/").filter(Boolean).pop();
-      return id ? `https://player.vimeo.com/video/${id}` : null;
-    }
-  } catch {
-    return null;
-  }
-  return null;
 }

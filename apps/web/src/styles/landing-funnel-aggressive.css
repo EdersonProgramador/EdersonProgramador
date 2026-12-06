@@ -234,6 +234,99 @@ html[data-theme="night"] .funnel-marquee {
   background: #111;
 }
 
+.funnel-presentation {
+  @apply absolute inset-0 overflow-hidden text-left text-white;
+  background: #080b12;
+}
+
+.funnel-presentation__slide {
+  @apply pointer-events-none absolute inset-0 opacity-0;
+  transition: opacity 500ms ease;
+}
+
+.funnel-presentation__slide.is-active {
+  @apply pointer-events-auto z-[1] opacity-100;
+}
+
+.funnel-presentation__slide img {
+  @apply h-full w-full object-contain object-center;
+  background: #080b12;
+}
+
+.funnel-presentation__shade {
+  @apply absolute inset-0;
+  background: linear-gradient(180deg, rgb(2 6 23 / 0.08) 25%, rgb(2 6 23 / 0.2) 45%, rgb(2 6 23 / 0.94) 100%);
+}
+
+.funnel-presentation__caption {
+  @apply absolute bottom-20 left-5 right-5 z-[2] sm:bottom-[5.5rem] sm:left-10 sm:right-10;
+  max-width: 38rem;
+}
+
+.funnel-presentation__eyebrow {
+  @apply text-[9px] font-bold uppercase tracking-[0.22em] text-indigo-200 sm:text-[10px];
+}
+
+.funnel-presentation__caption h2 {
+  @apply mt-1 font-display text-lg font-bold leading-tight tracking-tight text-white sm:text-2xl;
+}
+
+.funnel-presentation__caption p {
+  @apply mt-1 max-w-xl text-[11px] leading-relaxed text-white/75 sm:text-sm;
+}
+
+.funnel-presentation__arrow {
+  @apply absolute top-1/2 z-[3] inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur transition hover:border-indigo-300 hover:bg-indigo-600/80;
+}
+
+.funnel-presentation__arrow svg {
+  @apply h-5 w-5;
+}
+
+.funnel-presentation__arrow--previous {
+  @apply left-3 sm:left-4;
+}
+
+.funnel-presentation__arrow--next {
+  @apply right-3 sm:right-4;
+}
+
+.funnel-presentation__controls {
+  @apply absolute bottom-3 left-3 right-3 z-[3] flex items-center gap-2 sm:bottom-4 sm:left-5 sm:right-5 sm:gap-3;
+}
+
+.funnel-presentation__count {
+  @apply shrink-0 font-mono text-[9px] font-semibold tracking-wider text-white/65 sm:text-[10px];
+}
+
+.funnel-presentation__dots {
+  @apply flex items-center gap-1.5;
+}
+
+.funnel-presentation__dot {
+  @apply h-1.5 w-1.5 rounded-full bg-white/45 transition-all hover:bg-white;
+}
+
+.funnel-presentation__dot.is-active {
+  @apply w-4 bg-indigo-300;
+}
+
+.funnel-presentation__controls .funnel-vsl__play {
+  @apply ml-auto gap-1.5 px-3 py-2 text-[9px] tracking-wide sm:gap-2 sm:px-4 sm:py-2.5 sm:text-[10px];
+  white-space: nowrap;
+}
+
+.funnel-presentation :focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .funnel-presentation__slide {
+    transition: none;
+  }
+}
+
 .funnel-vsl__overlay {
   @apply absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-black/55 p-6 text-center backdrop-blur-[2px];
 }
@@ -1008,4 +1101,3 @@ html[data-theme="night"] .funnel-toast__value {
 .funnel-spaced-brand {
   @apply font-display text-2xl font-black tracking-widest text-white sm:text-3xl;
 }
-

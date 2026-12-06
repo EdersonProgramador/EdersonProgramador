@@ -408,33 +408,15 @@ export async function registerCoursesRoutes(app: FastifyInstance) {
     }
 
     const params = z.object({ slug: z.string().min(1) }).parse(request.params);
-    const body = z
-      .object({
-        paymentMethod: z.enum(["PIX", "CARD", "BOLETO"])
-      })
-      .parse(request.body);
+    z.object({ paymentMethod: z.enum(["PIX", "CARD", "BOLETO"]) }).parse(request.body);
 
     const course = await prisma.course.findUnique({ where: { slug: params.slug } });
     if (!course || course.visibility !== "PUBLIC_SALE" || course.priceCents == null) {
       return reply.code(400).send({ message: "Este curso não está disponível para compra." });
     }
 
-    const order = await prisma.courseOrder.create({
-      data: {
-        userId: user.id,
-        courseId: course.id,
-        amountCents: course.priceCents,
-        paymentMethod: body.paymentMethod,
-        status: "PENDING"
-      }
-    });
-
     return reply.code(501).send({
-      message:
-        "Checkout em implementação. Integração prevista com gateway (PIX, cartão e boleto). Pedido registrado para continuidade.",
-      orderId: order.id,
-      paymentMethod: body.paymentMethod,
-      amountCents: course.priceCents
+      message: "Checkout indisponível: integração de pagamento ainda não configurada. Nenhum pedido foi criado."
     });
   });
 

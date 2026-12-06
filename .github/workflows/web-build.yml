@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "apps/web/**"
+      - "apps/api/**"
+      - ".github/workflows/web-build.yml"
       - "packages/shared/**"
       - "scripts/vercel-postbuild.mjs"
       - "vercel.json"
@@ -13,6 +15,8 @@ on:
   pull_request:
     paths:
       - "apps/web/**"
+      - "apps/api/**"
+      - ".github/workflows/web-build.yml"
       - "packages/shared/**"
 
 jobs:
@@ -25,4 +29,9 @@ jobs:
           node-version: "20"
           cache: npm
       - run: npm ci
+      - run: npm run prisma:generate
+      - run: npm run typecheck
+      - run: npm run test:shared
+      - run: npm run test --workspace @ederson-agencia/web
+      - run: npm run test --workspace @ederson-agencia/api
       - run: npm run vercel-build

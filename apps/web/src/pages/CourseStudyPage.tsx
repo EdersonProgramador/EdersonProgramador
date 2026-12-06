@@ -831,7 +831,7 @@ export function CourseStudyPage() {
               onOpenPesquisaFullscreen={() => goLesson(pesquisaAulaPath(fichamentoModeItem.slug))}
               onPrev={
                 fichamentoModeItem.prev
-                  ? () => goLesson(fichamentoAulaPath(fichamentoModeItem.prev))
+                  ? () => goLesson(fichamentoAulaPath(fichamentoModeItem.prev!))
                   : undefined
               }
               onNext={

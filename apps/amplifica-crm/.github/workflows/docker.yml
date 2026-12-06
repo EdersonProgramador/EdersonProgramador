@@ -29,9 +29,10 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
+          file: apps/amplifica-crm/Dockerfile
           push: true
           tags: |
-            ${{ secrets.DOCKER_USERNAME }}/amplifica-crm:2.9.53
+            ${{ secrets.DOCKER_USERNAME }}/amplifica-crm:2.9.54
             ${{ secrets.DOCKER_USERNAME }}/amplifica-crm:2.9
             ${{ secrets.DOCKER_USERNAME }}/amplifica-crm:latest
           cache-from: type=gha

@@ -54,7 +54,7 @@ const TEHILLIM_DAY_TITLES = [
 
 export type TanarStudyCurriculumItem = {
   order: number;
-  type: "document" | "video";
+  type: "document" | "video" | "article";
   id: string;
   slug: string;
   title: string;

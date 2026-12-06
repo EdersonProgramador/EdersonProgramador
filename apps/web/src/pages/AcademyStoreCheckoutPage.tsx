@@ -27,7 +27,6 @@ type Step = "account" | "payment";
 export function AcademyStoreCheckoutPage() {
   const items = useAcademyCartStore((s) => s.items);
   const couponCode = useAcademyCartStore((s) => s.couponCode);
-  const clearCart = useAcademyCartStore((s) => s.clear);
   const academySession = useAcademySession();
   const setSession = useAuthStore((s) => s.setSession);
 
@@ -36,7 +35,7 @@ export function AcademyStoreCheckoutPage() {
   const [authError, setAuthError] = useState<string | null>(null);
   const [authLoading, setAuthLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [success, setSuccess] = useState<string | null>(null);
+  const [success] = useState<string | null>(() => new URLSearchParams(window.location.search).has("order_nsu") ? "Pagamento em processamento. O acesso será liberado após a confirmação da InfinitePay." : null);
   const [formError, setFormError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -70,7 +69,7 @@ export function AcademyStoreCheckoutPage() {
       const msg = err instanceof ApiError ? err.message : "Não foi possível entrar.";
       setAuthError(
         err instanceof ApiError && err.status === 401
-          ? `${msg} Se comprou antes sem definir senha, use a aba Cadastrar com o mesmo e-mail para criar a senha.`
+          ? `${msg} Confira seu e-mail e senha ou procure o suporte.`
           : msg
       );
     } finally {
@@ -110,26 +109,17 @@ export function AcademyStoreCheckoutPage() {
   async function onPurchase(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setFormError(null);
+    if (couponCode) {
+      setFormError("Cupons demonstrativos não estão disponíveis para pagamento. Remova o cupom no carrinho.");
+      return;
+    }
     setSubmitting(true);
-    const fd = new FormData(event.currentTarget);
-    const name = String(fd.get("name") ?? academySession?.user.name ?? "");
-    const email = String(fd.get("email") ?? academySession?.user.email ?? "");
-    const phone = String(fd.get("phone") || "") || undefined;
-    const paymentMethod = fd.get("paymentMethod");
-
     try {
-      for (const course of items) {
-        await apiPost("/public/academy/purchase", {
-          courseSlug: course.slug,
-          name,
-          email,
-          phone,
-          paymentMethod,
-          acceptTerms: true
-        });
-      }
-      clearCart();
-      setSuccess(salesCopy.checkout.successBody);
+      const result = await apiPost<{ checkoutUrl: string }>("/courses/checkout/infinitepay", {
+        courseSlugs: items.map((course) => course.slug), couponCode,
+        expectedCents: total, acceptTerms: true
+      });
+      window.location.assign(result.checkoutUrl);
     } catch (err) {
       setFormError(err instanceof Error ? err.message : "Não foi possível concluir a compra.");
     } finally {
@@ -260,35 +250,7 @@ export function AcademyStoreCheckoutPage() {
                   </div>
 
                   <form className="mt-6 space-y-4" onSubmit={(e) => void onPurchase(e)}>
-                    <input
-                      className="input w-full"
-                      name="name"
-                      placeholder={salesCopy.checkout.name}
-                      required
-                      defaultValue={academySession?.user.name}
-                      disabled={submitting}
-                    />
-                    <input
-                      className="input w-full"
-                      type="email"
-                      name="email"
-                      placeholder={salesCopy.checkout.email}
-                      required
-                      defaultValue={academySession?.user.email}
-                      disabled={submitting || !!academySession}
-                    />
-                    <input className="input w-full" name="phone" placeholder={salesCopy.checkout.phone} disabled={submitting} />
-                    <fieldset className="space-y-2" disabled={submitting}>
-                      <legend className="text-sm text-white/70">{salesCopy.checkout.payment}</legend>
-                      <label className="flex cursor-pointer items-center gap-2 text-sm">
-                        <input type="radio" name="paymentMethod" value="PIX" defaultChecked required />
-                        {salesCopy.checkout.pix}
-                      </label>
-                      <label className="flex cursor-pointer items-center gap-2 text-sm">
-                        <input type="radio" name="paymentMethod" value="CARD" required />
-                        {salesCopy.checkout.card}
-                      </label>
-                    </fieldset>
+                    <p className="text-sm text-white/70">O pagamento será realizado na InfinitePay por Pix ou cartão.</p>
                     <label className="flex items-start gap-2 text-xs text-white/65">
                       <input type="checkbox" name="acceptTerms" className="mt-0.5" required disabled={submitting} />
                       {salesCopy.checkout.terms}

@@ -14,6 +14,7 @@ import { registerMarketingPlatformRoutes } from "./modules/marketing-platform.ro
 import { registerAuthRoutes } from "./modules/auth.routes.js";
 import { registerCoursesAdminContentRoutes } from "./modules/courses-admin-content.routes.js";
 import { registerCoursesAdminRoutes } from "./modules/courses-admin.routes.js";
+import { registerAcademyCheckoutRoutes } from "./modules/academy-checkout.routes.js";
 import { registerCoursesRoutes } from "./modules/courses.routes.js";
 import { registerCourseLibraryRoutes } from "./modules/course-library.routes.js";
 import { registerFichamentoRoutes } from "./modules/fichamento.routes.js";
@@ -141,6 +142,7 @@ await registerMarketingPlatformRoutes(app);
 await registerAgencyAgentsRoutes(app);
 await registerAgencyOpsRoutes(app);
 await registerCoursesRoutes(app);
+await registerAcademyCheckoutRoutes(app);
 await registerFichamentoRoutes(app);
 await registerCourseLibraryRoutes(app);
 await registerCoursesAdminRoutes(app);
