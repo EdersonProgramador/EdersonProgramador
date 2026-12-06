@@ -2,7 +2,9 @@ version: '3.8'
 
 services:
   app:
-    build: .
+    build:
+      context: ../..
+      dockerfile: apps/amplifica-crm/Dockerfile
     ports:
       - "3009:3000"
     env_file:
