@@ -25,6 +25,8 @@ import { CadastroPage } from "./pages/CadastroPage";
 import { QualificationFormPage } from "./pages/QualificationFormPage";
 import { AgencyLoginPage } from "./pages/LoginPage";
 import { AcademyLoginPage } from "./pages/AcademyLoginPage";
+import { ForgotPasswordPage } from "./pages/ForgotPasswordPage";
+import { ResetPasswordPage } from "./pages/ResetPasswordPage";
 import { CertificateVerifyPage } from "./pages/CertificateVerifyPage";
 import { CourseStudyPage } from "./pages/CourseStudyPage";
 import { AcademyCartPage } from "./pages/AcademyCartPage";
@@ -81,6 +83,8 @@ export default function App() {
           <Route path="cliente/entrar" element={<Navigate to="/login" replace />} />
           <Route path="freelancer/entrar" element={<Navigate to="/login" replace />} />
           <Route path="academia/entrar" element={<AcademyLoginPage />} />
+          <Route path="recuperar-senha" element={<ForgotPasswordPage />} />
+          <Route path="redefinir-senha" element={<ResetPasswordPage />} />
           <Route path="conta" element={<AccountHubPage />} />
         </Route>
 

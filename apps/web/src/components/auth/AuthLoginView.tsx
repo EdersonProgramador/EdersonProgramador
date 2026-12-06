@@ -322,6 +322,17 @@ export function AuthLoginView({
               </div>
             </div>
 
+            {mode === "login" ? (
+              <p style={{ textAlign: "right", margin: 0 }}>
+                <Link
+                  to="/recuperar-senha"
+                  style={{ color: "#4f46e5", fontSize: "0.8rem", fontWeight: 600 }}
+                >
+                  Esqueci minha senha
+                </Link>
+              </p>
+            ) : null}
+
             {mode === "register" && allowRegister ? (
               <label className="flex items-start gap-2 text-xs font-medium text-gray-600">
                 <input type="checkbox" name="acceptTerms" className="mt-0.5" required />
@@ -421,6 +432,14 @@ export function AuthLoginView({
           minLength={6}
           autoComplete={mode === "login" ? "current-password" : "new-password"}
         />
+
+        {mode === "login" ? (
+          <p className="text-right text-xs">
+            <Link to="/recuperar-senha" className="text-brand-primary hover:underline">
+              Esqueci minha senha
+            </Link>
+          </p>
+        ) : null}
 
         {mode === "register" && allowRegister ? (
           <label className="flex items-start gap-2 text-sm text-[var(--app-text-muted)]">
