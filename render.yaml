@@ -70,6 +70,9 @@ projects:
                 sync: false
               - key: MERCADOPAGO_WEBHOOK_SECRET
                 sync: false
+              # Public Key (checkout transparente/Bricks) — pública, servida ao front pela API
+              - key: MERCADOPAGO_PUBLIC_KEY
+                sync: false
               # Chave do ZIP criptografado do pacote de agentes (colar no Dashboard)
               - key: PRODUCT_FILE_ENCRYPTION_KEY
                 sync: false

@@ -94,3 +94,69 @@ test("payment lookup: approved, rejected and amount conversion to cents", async 
   await assert.rejects(getMercadoPagoPayment({ accessToken: "fake-token", paymentId: "123456" }, async () =>
     new Response("error", { status: 404 })));
 });
+
+import { createMercadoPagoPayment } from "../src/integrations/mercadopago.js";
+
+test("transparent pix: fixed server amount, idempotency key and QR data", async () => {
+  let sentBody: any = null;
+  let sentHeaders: Record<string, string> = {};
+  const created = await createMercadoPagoPayment(
+    {
+      accessToken: "fake-token",
+      idempotencyKey: "order-1",
+      amountCents: 39700,
+      description: "Pacote de Agentes",
+      externalReference: "order-1",
+      notificationUrl: "https://api.example.invalid/public/product/mercadopago/webhook",
+      payerEmail: "comprador@example.invalid",
+      identification: { type: "CPF", number: "12345678909" },
+      payment: { method: "pix" }
+    },
+    async (_url, options) => {
+      sentBody = JSON.parse(String(options?.body));
+      sentHeaders = options?.headers as Record<string, string>;
+      return new Response(JSON.stringify({
+        id: 999, status: "pending", status_detail: "pending_waiting_payment",
+        point_of_interaction: { transaction_data: { qr_code: "pix-copia-e-cola", qr_code_base64: "aGVsbG8=", ticket_url: "https://www.mercadopago.com.br/ticket" } }
+      }));
+    }
+  );
+  assert.equal(sentBody.transaction_amount, 397);
+  assert.equal(sentBody.payment_method_id, "pix");
+  assert.equal(sentBody.external_reference, "order-1");
+  assert.equal(sentHeaders["X-Idempotency-Key"], "order-1");
+  assert.equal(created.pixQrCode, "pix-copia-e-cola");
+  assert.equal(created.status, "pending");
+});
+
+test("transparent card: sends only Brick token, never card data", async () => {
+  let sentBody: any = null;
+  const created = await createMercadoPagoPayment(
+    {
+      accessToken: "fake-token",
+      idempotencyKey: "order-2",
+      amountCents: 397,
+      description: "Pacote de Agentes (teste)",
+      externalReference: "order-2",
+      notificationUrl: "https://api.example.invalid/public/product/mercadopago/webhook",
+      payerEmail: "comprador@example.invalid",
+      payment: { method: "card", token: "card-token", paymentMethodId: "visa", issuerId: "25", installments: 1 }
+    },
+    async (_url, options) => {
+      sentBody = JSON.parse(String(options?.body));
+      return new Response(JSON.stringify({ id: 1000, status: "approved", status_detail: "accredited" }));
+    }
+  );
+  assert.equal(sentBody.transaction_amount, 3.97);
+  assert.equal(sentBody.token, "card-token");
+  assert.equal(sentBody.card_number, undefined);
+  assert.equal(created.status, "approved");
+  await assert.rejects(createMercadoPagoPayment(
+    {
+      accessToken: "fake-token", idempotencyKey: "x", amountCents: 50, description: "x",
+      externalReference: "x", notificationUrl: "https://api.example.invalid/hook",
+      payerEmail: "a@example.invalid", payment: { method: "pix" }
+    },
+    async () => { throw new Error("unexpected"); }
+  ));
+});

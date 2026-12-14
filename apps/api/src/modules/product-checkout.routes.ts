@@ -6,9 +6,11 @@ import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import { env } from "../env.js";
 import {
+  createMercadoPagoPayment,
   createMercadoPagoPreference,
   getMercadoPagoPayment,
   mercadoPagoConfig,
+  mercadoPagoPublicKey,
   verifyMercadoPagoWebhookSignature
 } from "../integrations/mercadopago.js";
 import { sendProductDeliveryEmail } from "../mail/send-product-delivery-email.js";
@@ -127,6 +129,129 @@ export async function registerProductCheckoutRoutes(app: FastifyInstance) {
         return reply.code(502).send({ message: "Não foi possível abrir o pagamento. Tente de novo." });
       }
       return { checkoutUrl, externalReference, accessToken };
+    }
+  );
+
+
+  // Config pública do checkout transparente: só a Public Key (pública por
+  // design). Sem ela no Render, o front mantém o Checkout Pro como reserva.
+  app.get("/public/product/checkout/config", async () => {
+    return { publicKey: mercadoPagoPublicKey(), amountCents: AGENT_PACK_PRICE_CENTS, currency: AGENT_PACK_CURRENCY };
+  });
+
+  const transparentSchema = checkoutSchema.extend({
+    payment: z.discriminatedUnion("method", [
+      z.object({
+        method: z.literal("pix"),
+        identificationType: z.enum(["CPF", "CNPJ"]),
+        identificationNumber: z.string().trim().transform((v) => v.replace(/\D/g, "")).refine((v) => v.length === 11 || v.length === 14)
+      }),
+      z.object({
+        method: z.literal("card"),
+        token: z.string().trim().min(8).max(200),
+        paymentMethodId: z.string().trim().min(2).max(40),
+        issuerId: z.string().trim().max(40).optional(),
+        installments: z.number().int().min(1).max(12),
+        identificationType: z.enum(["CPF", "CNPJ"]).optional(),
+        identificationNumber: z.string().trim().transform((v) => v.replace(/\D/g, "")).optional()
+      })
+    ])
+  });
+
+  // Checkout transparente: Pix com QR na própria página e cartão tokenizado
+  // pelo Brick. Valor fixo no servidor; liberação continua só pelo webhook.
+  app.post(
+    "/public/product/checkout/transparent",
+    { config: { rateLimit: { max: 10, timeWindow: "15 minutes" } } },
+    async (request, reply) => {
+      const settings = mercadoPagoConfig();
+      if (!settings || !mercadoPagoPublicKey() || !apiPublicUrl().startsWith("https://")) {
+        return reply.code(503).send({ message: "Pagamento temporariamente indisponível." });
+      }
+      const parsed = transparentSchema.safeParse(request.body);
+      if (!parsed.success) {
+        return reply.code(400).send({ message: "Confira nome, e-mail, WhatsApp, documento e aceite os termos." });
+      }
+      const { name, email, whatsapp, testToken, payment } = parsed.data;
+      const isTest = testToken !== undefined;
+      if (isTest && !verifyTestCheckoutToken(testToken, env.PRODUCT_FILE_ENCRYPTION_KEY)) {
+        return reply.code(403).send({ message: "Link de teste inválido ou expirado." });
+      }
+      const amountCents = isTest ? AGENT_PACK_TEST_PRICE_CENTS : AGENT_PACK_PRICE_CENTS;
+      const externalReference = randomUUID();
+      const accessToken = newSecretToken();
+      let order;
+      try {
+        order = await prisma.productOrder.create({
+          data: {
+            buyerName: name,
+            buyerEmail: email.toLowerCase(),
+            buyerWhatsapp: whatsapp,
+            amountCents,
+            isTest,
+            testTokenHash: isTest ? hashToken(testToken) : null,
+            currency: AGENT_PACK_CURRENCY,
+            externalReference,
+            accessTokenHash: hashToken(accessToken)
+          }
+        });
+      } catch {
+        return reply.code(409).send({ message: "Este link de teste já foi usado." });
+      }
+      const [firstName, ...restName] = name.split(/\s+/);
+      try {
+        const created = await createMercadoPagoPayment({
+          accessToken: settings.accessToken,
+          idempotencyKey: externalReference,
+          amountCents,
+          description: isTest ? `${AGENT_PACK_TITLE} (teste)` : AGENT_PACK_TITLE,
+          externalReference,
+          notificationUrl: `${apiPublicUrl()}/public/product/mercadopago/webhook`,
+          payerEmail: order.buyerEmail,
+          payerFirstName: firstName,
+          payerLastName: restName.join(" ") || undefined,
+          identification:
+            payment.identificationType && payment.identificationNumber
+              ? { type: payment.identificationType, number: payment.identificationNumber }
+              : undefined,
+          payment:
+            payment.method === "pix"
+              ? { method: "pix" }
+              : {
+                  method: "card",
+                  token: payment.token,
+                  paymentMethodId: payment.paymentMethodId,
+                  issuerId: payment.issuerId,
+                  installments: isTest ? 1 : payment.installments
+                }
+        });
+        const rejected = created.status === "rejected" || created.status === "cancelled";
+        await prisma.productOrder.update({
+          where: { id: order.id },
+          data: {
+            paymentId: created.id,
+            ...(rejected ? { status: "FAILED", testTokenHash: null } : {})
+          }
+        });
+        return {
+          externalReference,
+          accessToken,
+          paymentStatus: created.status,
+          paymentStatusDetail: created.statusDetail,
+          pix:
+            payment.method === "pix"
+              ? { qrCode: created.pixQrCode, qrCodeBase64: created.pixQrCodeBase64, ticketUrl: created.pixTicketUrl }
+              : null
+        };
+      } catch (error) {
+        // Falha definitiva na criação: libera o token de teste para nova tentativa.
+        await prisma.productOrder.update({
+          where: { id: order.id },
+          data: { status: "FAILED", testTokenHash: null }
+        }).catch(() => undefined);
+        request.log.warn({ err: error }, "Falha ao criar pagamento transparente do pacote de agentes");
+        return reply.code(502).send({ message: "Não foi possível processar o pagamento. Confira os dados e tente de novo." });
+      }
     }
   );
 

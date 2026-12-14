@@ -196,6 +196,11 @@ const envSchema = z
       (value) => (typeof value === "string" && value.trim() ? value.trim() : undefined),
       z.string().min(8).optional()
     ),
+    /** Public Key do Mercado Pago (checkout transparente/Bricks). Pública; servida ao front pela API. */
+    MERCADOPAGO_PUBLIC_KEY: z.preprocess(
+      (value) => (typeof value === "string" && value.trim() ? value.trim() : undefined),
+      z.string().min(8).optional()
+    ),
     /** Chave AES-256 (base64, 32 bytes) do ZIP criptografado do pacote de agentes. Sem ela, download responde 503. */
     PRODUCT_FILE_ENCRYPTION_KEY: z.preprocess(
       (value) => (typeof value === "string" && value.trim() ? value.trim() : undefined),

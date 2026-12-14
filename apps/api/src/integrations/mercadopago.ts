@@ -9,6 +9,11 @@ import { z } from "zod";
 
 export type MercadoPagoConfig = { accessToken: string; webhookSecret: string };
 
+/** Public Key do checkout transparente (pública por design; vai para o front). */
+export function mercadoPagoPublicKey(): string | null {
+  return process.env.MERCADOPAGO_PUBLIC_KEY?.trim() || null;
+}
+
 /** Lê a configuração do ambiente; null quando incompleta (checkout -> 503). */
 export function mercadoPagoConfig(): MercadoPagoConfig | null {
   const accessToken = process.env.MERCADOPAGO_ACCESS_TOKEN?.trim();
@@ -184,4 +189,118 @@ export function verifyMercadoPagoWebhookSignature(input: {
   const expected = createHmac("sha256", input.secret).update(manifest).digest();
   const received = Buffer.from(v1, "hex");
   return received.length === expected.length && timingSafeEqual(received, expected);
+}
+
+const createPaymentResponseSchema = z.object({
+  id: z.union([z.number(), z.string()]),
+  status: z.string(),
+  status_detail: z.string().nullable().optional(),
+  point_of_interaction: z
+    .object({
+      transaction_data: z
+        .object({
+          qr_code: z.string().nullable().optional(),
+          qr_code_base64: z.string().nullable().optional(),
+          ticket_url: z.string().nullable().optional()
+        })
+        .nullable()
+        .optional()
+    })
+    .nullable()
+    .optional()
+});
+
+export type MercadoPagoCreatedPayment = {
+  id: string;
+  status: string;
+  statusDetail: string | null;
+  pixQrCode: string | null;
+  pixQrCodeBase64: string | null;
+  pixTicketUrl: string | null;
+};
+
+/**
+ * Cria pagamento transparente (Pix ou cartão tokenizado pelo Brick).
+ * Valor sempre definido pelo servidor; dados de cartão nunca passam aqui,
+ * só o token gerado pelo SDK do Mercado Pago no navegador do comprador.
+ */
+export async function createMercadoPagoPayment(
+  input: {
+    accessToken: string;
+    idempotencyKey: string;
+    amountCents: number;
+    description: string;
+    externalReference: string;
+    notificationUrl: string;
+    payerEmail: string;
+    payerFirstName?: string;
+    payerLastName?: string;
+    identification?: { type: string; number: string };
+    payment:
+      | { method: "pix" }
+      | {
+          method: "card";
+          token: string;
+          paymentMethodId: string;
+          issuerId?: string;
+          installments: number;
+        };
+  },
+  fetcher: typeof fetch = fetch
+): Promise<MercadoPagoCreatedPayment> {
+  if (
+    !input.accessToken.trim() ||
+    !input.idempotencyKey.trim() ||
+    !Number.isSafeInteger(input.amountCents) ||
+    input.amountCents < 100 ||
+    !input.externalReference.trim() ||
+    !isHttpsUrl(input.notificationUrl) ||
+    !input.payerEmail.includes("@")
+  ) {
+    throw new Error("Dados inválidos para criar pagamento Mercado Pago.");
+  }
+  const paymentFields =
+    input.payment.method === "pix"
+      ? { payment_method_id: "pix" }
+      : {
+          token: input.payment.token,
+          payment_method_id: input.payment.paymentMethodId,
+          ...(input.payment.issuerId ? { issuer_id: input.payment.issuerId } : {}),
+          installments: input.payment.installments
+        };
+  const response = await fetcher("https://api.mercadopago.com/v1/payments", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${input.accessToken}`,
+      "X-Idempotency-Key": input.idempotencyKey
+    },
+    body: JSON.stringify({
+      transaction_amount: input.amountCents / 100,
+      description: input.description.slice(0, 256),
+      external_reference: input.externalReference,
+      notification_url: input.notificationUrl,
+      statement_descriptor: "EDERSON AGENTES",
+      ...paymentFields,
+      payer: {
+        email: input.payerEmail,
+        ...(input.payerFirstName ? { first_name: input.payerFirstName } : {}),
+        ...(input.payerLastName ? { last_name: input.payerLastName } : {}),
+        ...(input.identification ? { identification: input.identification } : {})
+      }
+    }),
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!response.ok) throw new Error("Falha ao criar pagamento no Mercado Pago.");
+  const parsed = createPaymentResponseSchema.safeParse(await response.json());
+  if (!parsed.success) throw new Error("Resposta de pagamento Mercado Pago inválida.");
+  const tx = parsed.data.point_of_interaction?.transaction_data;
+  return {
+    id: String(parsed.data.id),
+    status: parsed.data.status,
+    statusDetail: parsed.data.status_detail ?? null,
+    pixQrCode: tx?.qr_code ?? null,
+    pixQrCodeBase64: tx?.qr_code_base64 ?? null,
+    pixTicketUrl: tx?.ticket_url ?? null
+  };
 }
