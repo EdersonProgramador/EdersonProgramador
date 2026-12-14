@@ -224,6 +224,9 @@ export function AgencyProductCheckoutPage() {
     if (method !== "card" || !publicKey) return;
     let cancelled = false;
     setCardState("loading");
+    const readyTimeout = window.setTimeout(() => {
+      if (!cancelled) setCardState((st) => (st === "ready" ? st : "error"));
+    }, 20000);
     (async () => {
       try {
         await loadMercadoPagoSdk();
@@ -252,7 +255,7 @@ export function AgencyProductCheckoutPage() {
             paymentMethods: { maxInstallments: isTest ? 1 : 12 }
           },
           callbacks: {
-            onReady: () => { if (!cancelled) setCardState("ready"); },
+            onReady: () => { window.clearTimeout(readyTimeout); if (!cancelled) setCardState("ready"); },
             onSubmit: (formData: MpCardFormData) =>
               new Promise<void>((resolve, reject) => {
                 setBusy(true); setError(null); setNotice(null);
@@ -284,7 +287,7 @@ export function AgencyProductCheckoutPage() {
         if (!cancelled) setCardState("error");
       }
     })();
-    return () => { cancelled = true; brickRef.current?.unmount(); brickRef.current = null; };
+    return () => { cancelled = true; window.clearTimeout(readyTimeout); brickRef.current?.unmount(); brickRef.current = null; };
   }, [method, publicKey, amount, isTest, submitTransparent, cardRetry]);
 
   function markAllTouched() {
