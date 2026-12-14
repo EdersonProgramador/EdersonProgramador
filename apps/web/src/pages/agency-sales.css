@@ -347,3 +347,47 @@
   .sp .marquee .track{animation:none}
   .sp .cta{transition:none}
 }
+
+/* ===== Design motion system + cores por time (14/12/2026) ===== */
+.sp{--ease:cubic-bezier(.22,1,.36,1);--dur:.7s;--dur-fast:.25s;
+  --c-pesquisa:#22d3ee;--c-copy:#a78bfa;--c-criacao:#f472b6;--c-midia:#fb923c;--c-tecnologia:#34d399;--c-dados:#fbbf24}
+.sp .bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;pointer-events:none;
+  mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+.sp .bg-img.dim{opacity:.38}
+.sp .hero .wrap{position:relative;z-index:1}
+.sp .reveal{opacity:0;transform:translateY(28px);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.sp .reveal.in{opacity:1;transform:none}
+.sp .profiles .reveal:nth-child(2),.sp .deliver .reveal:nth-child(2),.sp .pains .reveal:nth-child(2){transition-delay:.08s}
+.sp .profiles .reveal:nth-child(3),.sp .deliver .reveal:nth-child(3),.sp .pains .reveal:nth-child(3){transition-delay:.16s}
+.sp .profiles .reveal:nth-child(4),.sp .deliver .reveal:nth-child(4){transition-delay:.24s}
+.sp .profile,.sp .dcard,.sp .pain,.sp .func,.sp .extra,.sp .scene{transition:transform var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
+.sp .profile:hover,.sp .extra:hover,.sp .scene:hover{transform:translateY(-6px);border-color:rgba(103,232,249,.45);box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 34px rgba(34,211,238,.14)}
+.sp .dcard:hover,.sp .pain:hover,.sp .func:hover{transform:translateY(-6px);box-shadow:0 28px 56px rgba(10,16,32,.16)}
+.sp .cta{position:relative;overflow:hidden;transition:transform var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)}
+.sp .cta::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+.sp .cta:hover::after{transform:translateX(120%)}
+.sp .cta:active{transform:translateY(0) scale(.98)}
+.sp .product-img{margin:56px auto 0;max-width:960px;border-radius:28px;overflow:hidden;border:1px solid var(--line-l);box-shadow:0 50px 110px rgba(5,10,28,.35)}
+.sp .product-img img{display:block;width:100%;height:auto}
+.sp .scene .art{display:flex;align-items:flex-end;justify-content:center}
+.sp .scene-img{height:190px;width:auto;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5));animation:sp-float 5s ease-in-out infinite}
+.sp .scene:nth-child(2) .scene-img{animation-delay:.6s}.sp .scene:nth-child(3) .scene-img{animation-delay:1.2s}
+.sp .scene:nth-child(4) .scene-img{animation-delay:1.8s}.sp .scene:nth-child(5) .scene-img{animation-delay:2.4s}
+.sp .scene:nth-child(6) .scene-img{animation-delay:3s}
+@keyframes sp-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.sp .team .n{border-color:var(--c);color:var(--c)}
+.sp .team li::before{background:var(--c)}
+.sp .team .value b{color:var(--c)}
+.sp .team .kicker span:last-child{color:var(--c)}
+.sp .iface{border-color:color-mix(in srgb,var(--c) 35%,transparent);transition:box-shadow var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)}
+.sp .iface:hover{transform:translateY(-4px);box-shadow:0 34px 80px rgba(0,0,0,.45),0 0 44px color-mix(in srgb,var(--c) 28%,transparent)}
+.sp .team-img{display:block;width:min(300px,80%);margin:0 auto 8px;border-radius:20px;animation:sp-float 6s ease-in-out infinite}
+.sp .marquee{background:linear-gradient(92deg,#22d3ee,#a78bfa,#f472b6,#fb923c,#34d399)}
+.sp .extras .extra:nth-child(1) .ico{color:var(--c-pesquisa)}.sp .extras .extra:nth-child(2) .ico{color:var(--c-copy)}
+.sp .extras .extra:nth-child(3) .ico{color:var(--c-criacao)}.sp .extras .extra:nth-child(4) .ico{color:var(--c-midia)}
+.sp .extras .extra:nth-child(5) .ico{color:var(--c-tecnologia)}.sp .extras .extra:nth-child(6) .ico{color:var(--c-dados)}
+@media (prefers-reduced-motion:reduce){
+  .sp .reveal{opacity:1;transform:none;transition:none}
+  .sp .scene-img,.sp .team-img{animation:none}
+  .sp .cta::after{display:none}
+}

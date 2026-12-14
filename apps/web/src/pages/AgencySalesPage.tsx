@@ -197,6 +197,9 @@ const SCENES = [
 const TEAMS = [
   {
     name: "Time de pesquisa",
+    img: "/images/agentes/agente-pesquisa.webp",
+    color: "#22d3ee",
+    alt: "Bonequinho do agente de pesquisa com lupa",
     headline: "Você diz o mercado. Eles trazem o mapa.",
     items: [
       "Pesquisa concorrentes, público e preços praticados",
@@ -210,6 +213,9 @@ const TEAMS = [
   },
   {
     name: "Time de copy",
+    img: "/images/agentes/agente-copy.webp",
+    color: "#a78bfa",
+    alt: "Bonequinho do agente de copy com caneta gigante",
     headline: "Você conta a ideia. Eles escrevem.",
     items: [
       "Desenha a oferta: promessa, mecanismo e objeções respondidas",
@@ -223,6 +229,9 @@ const TEAMS = [
   },
   {
     name: "Time de criação",
+    img: "/images/agentes/agente-criacao.webp",
+    color: "#f472b6",
+    alt: "Bonequinho do agente de criação com câmera",
     headline: "Você aprova o texto. Eles fazem a peça.",
     items: [
       "Monta a estrutura da página sobre um modelo profissional",
@@ -236,6 +245,9 @@ const TEAMS = [
   },
   {
     name: "Time de mídia",
+    img: "/images/agentes/agente-midia.webp",
+    color: "#fb923c",
+    alt: "Bonequinho do agente de mídia com megafone",
     headline: "Você dá o ok. Eles preparam o ar.",
     items: [
       "Planeja campanha, público, orçamento e testes",
@@ -249,6 +261,9 @@ const TEAMS = [
   },
   {
     name: "Time de tecnologia",
+    img: "/images/agentes/agente-tecnologia.webp",
+    color: "#34d399",
+    alt: "Bonequinho do agente de tecnologia com laptop",
     headline: "Você pede a ligação. Eles fazem funcionar.",
     items: [
       "Monta páginas, formulários e caminhos de contato",
@@ -262,6 +277,9 @@ const TEAMS = [
   },
   {
     name: "Time de dados",
+    img: "/images/agentes/agente-dados.webp",
+    color: "#fbbf24",
+    alt: "Bonequinho do agente de dados com gráficos",
     headline: "Você pergunta. Eles mostram o que funcionou.",
     items: [
       "Organiza números de campanha, conteúdo e vendas",
@@ -329,7 +347,20 @@ function Manifesto() {
   );
 }
 
+function useReveal() {
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll(".sp .reveal"));
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
+      { threshold: 0.12 }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
 export function AgencySalesPage() {
+  useReveal();
   usePageMeta(
     "Agentes de IA em arquivos — Claude, Cursor, Muse e OpenBot | Ederson Almeida",
     "Instale um time de agentes de IA por R$ 397 à vista: pesquisa, copy, criação, mídia, tecnologia e dados trabalhando na conversa. Você instala, conversa e aprova."
@@ -338,6 +369,7 @@ export function AgencySalesPage() {
     <div className="sp">
       {/* 1 — Hero */}
       <section className="dark grid-tex glow hero">
+        <img className="bg-img" src="/images/agentes/hero-sala-de-comando.webp" alt="" aria-hidden loading="eager" />
         <div className="wrap" style={{ position: "relative", zIndex: 1 }}>
           <Logo />
           <h1>
@@ -387,7 +419,7 @@ export function AgencySalesPage() {
           </p>
           <div className="profiles">
             {PROFILES.map((p) => (
-              <article className="profile" key={p.tag}>
+              <article className="profile reveal" key={p.tag}>
                 <span className="tag">{p.tag}</span>
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>
@@ -412,7 +444,7 @@ export function AgencySalesPage() {
           </div>
           <div className="deliver">
             {DELIVERABLES.map((d) => (
-              <article className="dcard" key={d.title}>
+              <article className="dcard reveal" key={d.title}>
                 <div className="mock" style={{ padding: 0 }}>{d.mock}</div>
                 <div className="body">
                   <h3>{d.title}</h3>
@@ -438,7 +470,7 @@ export function AgencySalesPage() {
           </div>
           <div className="pains">
             {PAINS.map((p) => (
-              <article className="pain" key={p.title}>
+              <article className="pain reveal" key={p.title}>
                 <span className="ico" aria-hidden>{p.icon}</span>
                 <h3>{p.title}</h3>
                 <ul>
@@ -457,6 +489,7 @@ export function AgencySalesPage() {
 
       {/* 5 — Manifesto */}
       <section className="dark grid-tex pad">
+        <img className="bg-img dim" src="/images/agentes/background-manifesto.webp" alt="" aria-hidden loading="lazy" />
         <div className="wrap" style={{ position: "relative", zIndex: 1 }}>
           <Manifesto />
         </div>
@@ -473,7 +506,7 @@ export function AgencySalesPage() {
           </div>
           <div className="funcs">
             {FUNCTIONS.map((f) => (
-              <article className="func" key={f.n}>
+              <article className="func reveal" key={f.n}>
                 <p className="num">{f.n}</p>
                 <h3>{f.title}</h3>
                 <p>{f.text}</p>
@@ -492,6 +525,9 @@ export function AgencySalesPage() {
               Você instala uma vez e passa a pedir o trabalho como quem pede
               para um time sentado ao seu lado.
             </p>
+            <figure className="product-img reveal">
+              <img src="/images/agentes/mockup-notebook-agentes.webp" alt="Notebook com painel do time de agentes de IA trabalhando" loading="lazy" />
+            </figure>
             <div className="laptop" aria-hidden>
               <div className="screen">
                 <div className="inner">
@@ -554,9 +590,10 @@ export function AgencySalesPage() {
             </p>
           </div>
           <div className="rail">
-            {SCENES.map((s) => (
+            {SCENES.map((s, si) => (
               <article className="scene" key={s.tag}>
                 <div className={`art ${s.cls}`}>
+                  <img className="scene-img" src={TEAMS[si].img} alt={TEAMS[si].alt} loading="lazy" />
                   <div className="mock">
                     <div className="bar"><i /><i /><i /></div>
                     <div className="skl g" style={{ width: "58%" }} />
@@ -588,7 +625,7 @@ export function AgencySalesPage() {
             </h2>
           </div>
           {TEAMS.map((t, i) => (
-            <div className="team" key={t.name}>
+            <div className="team reveal" key={t.name} style={{ ["--c" as string]: t.color }}>
               <div>
                 <div className="kicker">
                   <span className="n">{i + 1}</span>
@@ -602,7 +639,8 @@ export function AgencySalesPage() {
                   É <b>{t.value}</b> — sem contratar, sem esperar fila.
                 </p>
               </div>
-              <div className="iface" aria-hidden>
+              <div className="iface">
+                <img className="team-img" src={t.img} alt={t.alt} loading="lazy" />
                 <div className="head">
                   <b>{t.name}</b>
                   <span>● trabalhando</span>
@@ -627,7 +665,7 @@ export function AgencySalesPage() {
           </div>
           <div className="extras">
             {EXTRAS.map((e) => (
-              <article className="extra" key={e.title}>
+              <article className="extra reveal" key={e.title}>
                 <span className="ico" aria-hidden>{e.icon}</span>
                 <h3>{e.title}</h3>
                 <p>{e.text}</p>
@@ -675,6 +713,7 @@ export function AgencySalesPage() {
 
       {/* 11 — Oferta */}
       <section className="dark grid-tex glow pad">
+        <img className="bg-img dim" src="/images/agentes/background-oferta.webp" alt="" aria-hidden loading="lazy" />
         <div className="wrap" style={{ position: "relative", zIndex: 1 }}>
           <div className="head-c">
             <p className="eyebrow">A oferta</p>
