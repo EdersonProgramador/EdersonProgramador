@@ -2,6 +2,13 @@ import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { submitLeadCapture } from "../lib/submit-lead-capture";
 
+/**
+ * VSL da página de vendas. Quando o vídeo estiver pronto, basta preencher
+ * com a URL de embed (ex.: https://www.youtube-nocookie.com/embed/VIDEO_ID).
+ * O frame-src da CSP já permite youtube-nocookie/youtube. Sem autoplay.
+ */
+const VSL_EMBED_URL: string | null = null;
+
 const WHATSAPP_GROUP_URL =
   "https://chat.whatsapp.com/JLrwZInE35f8I5hbBgAvkb?s=sw&p=i&iam=2";
 
@@ -387,6 +394,29 @@ export function AgencySalesPage() {
             criam, planejam e organizam — e você aprova. Pacote completo por{" "}
             <strong className="text-white">R$ 397 à vista</strong>.
           </p>
+          <div className="mx-auto mt-12 max-w-3xl">
+            <div className="relative aspect-video overflow-hidden rounded-3xl border border-white/15 bg-black/60 shadow-2xl shadow-emerald-500/10">
+              {VSL_EMBED_URL ? (
+                <iframe
+                  src={VSL_EMBED_URL}
+                  title="Vídeo de apresentação do pacote de agentes"
+                  className="absolute inset-0 h-full w-full"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              ) : (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[radial-gradient(32rem_16rem_at_50%_0%,rgba(52,211,153,0.20),transparent)] px-6 text-center">
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full border border-emerald-400/40 bg-emerald-400/10 text-2xl text-emerald-300">
+                    ▶
+                  </span>
+                  <p className="font-bold text-zinc-100">
+                    Veja os agentes trabalhando na prática
+                  </p>
+                  <p className="text-sm text-zinc-400">VSL em produção</p>
+                </div>
+              )}
+            </div>
+          </div>
           <div className="mt-9 flex justify-center">
             <CtaButtons />
           </div>
