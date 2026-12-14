@@ -151,6 +151,8 @@ export function AgencyProductCheckoutPage() {
   const [pixSeconds, setPixSeconds] = useState(0);
   const [copied, setCopied] = useState(false);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const [cardState, setCardState] = useState<"loading" | "ready" | "error">("loading");
+  const [cardRetry, setCardRetry] = useState(0);
   const formRef = useRef({ name, email, whatsapp, accept });
   formRef.current = { name, email, whatsapp, accept };
   const brickRef = useRef<MpBrickController | null>(null);
@@ -221,6 +223,7 @@ export function AgencyProductCheckoutPage() {
   useEffect(() => {
     if (method !== "card" || !publicKey) return;
     let cancelled = false;
+    setCardState("loading");
     (async () => {
       try {
         await loadMercadoPagoSdk();
@@ -249,7 +252,7 @@ export function AgencyProductCheckoutPage() {
             paymentMethods: { maxInstallments: isTest ? 1 : 12 }
           },
           callbacks: {
-            onReady: () => undefined,
+            onReady: () => { if (!cancelled) setCardState("ready"); },
             onSubmit: (formData: MpCardFormData) =>
               new Promise<void>((resolve, reject) => {
                 setBusy(true); setError(null); setNotice(null);
@@ -274,15 +277,15 @@ export function AgencyProductCheckoutPage() {
                   })
                   .finally(() => setBusy(false));
               }),
-            onError: () => setError("Confira os dados do cartão e tente de novo.")
+            onError: () => { if (!cancelled) setCardState((st) => (st === "ready" ? st : "error")); }
           }
         });
       } catch {
-        if (!cancelled) setError("Não foi possível carregar o formulário de cartão. Tente o Pix ou recarregue a página.");
+        if (!cancelled) setCardState("error");
       }
     })();
     return () => { cancelled = true; brickRef.current?.unmount(); brickRef.current = null; };
-  }, [method, publicKey, amount, isTest, submitTransparent]);
+  }, [method, publicKey, amount, isTest, submitTransparent, cardRetry]);
 
   function markAllTouched() {
     setTouched({ name: true, email: true, whatsapp: true, document: true });
@@ -423,6 +426,16 @@ export function AgencyProductCheckoutPage() {
                     )
                   ) : (
                     <>
+                      {cardState === "loading" ? (
+                        <div className="co-brick-state" role="status"><span className="co-spin" /> Carregando formulário de cartão seguro do Mercado Pago…</div>
+                      ) : null}
+                      {cardState === "error" ? (
+                        <div className="co-brick-state err" role="alert">
+                          <span>Não foi possível carregar o formulário de cartão.</span>
+                          <button type="button" className="co-copy" onClick={() => setCardRetry((n) => n + 1)}>Tentar de novo</button>
+                          <span>Se persistir, pague no Pix ou use o checkout alternativo abaixo.</span>
+                        </div>
+                      ) : null}
                       <div id="cardPaymentBrick_container" className="co-brick" />
                       <p className="co-brick-note">Dados do cartão são enviados direto ao Mercado Pago e nunca passam pelo nosso servidor.</p>
                     </>
