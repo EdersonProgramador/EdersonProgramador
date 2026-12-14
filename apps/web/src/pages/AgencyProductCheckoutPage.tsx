@@ -33,7 +33,10 @@ const inputClass =
   "w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-zinc-100 placeholder:text-zinc-500 outline-none focus:border-sky-400";
 
 export function AgencyProductCheckoutPage() {
-  usePageMeta("Comprar o pacote de agentes — R$ 397");
+  const [searchParams] = useSearchParams();
+  const testToken = searchParams.get("teste") ?? undefined;
+  const isTest = !!testToken;
+  usePageMeta(isTest ? "Teste de compra — R$ 3,97" : "Comprar o pacote de agentes — R$ 397");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
@@ -49,7 +52,7 @@ export function AgencyProductCheckoutPage() {
     try {
       const res = await apiPost<{ checkoutUrl: string; externalReference: string; accessToken: string }>(
         "/public/product/checkout",
-        { name, email, whatsapp, acceptTerms: true }
+        { name, email, whatsapp, acceptTerms: true, ...(testToken ? { testToken } : {}) }
       );
       sessionStorage.setItem(
         `product-order-${res.externalReference}`,
@@ -66,7 +69,7 @@ export function AgencyProductCheckoutPage() {
     <Shell>
       <p className="text-sm font-bold uppercase tracking-widest text-sky-400">Checkout seguro · Mercado Pago</p>
       <h1 className="mt-3 text-4xl font-extrabold leading-tight">
-        Pacote de agentes de IA por <span className="text-sky-400">R$ 397</span> à vista
+        Pacote de agentes de IA por <span className="text-sky-400">{isTest ? "R$ 3,97 (teste)" : "R$ 397"}</span> à vista
       </h1>
       <p className="mt-4 text-zinc-300">
         Arquivos prontos para instalar no Claude, Cursor, Muse ou OpenBot. Depois do pagamento
@@ -99,7 +102,7 @@ export function AgencyProductCheckoutPage() {
           disabled={busy || !accept}
           className="w-full rounded-full bg-sky-500 px-6 py-4 text-base font-extrabold uppercase tracking-wide text-white transition hover:bg-sky-400 disabled:opacity-50"
         >
-          {busy ? "Abrindo pagamento…" : "Pagar R$ 397 no Mercado Pago"}
+          {busy ? "Abrindo pagamento…" : isTest ? "Pagar R$ 3,97 no Mercado Pago (teste)" : "Pagar R$ 397 no Mercado Pago"}
         </button>
         <p className="text-center text-xs text-zinc-500">
           Pagamento processado pelo Mercado Pago. O download só é liberado após a confirmação do pagamento.

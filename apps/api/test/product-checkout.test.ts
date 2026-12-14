@@ -10,7 +10,10 @@ import {
   encryptProductFile,
   hashToken,
   newSecretToken,
-  tokenMatches
+  signTestCheckoutToken,
+  tokenMatches,
+  verifyTestCheckoutToken,
+  AGENT_PACK_TEST_PRICE_CENTS
 } from "../src/products/agent-pack.js";
 import { verifyMercadoPagoWebhookSignature } from "../src/integrations/mercadopago.js";
 import { createHmac } from "node:crypto";
@@ -91,4 +94,16 @@ test("assinatura do webhook: válida passa, adulterada não", () => {
     verifyMercadoPagoWebhookSignature({ secret, xSignature: undefined, xRequestId: "req-1", dataId: "12345" }),
     false
   );
+});
+
+test("token de teste: válido passa, expirado/adulterado/chave errada não; preço R$ 3,97", () => {
+  const key = randomBytes(32).toString("base64");
+  const token = signTestCheckoutToken(key, Date.now() + 60_000);
+  assert.equal(AGENT_PACK_TEST_PRICE_CENTS, 397);
+  assert.equal(verifyTestCheckoutToken(token, key), true);
+  assert.equal(verifyTestCheckoutToken(token, randomBytes(32).toString("base64")), false);
+  assert.equal(verifyTestCheckoutToken(signTestCheckoutToken(key, Date.now() - 1000), key), false);
+  assert.equal(verifyTestCheckoutToken(`${token}x`, key), false);
+  assert.equal(verifyTestCheckoutToken("", key), false);
+  assert.equal(verifyTestCheckoutToken(token, undefined), false);
 });

@@ -16,6 +16,7 @@ import { prisma } from "../prisma.js";
 import {
   AGENT_PACK_CURRENCY,
   AGENT_PACK_PRICE_CENTS,
+  AGENT_PACK_TEST_PRICE_CENTS,
   AGENT_PACK_TITLE,
   DOWNLOAD_MAX_USES,
   DOWNLOAD_TTL_MS,
@@ -24,7 +25,8 @@ import {
   downloadAllowed,
   hashToken,
   newSecretToken,
-  tokenMatches
+  tokenMatches,
+  verifyTestCheckoutToken
 } from "../products/agent-pack.js";
 
 function webOrigin(): string {
@@ -61,7 +63,8 @@ const checkoutSchema = z.object({
     .trim()
     .transform((v) => v.replace(/\D/g, ""))
     .refine((v) => v.length >= 10 && v.length <= 15, "WhatsApp inválido."),
-  acceptTerms: z.literal(true)
+  acceptTerms: z.literal(true),
+  testToken: z.string().trim().min(20).max(300).optional()
 });
 
 export async function registerProductCheckoutRoutes(app: FastifyInstance) {
@@ -77,20 +80,32 @@ export async function registerProductCheckoutRoutes(app: FastifyInstance) {
       if (!parsed.success) {
         return reply.code(400).send({ message: "Confira nome, e-mail e WhatsApp e aceite os termos." });
       }
-      const { name, email, whatsapp } = parsed.data;
+      const { name, email, whatsapp, testToken } = parsed.data;
+      const isTest = testToken !== undefined;
+      if (isTest && !verifyTestCheckoutToken(testToken, env.PRODUCT_FILE_ENCRYPTION_KEY)) {
+        return reply.code(403).send({ message: "Link de teste inválido ou expirado." });
+      }
+      const amountCents = isTest ? AGENT_PACK_TEST_PRICE_CENTS : AGENT_PACK_PRICE_CENTS;
       const externalReference = randomUUID();
       const accessToken = newSecretToken();
-      const order = await prisma.productOrder.create({
+      let order;
+      try {
+        order = await prisma.productOrder.create({
         data: {
           buyerName: name,
           buyerEmail: email.toLowerCase(),
           buyerWhatsapp: whatsapp,
-          amountCents: AGENT_PACK_PRICE_CENTS,
+          amountCents,
+          isTest,
+          testTokenHash: isTest ? hashToken(testToken) : null,
           currency: AGENT_PACK_CURRENCY,
           externalReference,
           accessTokenHash: hashToken(accessToken)
         }
-      });
+        });
+      } catch {
+        return reply.code(409).send({ message: "Este link de teste já foi usado." });
+      }
       const backBase = `${webOrigin()}/compra/obrigado?ref=${externalReference}`;
       let checkoutUrl: string;
       try {
@@ -103,7 +118,7 @@ export async function registerProductCheckoutRoutes(app: FastifyInstance) {
             pending: `${backBase}&status=pending`,
             failure: `${backBase}&status=failure`
           },
-          items: [{ title: AGENT_PACK_TITLE, quantity: 1, unitPriceCents: AGENT_PACK_PRICE_CENTS }],
+          items: [{ title: isTest ? `${AGENT_PACK_TITLE} (teste)` : AGENT_PACK_TITLE, quantity: 1, unitPriceCents: amountCents }],
           payerEmail: order.buyerEmail
         });
       } catch (error) {

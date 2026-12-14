@@ -668,6 +668,8 @@ model ProductOrder {
   paymentId         String?
   externalReference String    @unique
   accessTokenHash   String
+  isTest            Boolean   @default(false)
+  testTokenHash     String?   @unique
   downloadTokenHash String?
   emailTokenHash    String?
   downloadExpiresAt DateTime?
