@@ -22,9 +22,9 @@ import { AmplificaCrmLandingPage } from "./pages/AmplificaCrmLandingPage";
 import {
   AgencyCapturePage,
   AgencyHomePage,
-  AgencySalesPage,
   AgencyThanksPage
 } from "./pages/AgencySitePages";
+import { AgencySalesPage } from "./pages/AgencySalesPage";
 import { LandingPage } from "./pages/LandingPage";
 import { LaunchPublicPage } from "./pages/LaunchPublicPage";
 import { CadastroPage } from "./pages/CadastroPage";
