@@ -16,60 +16,60 @@ function usePageMeta(title: string, description: string) {
 const TEAMS = [
   {
     icon: "◎",
-    name: "Pesquisa local",
-    text: "Olhamos seu bairro, seus concorrentes próximos e o que o cliente da região procura no Google antes de comprar."
+    name: "Time de pesquisa",
+    text: "Os agentes pesquisam mercado, concorrentes, público e oportunidades, e entregam o resumo pronto para você decidir."
   },
   {
     icon: "✎",
-    name: "Textos que vendem sem exagero",
-    text: "Descrição do Google, mensagens do WhatsApp, legendas e chamadas escritas na linguagem do seu cliente, sem promessa milagrosa."
+    name: "Time de copy",
+    text: "Os agentes escrevem páginas, anúncios, e-mails, legendas e roteiros na sua voz. Você lê, ajusta se quiser e aprova."
   },
   {
     icon: "✦",
-    name: "Criação com IA, revisão humana",
-    text: "Artes, posts e Reels produzidos com inteligência artificial e revisados antes de publicar. A foto real do seu comércio prova a oferta."
+    name: "Time de criação",
+    text: "Os agentes criam ideias, roteiros, artes e campanhas completas a partir de uma conversa. Você só escolhe e aprova."
   },
   {
     icon: "➤",
-    name: "Mídia e divulgação",
-    text: "Organização dos canais onde seu cliente já está. Anúncio pago só entra quando você aprova a verba e vê a campanha antes."
+    name: "Time de mídia",
+    text: "Os agentes planejam campanhas, públicos, criativos e testes de anúncio. Nada vai ao ar sem a sua aprovação."
   },
   {
     icon: "⚙",
-    name: "Tecnologia e automação",
-    text: "Página de link, catálogo no WhatsApp Business, respostas rápidas e estrutura pronta para o cliente chamar sem fricção."
+    name: "Time de tecnologia",
+    text: "Os agentes montam páginas, automações, integrações e estrutura técnica, explicando cada passo em linguagem simples."
   },
   {
     icon: "▦",
-    name: "Leitura dos números",
-    text: "Acompanhamos o que foi publicado, o que gerou conversa e o que ajustar. Decisão com dado, não com achismo."
+    name: "Time de dados",
+    text: "Os agentes organizam números, leem resultados e apontam o próximo ajuste. Decisão com dado, não com achismo."
   }
 ];
 
 const FAQ = [
   {
-    q: "Preciso aparecer em vídeo?",
-    a: "Não. Dá para divulgar com foto real do comércio, dos produtos e do atendimento, com artes e Reels produzidos com IA. Se um dia você quiser aparecer, a gente adapta."
+    q: "O que exatamente eu recebo?",
+    a: "Um pacote de arquivos de instruções e agentes prontos para configurar no Claude, no Cursor, no Muse e no OpenBot. Você instala seguindo o guia, conversa com os agentes e aprova o que eles produzem."
   },
   {
-    q: "Precisa pagar mensalidade?",
-    a: "Não na implantação. O Sprint é pagamento único de R$ 497 no Pix, sem mensalidade obrigatória. Se depois fizer sentido continuar com acompanhamento mensal, isso é uma conversa separada, com valor combinado antes."
+    q: "Quem faz o trabalho: você ou os agentes?",
+    a: "Os agentes. Eu sou o criador do pacote: organizei os times, as instruções e o método. Depois de instalar, quem pesquisa, escreve, cria, planeja mídia, monta tecnologia e lê os dados são os agentes, na sua conversa."
   },
   {
-    q: "O prazo de 72 horas depende de quê?",
-    a: "Das informações que só você tem: acessos do Google e do WhatsApp, fotos do comércio e dos produtos e a aprovação do material. Com isso em mãos, a entrega é em até 72 horas."
+    q: "Preciso saber programar?",
+    a: "Não para usar. A instalação é guiada passo a passo e o uso é por conversa: você pede, o agente entrega, você aprova ou pede ajuste. Conhecimento técnico ajuda, mas não é requisito."
   },
   {
-    q: "Atende qual região?",
-    a: "O foco é Ananindeua e Belém, onde conhecemos o comércio local de perto. Comércios de outras cidades podem ser avaliados caso a caso, porque quase tudo é feito online."
+    q: "Funciona em quais plataformas?",
+    a: "O pacote traz arquivos de configuração para Claude, Cursor, Muse e OpenBot. Cada plataforma tem seu jeito de instalar, e o guia mostra o caminho de cada uma. Não prometemos compatibilidade além desses arquivos de configuração."
   },
   {
-    q: "O que vocês precisam de mim?",
-    a: "Acessos, fotos, informações básicas do negócio (horário, endereço, produtos e preços) e a sua aprovação. Você aprova, a agência executa. Nada vai ao ar sem você ver antes."
+    q: "Qual é o preço?",
+    a: "As condições de lançamento serão anunciadas primeiro no grupo do WhatsApp. Entre na lista para receber o acesso e o valor assim que abrir, sem compromisso."
   },
   {
-    q: "Vocês garantem vendas?",
-    a: "Não, e desconfie de quem garante. O que entregamos é estrutura profissional pronta para ser encontrado no Google, atender bem no WhatsApp e divulgar com constância. Venda depende também de preço, atendimento e produto."
+    q: "Os agentes garantem vendas ou resultados?",
+    a: "Não, e desconfie de quem garante. Os agentes executam o trabalho de pesquisa, copy, criação, mídia, tecnologia e dados com método. Resultado depende também da sua oferta, do seu mercado e da sua aprovação nas decisões."
   }
 ];
 
@@ -85,7 +85,7 @@ function Shell({ children }: { children: ReactNode }) {
             <span className="leading-tight">
               <span className="block font-bold">Ederson Almeida</span>
               <span className="block text-xs text-zinc-400">
-                Agência para pequenos comércios
+                Agentes de IA em arquivos
               </span>
             </span>
           </Link>
@@ -110,8 +110,8 @@ function Shell({ children }: { children: ReactNode }) {
           <div>
             <p className="font-bold text-zinc-100">Ederson Almeida</p>
             <p className="mt-2">
-              Agência de IA, branding e marketing para pequenos comércios de
-              Ananindeua e Belém. Autor de “IA no Balcão”.
+              Criador do pacote de agentes de IA em arquivos para Claude,
+              Cursor, Muse e OpenBot. Autor de “IA no Balcão”.
             </p>
           </div>
           <div className="flex flex-col gap-2">
@@ -122,13 +122,12 @@ function Shell({ children }: { children: ReactNode }) {
           </div>
           <div className="flex flex-col gap-2">
             <Link className="hover:text-white" to="/login">Área do cliente</Link>
-            <Link className="hover:text-white" to="/agencia/admin">Painel da agência</Link>
+            <Link className="hover:text-white" to="/agencia/admin">Painel</Link>
             <a className="hover:text-white" href="/privacidade">Política de Privacidade</a>
           </div>
         </div>
         <p className="border-t border-white/5 px-5 py-4 text-center text-xs text-zinc-500">
-          © {new Date().getFullYear()} Ederson Samuel de Sousa Almeida. Sem promessa de
-          vendas: estrutura, constância e transparência.
+          © {new Date().getFullYear()} Ederson Samuel de Sousa Almeida. Sem promessa de resultados: método, arquivos prontos e você no comando da aprovação.
         </p>
       </footer>
     </div>
@@ -210,8 +209,8 @@ function CtaButtons() {
 
 export function AgencyHomePage() {
   usePageMeta(
-    "Ederson Almeida — Agência de IA para pequenos comércios",
-    "Estrutura pronta de Google, WhatsApp, página e conteúdo com IA para pequenos comércios de Ananindeua e Belém. Você aprova, a agência executa."
+    "Ederson Almeida — Agentes de IA em arquivos para Claude, Cursor, Muse e OpenBot",
+    "Pacote de agentes prontos em arquivos: pesquisa, copy, criação, mídia, tecnologia e dados trabalhando por conversa. Você instala, conversa e aprova."
   );
   return (
     <Shell>
@@ -222,34 +221,34 @@ export function AgencyHomePage() {
         />
         <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-16 md:pt-24">
           <p className="inline-flex rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-emerald-300">
-            Ananindeua e Belém · pequenos comércios
+            Claude · Cursor · Muse · OpenBot
           </p>
           <h1 className="mt-6 max-w-4xl text-4xl font-black leading-[1.05] md:text-6xl">
-            Seu comércio com estrutura de agência, sem você virar especialista
-            em marketing.
+            Um time de agentes de IA trabalhando para você, direto na conversa.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-300">
-            Google otimizado, WhatsApp Business com catálogo, página de link e
-            conteúdo produzido com IA e revisado por gente. Você aprova, a
-            agência executa — e você continua cuidando do balcão.
+            Você instala os arquivos, conversa e aprova. Os agentes pesquisam,
+            escrevem, criam, planejam mídia, montam tecnologia e leem os
+            dados. Não sou eu fazendo o trabalho por você: são os agentes,
+            organizados num pacote pronto para configurar.
           </p>
           <div className="mt-9">
             <CtaButtons />
           </div>
           <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-zinc-400">
-            <li>✓ Implantação em até 72h após acessos e fotos</li>
-            <li>✓ Sem mensalidade obrigatória</li>
-            <li>✓ Nada publica sem sua aprovação</li>
+            <li>✓ Arquivos prontos para instalar</li>
+            <li>✓ Uso por conversa, sem programar</li>
+            <li>✓ Você aprova tudo antes de usar</li>
           </ul>
         </div>
       </section>
 
-      <Section eyebrow="O problema" title="O cliente procura no Google e chama no WhatsApp. Seu comércio está pronto para isso?">
+      <Section eyebrow="O problema" title="IA solta não é time. É só mais uma aba aberta.">
         <div className="grid gap-4 md:grid-cols-3">
           {[
-            ["Perfil abandonado no Google", "Foto antiga, horário errado e nenhuma resposta às avaliações. O cliente escolhe o concorrente do lado."],
-            ["WhatsApp bagunçado", "Sem catálogo, sem resposta rápida e preço só no “chama no privado”. Cada demora é uma venda que esfria."],
-            ["Sem constância para divulgar", "Você sabe que precisa postar, mas o dia no balcão consome tudo. A divulgação vira tarefa de domingo à noite."]
+            ["Começar do zero toda vez", "Cada conversa nova exige explicar tudo de novo: contexto, tom, objetivo. O trabalho nunca acumula."],
+            ["Depender de gente para tudo", "Contratar, treinar e esperar retorno de cada especialista trava o ritmo de quem precisa executar agora."],
+            ["Aprender ferramenta por ferramenta", "Um curso para copy, outro para anúncio, outro para automação. Muito estudo, pouca entrega."]
           ].map(([title, text]) => (
             <article key={title} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
               <h3 className="font-bold">{title}</h3>
@@ -259,42 +258,52 @@ export function AgencyHomePage() {
         </div>
       </Section>
 
-      <Section eyebrow="Como trabalhamos" title="Seis frentes trabalhando juntas pelo seu comércio">
+      <Section eyebrow="Os times" title="Seis times de agentes, cada um com função clara">
         <TeamsGrid />
       </Section>
 
-      <Section eyebrow="Implantação" title="Comece pelo Sprint: estrutura pronta em até 72 horas">
-        <div className="grid items-center gap-8 rounded-3xl border border-emerald-400/25 bg-emerald-400/[0.06] p-8 md:grid-cols-[1fr_auto] md:p-10">
+      <Section eyebrow="Como funciona" title="Instala, conversa, aprova. Os agentes executam.">
+        <ol className="grid gap-4 md:grid-cols-3">
+          {[
+            ["1. Você instala os arquivos", "Guia passo a passo para configurar os agentes no Claude, Cursor, Muse ou OpenBot."],
+            ["2. Você conversa e pede", "Pesquisa, texto, campanha, página, análise: você pede em linguagem simples e o time certo assume."],
+            ["3. Você aprova", "Os agentes entregam pronto para revisar. Nada é usado ou publicado sem a sua aprovação."]
+          ].map(([title, text]) => (
+            <li key={title} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+              <h3 className="font-bold">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{text}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-10 grid items-center gap-8 rounded-3xl border border-emerald-400/25 bg-emerald-400/[0.06] p-8 md:grid-cols-[1fr_auto] md:p-10">
           <div>
             <p className="leading-relaxed text-zinc-300">
-              Google otimizado, WhatsApp Business com catálogo, página de link
-              e 6 posts prontos. Pagamento único de{" "}
-              <strong className="text-white">R$ 497 no Pix</strong>, 3 vagas em
-              dezembro, sem mensalidade obrigatória e sem promessa de vendas.
+              O pacote está em fase de lançamento. As condições e o acesso
+              serão anunciados primeiro no grupo do WhatsApp.
             </p>
             <p className="mt-3 text-sm text-zinc-400">
-              O prazo conta a partir do envio dos acessos e das fotos.
+              Entre na lista para receber em primeira mão, sem compromisso.
             </p>
           </div>
           <Link
             to="/vendas"
             className="rounded-full bg-emerald-400 px-7 py-3.5 text-center font-bold text-emerald-950 transition hover:bg-emerald-300"
           >
-            Ver detalhes da oferta
+            Ver o pacote completo
           </Link>
         </div>
       </Section>
 
-      <Section eyebrow="Quem faz" title="Ederson Almeida, autor de “IA no Balcão”">
+      <Section eyebrow="Quem criou" title="Ederson Almeida, autor de “IA no Balcão”">
         <p className="max-w-3xl leading-relaxed text-zinc-300">
-          Trabalho com tecnologia e estudo como a inteligência artificial pode
-          ajudar quem vende no balcão, na feira e no bairro — sem complicar. A
-          agência nasceu dessa ideia: traduzir IA para a rotina real do pequeno
-          comércio, com entrega visível e preço claro.
+          Eu criei e organizei este pacote: os times, as instruções e o método
+          de trabalho dos agentes. Meu papel é esse, o de criador. Depois que
+          você instala, quem trabalha com você todos os dias são os agentes —
+          na sua plataforma, na sua conversa, sob a sua aprovação.
         </p>
       </Section>
 
-      <Section eyebrow="Perguntas frequentes" title="Antes de chamar, tire a dúvida">
+      <Section eyebrow="Perguntas frequentes" title="Antes de entrar, tire a dúvida">
         <FaqList />
         <div className="mt-10">
           <CtaButtons />
@@ -306,22 +315,24 @@ export function AgencyHomePage() {
 
 export function AgencySalesPage() {
   usePageMeta(
-    "Sprint de implantação R$ 497 — Agência Ederson Almeida",
-    "Google otimizado, WhatsApp Business com catálogo, página de link e 6 posts em até 72h após acessos e fotos. R$ 497 no Pix, sem mensalidade obrigatória."
+    "Pacote de agentes de IA em arquivos — Claude, Cursor, Muse e OpenBot",
+    "Times de pesquisa, copy, criação, mídia, tecnologia e dados em arquivos prontos para instalar. Você conversa, os agentes executam, você aprova. Condições de lançamento no grupo."
   );
   const deliverables = [
-    "Perfil no Google otimizado: fotos, horário, descrição e categorias certas",
-    "WhatsApp Business configurado com catálogo de produtos ou serviços",
-    "Página de link própria para bio, status e divulgação",
-    "6 posts prontos para publicar, com artes e legendas revisadas",
-    "Textos de atendimento: saudação, respostas rápidas e mensagens prontas",
-    "Entrega organizada, com o que foi feito e os próximos passos sugeridos"
+    "Arquivos de agentes do time de pesquisa: mercado, concorrentes e público",
+    "Arquivos do time de copy: páginas, anúncios, e-mails, legendas e roteiros",
+    "Arquivos do time de criação: ideias, campanhas e peças completas",
+    "Arquivos do time de mídia: planejamento de campanhas, públicos e testes",
+    "Arquivos do time de tecnologia: páginas, automações e integrações",
+    "Arquivos do time de dados: organização de números e leitura de resultados",
+    "Guia de instalação para Claude, Cursor, Muse e OpenBot",
+    "Instruções de uso por conversa: como pedir, revisar e aprovar cada entrega"
   ];
   const comparison: Array<[string, string, string, string]> = [
-    ["Quem executa", "Você, sozinho, depois do expediente", "Você, testando ferramenta por ferramenta", "A agência executa; você aprova"],
-    ["Tempo para sair do zero", "Semanas de estudo antes do primeiro post", "Dias juntando peças que não conversam", "Estrutura pronta em até 72h após acessos e fotos"],
-    ["Custo para começar", "Curso + seu tempo, sem garantia de aplicar", "Assinaturas soltas que somam todo mês", "R$ 497 uma única vez, sem mensalidade obrigatória"],
-    ["Visão do negócio", "Genérica, feita para qualquer um", "Nenhuma: a IA não conhece seu bairro", "Pesquisa local de Ananindeua e Belém"]
+    ["Quem executa", "Contratados, no ritmo deles", "Você, sozinho, depois de estudar", "Os agentes executam; você aprova"],
+    ["Para começar", "Recrutamento, contrato e espera", "Semanas de curso antes de aplicar", "Instalar os arquivos e conversar"],
+    ["Contexto do seu negócio", "Precisa treinar cada pessoa", "Você explica tudo a cada conversa", "Os agentes já nascem com função e método"],
+    ["Onde trabalha", "Fora da sua rotina, por demanda", "Em abas soltas, sem organização", "Na sua plataforma: Claude, Cursor, Muse ou OpenBot"]
   ];
   return (
     <Shell>
@@ -332,34 +343,33 @@ export function AgencySalesPage() {
         />
         <div className="relative mx-auto max-w-4xl px-5 pb-16 pt-16 text-center md:pt-24">
           <p className="inline-flex rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-emerald-300">
-            3 vagas em dezembro · Ananindeua e Belém
+            Lançamento · lista aberta no WhatsApp
           </p>
           <h1 className="mt-6 text-4xl font-black leading-[1.05] md:text-6xl">
-            Estrutura profissional pronta para o seu comércio vender pelo
-            Google e pelo WhatsApp.
+            Instale um time de agentes de IA e passe a só aprovar.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-zinc-300">
-            Implantação completa em até 72 horas após acessos e fotos: Google
-            otimizado, WhatsApp Business com catálogo, página de link e 6
-            posts. Pagamento único de <strong className="text-white">R$ 497 no Pix</strong>,
-            sem mensalidade obrigatória.
+            Pesquisa, copy, criação, mídia, tecnologia e dados em arquivos
+            prontos para configurar no <strong className="text-white">Claude, Cursor,
+            Muse e OpenBot</strong>. Você conversa, os agentes pesquisam, escrevem,
+            criam, planejam e organizam — e você aprova.
           </p>
           <div className="mt-9 flex justify-center">
             <CtaButtons />
           </div>
           <p className="mt-5 text-sm text-zinc-400">
-            Sem promessa de vendas. Estrutura, constância e transparência —
-            nada publica sem você aprovar.
+            Não é serviço contratado nem curso: são os agentes trabalhando com
+            você. Sem promessa de resultados.
           </p>
         </div>
       </section>
 
-      <Section eyebrow="Você reconhece?" title="Três caminhos que costumam travar o pequeno comércio">
+      <Section eyebrow="Você reconhece?" title="Três caminhos que costumam travar quem quer executar">
         <div className="grid gap-4 md:grid-cols-3">
           {[
-            ["Contratar uma agência tradicional", "Contrato longo, mensalidade pesada para quem está começando e reunião atrás de reunião antes de qualquer entrega."],
-            ["Aprender tudo sozinho", "Curso, vídeo e tutorial depois de fechar a loja. O conhecimento vem, mas o tempo do balcão não espera."],
-            ["Juntar IA solta", "Uma ferramenta para arte, outra para texto, outra para vídeo. No fim, sobra assinatura paga e nenhuma estrutura montada."]
+            ["Depender de gente para tudo", "Cada tarefa espera um especialista diferente, com custo, prazo e retorno que nem sempre vêm."],
+            ["Aprender tudo sozinho", "Curso atrás de curso para dominar copy, anúncio, design e automação antes de produzir qualquer coisa."],
+            ["Juntar IA solta", "Uma conversa genérica para cada tarefa, sem função, sem método e sem memória do seu negócio."]
           ].map(([title, text]) => (
             <article key={title} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
               <h3 className="font-bold">{title}</h3>
@@ -368,18 +378,18 @@ export function AgencySalesPage() {
           ))}
         </div>
         <p className="mt-8 max-w-3xl leading-relaxed text-zinc-300">
-          O Sprint é o quarto caminho: uma estrutura pronta, feita para o seu
-          comércio, com pesquisa local, textos, criação com IA revisada,
-          tecnologia e leitura de números trabalhando juntos. Você aprova, a
-          agência executa.
+          O pacote é o quarto caminho: times de agentes com função definida,
+          em arquivos que você instala uma vez na plataforma que já usa. A
+          partir daí, o trabalho acontece na conversa — os agentes executam,
+          você decide e aprova.
         </p>
       </Section>
 
-      <Section eyebrow="O mecanismo" title="Seis frentes, uma estrutura só">
+      <Section eyebrow="Os times" title="Seis times de agentes trabalhando juntos">
         <TeamsGrid />
       </Section>
 
-      <Section eyebrow="O que entra" title="Tudo que o Sprint de implantação entrega">
+      <Section eyebrow="O que vem no pacote" title="Arquivos prontos, guia de instalação e método de uso">
         <div className="grid gap-8 md:grid-cols-2">
           <ul className="space-y-3">
             {deliverables.map((item) => (
@@ -391,41 +401,40 @@ export function AgencySalesPage() {
           </ul>
           <div className="rounded-3xl border border-emerald-400/25 bg-emerald-400/[0.06] p-8">
             <p className="text-sm font-bold uppercase tracking-widest text-emerald-300">
-              Investimento
+              Acesso de lançamento
             </p>
-            <p className="mt-3 text-5xl font-black">
-              R$ 497
-              <span className="ml-2 text-base font-semibold text-zinc-400">no Pix, uma vez</span>
+            <p className="mt-3 text-3xl font-black leading-tight">
+              Condições anunciadas primeiro no grupo
             </p>
             <ul className="mt-6 space-y-2 text-sm text-zinc-300">
-              <li>✓ 3 vagas em dezembro</li>
-              <li>✓ Entrega em até 72h após acessos e fotos</li>
-              <li>✓ Sem mensalidade obrigatória</li>
-              <li>✓ Você aprova tudo antes de publicar</li>
+              <li>✓ Arquivos para Claude, Cursor, Muse e OpenBot</li>
+              <li>✓ Guia de instalação passo a passo</li>
+              <li>✓ Uso por conversa, sem precisar programar</li>
+              <li>✓ Você aprova tudo que os agentes entregam</li>
             </ul>
             <Link
               to="/captura"
               className="mt-8 block rounded-full bg-emerald-400 px-7 py-3.5 text-center font-bold text-emerald-950 transition hover:bg-emerald-300"
             >
-              Entrar no grupo e garantir a vaga
+              Entrar no grupo e receber o acesso
             </Link>
             <p className="mt-4 text-center text-xs text-zinc-400">
-              O grupo no WhatsApp é o canal para tirar dúvidas e fechar a
-              implantação, sem compromisso ao entrar.
+              Entrar no grupo não gera compromisso de compra. É lá que o
+              acesso e as condições de lançamento serão anunciados.
             </p>
           </div>
         </div>
       </Section>
 
-      <Section eyebrow="Comparando com honestidade" title="Curso, IA solta ou estrutura pronta?">
+      <Section eyebrow="Comparando com honestidade" title="Contratar, aprender ou instalar os agentes?">
         <div className="overflow-x-auto rounded-2xl border border-white/10">
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead className="bg-white/[0.06] text-zinc-200">
               <tr>
                 <th className="px-5 py-4 font-bold">Critério</th>
+                <th className="px-5 py-4 font-bold">Contratar gente</th>
                 <th className="px-5 py-4 font-bold">Aprender sozinho</th>
-                <th className="px-5 py-4 font-bold">IA solta</th>
-                <th className="px-5 py-4 font-bold text-emerald-300">Sprint da agência</th>
+                <th className="px-5 py-4 font-bold text-emerald-300">Pacote de agentes</th>
               </tr>
             </thead>
             <tbody>
@@ -442,13 +451,13 @@ export function AgencySalesPage() {
         </div>
       </Section>
 
-      <Section eyebrow="Como funciona" title="Do primeiro contato à estrutura no ar">
+      <Section eyebrow="Como funciona" title="Do arquivo instalado à entrega aprovada">
         <ol className="grid gap-4 md:grid-cols-4">
           {[
-            ["1. Você entra no grupo", "Deixa nome, e-mail e WhatsApp e entra no grupo para tirar dúvidas sem compromisso."],
-            ["2. Conversa rápida", "Entendemos seu comércio, região e o que você já tem de Google, WhatsApp e redes."],
-            ["3. Acessos e fotos", "Você envia os acessos e as fotos. É daqui que contam as 72 horas."],
-            ["4. Entrega e aprovação", "Você recebe tudo organizado, aprova e a estrutura entra no ar."]
+            ["1. Você entra no grupo", "Deixa nome, e-mail e WhatsApp e entra no grupo para receber o acesso de lançamento."],
+            ["2. Você instala os arquivos", "Segue o guia da sua plataforma: Claude, Cursor, Muse ou OpenBot."],
+            ["3. Você conversa e pede", "O time certo assume: pesquisa, copy, criação, mídia, tecnologia ou dados."],
+            ["4. Você aprova", "Os agentes entregam pronto para revisar. Você aprova, pede ajuste ou descarta."]
           ].map(([title, text]) => (
             <li key={title} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
               <h3 className="font-bold">{title}</h3>
@@ -458,26 +467,26 @@ export function AgencySalesPage() {
         </ol>
       </Section>
 
-      <Section eyebrow="Quem faz" title="Ederson Almeida, autor de “IA no Balcão”">
+      <Section eyebrow="Quem criou" title="Ederson Almeida, autor de “IA no Balcão”">
         <p className="max-w-3xl leading-relaxed text-zinc-300">
-          Escrevi “IA no Balcão” para traduzir inteligência artificial para a
-          rotina de quem vende no comércio local. A agência aplica exatamente
-          isso: tecnologia a serviço do balcão, com preço claro, entrega
-          visível e nenhuma promessa que eu não possa cumprir.
+          Eu organizei os times, escrevi as instruções e desenhei o método de
+          trabalho dos agentes. Não sou o executor contratado do seu projeto:
+          sou o criador do pacote. Quem passa a trabalhar com você, todos os
+          dias e na sua conversa, são os agentes.
         </p>
       </Section>
 
-      <Section eyebrow="Perguntas frequentes" title="O que perguntam antes de fechar">
+      <Section eyebrow="Perguntas frequentes" title="O que perguntam antes de entrar">
         <FaqList />
       </Section>
 
       <section className="mx-auto max-w-4xl px-5 pb-20 text-center">
         <h2 className="text-3xl font-black leading-tight md:text-4xl">
-          Seu comércio pronto para ser encontrado, chamado e lembrado.
+          Pare de fazer tudo sozinho. Instale os agentes e aprove.
         </h2>
         <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-zinc-300">
-          Entre no grupo, tire suas dúvidas e, se fizer sentido, garanta uma
-          das 3 vagas de dezembro do Sprint de R$ 497.
+          Entre no grupo para receber o acesso e as condições de lançamento do
+          pacote de agentes em arquivos.
         </p>
         <div className="mt-8 flex justify-center">
           <CtaButtons />
@@ -490,7 +499,7 @@ export function AgencySalesPage() {
 export function AgencyCapturePage() {
   usePageMeta(
     "Entre no grupo no WhatsApp — Agência Ederson Almeida",
-    "Deixe nome, e-mail e WhatsApp para entrar no grupo e tirar dúvidas sobre a implantação para pequenos comércios."
+    "Deixe nome, e-mail e WhatsApp para entrar no grupo e receber o acesso e as condições de lançamento do pacote de agentes."
   );
   const navigate = useNavigate();
   const [name, setName] = useState("");
@@ -516,7 +525,7 @@ export function AgencyCapturePage() {
         name: name.trim(),
         email: email.trim(),
         phone: phone.trim(),
-        campaign: "grupo-whatsapp-captura",
+        campaign: "grupo-whatsapp-agentes-lancamento",
         consentLgpd: true
       });
       navigate("/obrigado");
@@ -546,8 +555,8 @@ export function AgencyCapturePage() {
             Entre no grupo e tire suas dúvidas sem compromisso
           </h1>
           <p className="mt-4 text-center leading-relaxed text-zinc-300">
-            Deixe seus dados para a gente saber quem você é e qual é o seu
-            comércio. Na tela seguinte está o botão de entrada do grupo.
+            Deixe seus dados para receber o acesso de lançamento. Na tela
+            seguinte está o botão de entrada do grupo.
           </p>
 
           <form
@@ -595,8 +604,8 @@ export function AgencyCapturePage() {
                 className="mt-1 h-4 w-4 shrink-0 accent-emerald-400"
               />
               <span>
-                Autorizo o contato da agência por WhatsApp e e-mail sobre a
-                implantação e conteúdos para pequenos comércios, conforme a{" "}
+                Autorizo o contato por WhatsApp e e-mail sobre o lançamento do
+                pacote de agentes e conteúdos relacionados, conforme a{" "}
                 <a href="/privacidade" className="font-semibold text-emerald-300 underline">
                   Política de Privacidade
                 </a>
@@ -626,7 +635,7 @@ export function AgencyCapturePage() {
               {submitting ? "Registrando..." : "Quero entrar no grupo"}
             </button>
             <p className="text-center text-xs text-zinc-500">
-              Seus dados ficam só com a agência. Sem spam e sem venda de dados.
+              Seus dados ficam só com o Ederson. Sem spam e sem venda de dados.
             </p>
           </form>
         </div>
@@ -638,7 +647,7 @@ export function AgencyCapturePage() {
 export function AgencyThanksPage() {
   usePageMeta(
     "Obrigado — entre no grupo no WhatsApp",
-    "Cadastro recebido. Toque no botão para entrar no grupo no WhatsApp da agência."
+    "Cadastro recebido. Toque no botão para entrar no grupo no WhatsApp do lançamento dos agentes."
   );
   return (
     <Shell>
@@ -672,10 +681,10 @@ export function AgencyThanksPage() {
               <strong className="text-white">1.</strong> Entre no grupo pelo botão acima.
             </li>
             <li className="rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4">
-              <strong className="text-white">2.</strong> Diga seu nome, o nome do comércio e o bairro.
+              <strong className="text-white">2.</strong> Diga seu nome e em qual plataforma você usa IA: Claude, Cursor, Muse ou OpenBot.
             </li>
             <li className="rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4">
-              <strong className="text-white">3.</strong> A gente responde por lá e combina os próximos passos.
+              <strong className="text-white">3.</strong> Aguarde o anúncio do acesso e das condições de lançamento por lá.
             </li>
           </ol>
           <p className="mt-10 text-sm text-zinc-400">
