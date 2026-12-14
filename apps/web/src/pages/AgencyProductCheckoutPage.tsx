@@ -143,7 +143,9 @@ export function AgencyProductCheckoutPage() {
   const [documentNumber, setDocumentNumber] = useState("");
   const [accept, setAccept] = useState(false);
   const [method, setMethod] = useState<"pix" | "card">("pix");
-  const [publicKey, setPublicKey] = useState<string | null | undefined>(undefined);
+  const [publicKey, setPublicKey] = useState<string | null | undefined>(() => {
+    try { return sessionStorage.getItem("co_public_key") ?? undefined; } catch { return undefined; }
+  });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -169,9 +171,12 @@ export function AgencyProductCheckoutPage() {
 
   useEffect(() => {
     let alive = true;
-    apiGet<{ publicKey: string | null }>("/public/product/checkout/config")
-      .then((res) => { if (alive) setPublicKey(res.publicKey); })
-      .catch(() => { if (alive) setPublicKey(null); });
+    const preloaded = (window as unknown as { __checkoutConfigPromise?: Promise<{ publicKey: string | null } | null> })
+      .__checkoutConfigPromise;
+    const request = preloaded ?? apiGet<{ publicKey: string | null }>("/public/product/checkout/config");
+    request
+      .then((res) => { if (alive) setPublicKey(res?.publicKey ?? null); })
+      .catch(() => { if (alive) setPublicKey((cur) => cur ?? null); });
     return () => { alive = false; };
   }, []);
 
@@ -221,7 +226,7 @@ export function AgencyProductCheckoutPage() {
   }, [startPolling, testToken]);
 
   useEffect(() => {
-    if (method !== "card" || !publicKey) return;
+    if (!publicKey) return;
     let cancelled = false;
     setCardState("loading");
     const readyTimeout = window.setTimeout(() => {
@@ -288,7 +293,7 @@ export function AgencyProductCheckoutPage() {
       }
     })();
     return () => { cancelled = true; window.clearTimeout(readyTimeout); brickRef.current?.unmount(); brickRef.current = null; };
-  }, [method, publicKey, amount, isTest, submitTransparent, cardRetry]);
+  }, [publicKey, amount, isTest, submitTransparent, cardRetry]);
 
   function markAllTouched() {
     setTouched({ name: true, email: true, whatsapp: true, document: true });
@@ -427,23 +432,33 @@ export function AgencyProductCheckoutPage() {
                           "Exigido pelo Mercado Pago para gerar o Pix.", true)}
                       </div>
                     )
-                  ) : (
-                    <>
-                      {cardState === "loading" ? (
-                        <div className="co-brick-state" role="status"><span className="co-spin" /> Carregando formulário de cartão seguro do Mercado Pago…</div>
-                      ) : null}
-                      {cardState === "error" ? (
-                        <div className="co-brick-state err" role="alert">
-                          <span>Não foi possível carregar o formulário de cartão.</span>
-                          <button type="button" className="co-copy" onClick={() => setCardRetry((n) => n + 1)}>Tentar de novo</button>
-                          <span>Se persistir, pague no Pix ou use o checkout alternativo abaixo.</span>
-                        </div>
-                      ) : null}
-                      <div id="cardPaymentBrick_container" className="co-brick" />
+                  ) : null}
+                  <div className={method === "card" ? undefined : "co-brick-hidden"} aria-hidden={method !== "card"}>
+                    {method === "card" && cardState === "loading" ? (
+                      <div className="co-skeleton" role="status" aria-label="Carregando formulário de cartão seguro">
+                        <span className="sk sk-label" /><span className="sk sk-input" />
+                        <span className="sk-row"><span className="sk sk-input" /><span className="sk sk-input" /></span>
+                        <span className="sk sk-label" /><span className="sk sk-input" />
+                        <span className="sk sk-btn" />
+                      </div>
+                    ) : null}
+                    {method === "card" && cardState === "error" ? (
+                      <div className="co-brick-state err" role="alert">
+                        <span>Não foi possível carregar o formulário de cartão.</span>
+                        <button type="button" className="co-copy" onClick={() => setCardRetry((n) => n + 1)}>Tentar de novo</button>
+                        <span>Se persistir, pague no Pix ou use o checkout alternativo abaixo.</span>
+                      </div>
+                    ) : null}
+                    <div id="cardPaymentBrick_container" className="co-brick" />
+                    {method === "card" ? (
                       <p className="co-brick-note">Dados do cartão são enviados direto ao Mercado Pago e nunca passam pelo nosso servidor.</p>
-                    </>
-                  )}
+                    ) : null}
+                  </div>
                 </>
+              ) : publicKey === undefined ? (
+                <div className="co-skeleton" role="status" aria-label="Carregando formas de pagamento">
+                  <span className="sk-row"><span className="sk sk-method" /><span className="sk sk-method" /></span>
+                </div>
               ) : (
                 <p className="co-note err">O pagamento embutido está indisponível no momento. Use o botão abaixo para pagar no ambiente do Mercado Pago.</p>
               )}
@@ -458,7 +473,7 @@ export function AgencyProductCheckoutPage() {
                   {busy ? <><span className="co-spin" /> Gerando Pix…</> : <>{I.lock} Gerar Pix de {amountLabel}</>}
                 </button>
               ) : null}
-              {!transparentReady ? (
+              {publicKey === null ? (
                 <button type="button" className="co-cta" onClick={() => void payFallbackPro()} disabled={busy}>
                   {busy ? <><span className="co-spin" /> Abrindo pagamento…</> : <>{I.lock} Pagar {amountLabel} no Mercado Pago</>}
                 </button>

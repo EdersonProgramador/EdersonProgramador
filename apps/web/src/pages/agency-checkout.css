@@ -111,3 +111,18 @@
   .co-mobile-cta button{flex:1;max-width:320px}
 }
 @media (prefers-reduced-motion:reduce){.co-card{animation:none}.co *{transition:none!important}}
+
+/* Brick pré-montado em segundo plano: oculto sem display:none (iframe precisa de layout) */
+.co-brick-hidden{position:absolute;left:-9999px;top:0;width:min(560px,90vw);visibility:hidden;pointer-events:none}
+.co-card{position:relative}
+/* Skeleton instantâneo enquanto o Brick termina de montar */
+.co-skeleton{display:flex;flex-direction:column;gap:10px;padding:6px 0 2px}
+.co-skeleton .sk{display:block;border-radius:10px;background:linear-gradient(100deg,#eef2f7 40%,#f8fafc 50%,#eef2f7 60%);background-size:200% 100%;animation:co-shimmer 1.2s infinite}
+.co-skeleton .sk-label{width:38%;height:12px}
+.co-skeleton .sk-input{height:46px;border:1.5px solid #e2e8f0}
+.co-skeleton .sk-btn{height:50px;border-radius:999px;margin-top:6px}
+.co-skeleton .sk-method{height:86px;flex:1;border:1.5px solid #e2e8f0;border-radius:14px}
+.co-skeleton .sk-row{display:flex;gap:10px}
+.co-skeleton .sk-row .sk{flex:1}
+@keyframes co-shimmer{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.co-skeleton .sk{animation:none}}

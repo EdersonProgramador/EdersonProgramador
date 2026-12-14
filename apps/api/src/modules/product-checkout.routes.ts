@@ -192,7 +192,9 @@ export async function registerProductCheckoutRoutes(app: FastifyInstance) {
 
   // Config pública do checkout transparente: só a Public Key (pública por
   // design). Sem ela no Render, o front mantém o Checkout Pro como reserva.
-  app.get("/public/product/checkout/config", async () => {
+  app.get("/public/product/checkout/config", async (_request, reply) => {
+    // Public Key é pública; cache curto acelera o checkout sem travar rotação.
+    reply.header("cache-control", "public, max-age=300, stale-while-revalidate=600");
     return { publicKey: mercadoPagoPublicKey(), amountCents: AGENT_PACK_PRICE_CENTS, currency: AGENT_PACK_CURRENCY };
   });
 
