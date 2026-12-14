@@ -25,6 +25,7 @@ import {
   AgencyThanksPage
 } from "./pages/AgencySitePages";
 import { AgencySalesPage } from "./pages/AgencySalesPage";
+import { AgencyProductCheckoutPage, AgencyProductThanksPage } from "./pages/AgencyProductCheckoutPage";
 import { LandingPage } from "./pages/LandingPage";
 import { LaunchPublicPage } from "./pages/LaunchPublicPage";
 import { CadastroPage } from "./pages/CadastroPage";
@@ -72,6 +73,8 @@ export default function App() {
       <Routes>
         <Route index element={<AgencyHomePage />} />
         <Route path="vendas" element={<AgencySalesPage />} />
+        <Route path="comprar" element={<AgencyProductCheckoutPage />} />
+        <Route path="compra/obrigado" element={<AgencyProductThanksPage />} />
         <Route path="captura" element={<AgencyCapturePage />} />
         <Route path="obrigado" element={<AgencyThanksPage />} />
         <Route path="crm-produto" element={<AmplificaCrmLandingPage />} />

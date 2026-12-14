@@ -653,3 +653,31 @@ model AgencyOpsDeliverable {
   @@index([vertical, status])
   @@index([projectId, vertical])
 }
+
+/// Pedido do pacote de agentes (produto digital avulso, checkout direto).
+model ProductOrder {
+  id                String    @id @default(cuid())
+  productSlug       String    @default("pacote-agentes")
+  buyerName         String
+  buyerEmail        String
+  buyerWhatsapp     String
+  amountCents       Int       @default(39700)
+  currency          String    @default("BRL")
+  status            String    @default("PENDING") // PENDING | PAID | REFUNDED | CHARGED_BACK | FAILED
+  provider          String    @default("MERCADOPAGO")
+  paymentId         String?
+  externalReference String    @unique
+  accessTokenHash   String
+  downloadTokenHash String?
+  emailTokenHash    String?
+  downloadExpiresAt DateTime?
+  downloadCount     Int       @default(0)
+  revokedAt         DateTime?
+  paidAt            DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([status, createdAt])
+  @@index([buyerEmail])
+  @@index([paymentId])
+}

@@ -24,7 +24,7 @@ function usePageMeta(title: string, description: string) {
 
 function Cta({ children, wide }: { children: ReactNode; wide?: boolean }) {
   return (
-    <Link to="/captura" className={`cta${wide ? " wide" : ""}`}>
+    <Link to="/comprar" className={`cta${wide ? " wide" : ""}`}>
       {children}
     </Link>
   );
@@ -34,7 +34,7 @@ function Trust() {
   return (
     <ul className="trust">
       <li><span className="ck">✓</span> Arquivos prontos para instalar</li>
-      <li><span className="ck">✓</span> Acesso liberado pelo grupo</li>
+      <li><span className="ck">✓</span> Download após pagamento aprovado</li>
       <li><span className="ck">✓</span> Você aprova tudo</li>
     </ul>
   );
@@ -317,7 +317,7 @@ const FAQ = [
   { q: "Preciso saber programar?", a: "Não para usar. A instalação é guiada passo a passo e o uso é por conversa: você pede em linguagem simples, o agente entrega, você aprova ou pede ajuste." },
   { q: "Funciona em quais plataformas?", a: "O pacote traz arquivos de configuração para Claude, Cursor, Muse e OpenBot, com o caminho de instalação de cada uma. Não prometemos compatibilidade além desses arquivos de configuração." },
   { q: "Preciso pagar alguma plataforma além do pacote?", a: "Você usa a plataforma que já tem ou escolher assinar — Claude, Cursor, Muse ou OpenBot têm planos próprios, contratados direto com cada empresa. O pacote é o conjunto de agentes que roda dentro dela." },
-  { q: "Qual é o preço e como compro?", a: "R$ 397 à vista. O acesso e as instruções de compra são liberados pelo grupo do WhatsApp: você deixa seus dados na página de captura, entra no grupo e recebe o caminho. Entrar no grupo não gera compromisso de compra." },
+  { q: "Qual é o preço e como compro?", a: "R$ 397 à vista. Você compra direto nesta página pelo Mercado Pago: preenche nome, e-mail e WhatsApp, paga R$ 397 e, com o pagamento aprovado, o download do ZIP é liberado na tela e enviado para o seu e-mail. Se preferir conhecer antes, o grupo do WhatsApp continua aberto, sem compromisso." },
   { q: "Preciso aparecer em vídeo ou foto?", a: "Não. Os agentes escrevem roteiros e descrevem peças com ou sem você na câmera. A decisão de aparecer é sua, não uma exigência do método." },
   { q: "Serve para o meu tipo de negócio?", a: "O pacote foi desenhado para quem vende produto, serviço ou conteúdo e precisa executar marketing sem montar equipe: comércio local, prestador de serviço, afiliado, criador e quem está começando. A pesquisa inicial adapta os times ao seu mercado." },
   { q: "Os agentes garantem vendas ou resultados?", a: "Não, e desconfie de quem garante. Os agentes executam pesquisa, copy, criação, mídia, tecnologia e dados com método e velocidade. Resultado também depende da sua oferta, do seu mercado e das suas decisões de aprovação." },
@@ -745,10 +745,10 @@ export function AgencySalesPage() {
                 <span className="grad">R$ 397</span> <small>à vista</small>
               </p>
               <p className="cond">
-                O acesso e as instruções de compra são liberados pelo grupo
-                do WhatsApp. Entrar no grupo não gera compromisso.
+                Compra direta pelo Mercado Pago. Com o pagamento aprovado, o
+                download é liberado na tela e enviado para o seu e-mail.
               </p>
-              <Cta wide>Entrar no grupo e receber o acesso</Cta>
+              <Cta wide>Quero o pacote por R$ 397</Cta>
               <Trust />
             </div>
           </div>
@@ -792,24 +792,25 @@ export function AgencySalesPage() {
             <div className="seal" aria-hidden>
               <div>
                 <span>Acesso</span>
-                <b>via grupo</b>
+                <b>Mercado Pago</b>
                 <span>sem compromisso</span>
               </div>
             </div>
             <div>
               <p className="eyebrow">Compra com clareza</p>
               <h2 style={{ marginTop: 16 }}>
-                Você entra, pergunta <span className="serif grad">e só então decide</span>
+                Compra direta, <span className="serif grad">download liberado no pagamento</span>
               </h2>
               <p>
-                O caminho é simples: deixe seus dados, entre no grupo do
-                WhatsApp, tire suas dúvidas sobre instalação e uso e receba
-                as condições de acesso ao pacote de R$ 397. Nenhuma promessa
-                de resultado, nenhuma pressão: método, arquivos prontos e
-                você no comando da aprovação.
+                O caminho é simples: preencha nome, e-mail e WhatsApp, pague
+                R$ 397 pelo Mercado Pago e, com a aprovação, baixe o ZIP na
+                tela ou pelo link enviado ao seu e-mail. Nenhuma promessa de
+                resultado: método, arquivos prontos e você no comando da
+                aprovação. Quer conhecer antes? O grupo do WhatsApp continua
+                aberto, sem compromisso.
               </p>
               <div style={{ marginTop: 30 }}>
-                <Cta>Entrar no grupo sem compromisso</Cta>
+                <Cta>Comprar agora por R$ 397</Cta>
               </div>
             </div>
           </div>
