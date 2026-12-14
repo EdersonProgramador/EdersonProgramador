@@ -393,6 +393,26 @@ export function ClientFunnelPanel({
     }
   }
 
+  const [paymentReturn] = useState<string | null>(() =>
+    typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("payment")
+  );
+
+  async function payWithMercadoPago(projectId: string) {
+    setBusy(true);
+    setError(null);
+    setStepSuccess(null);
+    try {
+      const result = await apiPost<{ checkoutUrl: string }>(
+        `/agency/projects/${projectId}/checkout/mercadopago`,
+        {}
+      );
+      window.location.assign(result.checkoutUrl);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Falha ao gerar o checkout Mercado Pago.");
+      setBusy(false);
+    }
+  }
+
   async function completeCheckout(projectId: string) {
     if (!checkoutAck) {
       setError("Marque a confirmação de pagamento para continuar.");
@@ -737,6 +757,30 @@ export function ClientFunnelPanel({
                 <p className="mt-1 text-sm text-[var(--app-text-muted)]">{checkoutPkg.name}</p>
               </div>
             ) : null}
+            {paymentReturn === "approved" || paymentReturn === "pending" ? (
+              <p className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm">
+                {paymentReturn === "approved"
+                  ? "Retorno do Mercado Pago recebido. Seu projeto é liberado assim que o pagamento for confirmado."
+                  : "Pagamento pendente no Mercado Pago. Seu projeto é liberado após a confirmação."}
+              </p>
+            ) : paymentReturn === "failure" ? (
+              <p className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm">
+                O pagamento não foi concluído no Mercado Pago. Você pode tentar novamente.
+              </p>
+            ) : null}
+            <div className="space-y-2">
+              <button
+                type="button"
+                className="btn-primary w-full sm:w-auto"
+                disabled={busy}
+                onClick={() => void payWithMercadoPago(checkoutId)}
+              >
+                Pagar com Mercado Pago
+              </button>
+              <p className="text-xs text-[var(--app-text-subtle)]">
+                Pix ou cartão no ambiente seguro do Mercado Pago. A liberação acontece após a confirmação do pagamento.
+              </p>
+            </div>
             {funnelConfig.checkout.pixKey ? (
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--app-border)] p-4">
                 <div>
@@ -759,11 +803,11 @@ export function ClientFunnelPanel({
             </label>
             <button
               type="button"
-              className="btn-primary w-full sm:w-auto"
+              className="btn-secondary w-full sm:w-auto"
               disabled={busy}
               onClick={() => void completeCheckout(checkoutId)}
             >
-              {ui.checkoutCta}
+              Já paguei via Pix manual — avisar a equipe
             </button>
           </FunnelStepPanel>
         ) : null}

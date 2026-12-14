@@ -65,6 +65,11 @@ projects:
                 sync: false
               - key: OPENAI_MODEL
                 value: gpt-4o-mini
+              # Mercado Pago Checkout Pro (academia + agência) — preencher no Dashboard
+              - key: MERCADOPAGO_ACCESS_TOKEN
+                sync: false
+              - key: MERCADOPAGO_WEBHOOK_SECRET
+                sync: false
               # Fase 4 — só se precisar de orquestração externa
               - key: N8N_LEAD_WEBHOOK_URL
                 sync: false

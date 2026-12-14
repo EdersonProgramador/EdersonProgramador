@@ -187,6 +187,15 @@ const envSchema = z
       (value) => (typeof value === "string" && value.trim() ? value.trim().replace(/\/$/, "") : undefined),
       z.string().min(8).optional()
     ),
+    /** Mercado Pago Checkout Pro (academia + agência). Sem eles, checkout responde 503. */
+    MERCADOPAGO_ACCESS_TOKEN: z.preprocess(
+      (value) => (typeof value === "string" && value.trim() ? value.trim() : undefined),
+      z.string().min(8).optional()
+    ),
+    MERCADOPAGO_WEBHOOK_SECRET: z.preprocess(
+      (value) => (typeof value === "string" && value.trim() ? value.trim() : undefined),
+      z.string().min(8).optional()
+    ),
     CANVA_CLIENT_ID: z.preprocess(
       (value) => (typeof value === "string" && value.trim() ? value.trim() : undefined),
       z.string().optional()

@@ -35,10 +35,18 @@ export function AcademyStoreCheckoutPage() {
   const [authError, setAuthError] = useState<string | null>(null);
   const [authLoading, setAuthLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [success] = useState<string | null>(() => new URLSearchParams(window.location.search).has("order_nsu") ? "Pagamento em processamento. O acesso será liberado após a confirmação da InfinitePay." : null);
+  const [paymentStatus] = useState<string | null>(() => new URLSearchParams(window.location.search).get("status"));
+  const success = paymentStatus === "approved"
+    ? "Recebemos seu retorno do Mercado Pago. O acesso será liberado assim que o pagamento for confirmado."
+    : paymentStatus === "pending"
+      ? "Pagamento pendente no Mercado Pago. O acesso será liberado após a confirmação."
+      : null;
+  const paymentFailure = paymentStatus === "failure"
+    ? "O pagamento não foi concluído no Mercado Pago. Você pode tentar novamente."
+    : null;
   const [formError, setFormError] = useState<string | null>(null);
 
-  if (items.length === 0 && !success) {
+  if (items.length === 0 && !success && !paymentFailure) {
     return <Navigate to={ACADEMY_STORE_PATHS.cart} replace />;
   }
 
@@ -110,7 +118,7 @@ export function AcademyStoreCheckoutPage() {
     }
     setSubmitting(true);
     try {
-      const result = await apiPost<{ checkoutUrl: string }>("/courses/checkout/infinitepay", {
+      const result = await apiPost<{ checkoutUrl: string }>("/courses/checkout/mercadopago", {
         courseSlugs: items.map((course) => course.slug), couponCode,
         expectedCents: total, acceptTerms: true
       });
@@ -141,10 +149,12 @@ export function AcademyStoreCheckoutPage() {
           {salesCopy.checkout.secureNote}
         </p>
 
-        {success ? (
-          <div className="panel mt-8 max-w-lg border-green-500/30 bg-green-500/10 p-6">
-            <p className="font-semibold text-green-100">{salesCopy.checkout.successTitle}</p>
-            <p className="mt-2 text-sm text-green-100/90">{success}</p>
+        {success || (paymentFailure && items.length === 0) ? (
+          <div className={`panel mt-8 max-w-lg p-6 ${success ? "border-green-500/30 bg-green-500/10" : "border-red-500/30 bg-red-500/10"}`}>
+            <p className={`font-semibold ${success ? "text-green-100" : "text-red-100"}`}>
+              {success ? salesCopy.checkout.successTitle : "Pagamento não concluído"}
+            </p>
+            <p className={`mt-2 text-sm ${success ? "text-green-100/90" : "text-red-100/90"}`}>{success ?? paymentFailure}</p>
             <Link to={ACADEMY_STORE_BASE} className="btn-primary mt-6 inline-flex">
               {salesCopy.checkout.backToStore}
             </Link>
@@ -245,7 +255,8 @@ export function AcademyStoreCheckoutPage() {
                   </div>
 
                   <form className="mt-6 space-y-4" onSubmit={(e) => void onPurchase(e)}>
-                    <p className="text-sm text-white/70">O pagamento será realizado na InfinitePay por Pix ou cartão.</p>
+                    <p className="text-sm text-white/70">O pagamento será realizado no Mercado Pago por Pix ou cartão. O acesso é liberado após a confirmação do pagamento.</p>
+                    {paymentFailure ? <p className="text-sm text-red-300">{paymentFailure}</p> : null}
                     <label className="flex items-start gap-2 text-xs text-white/65">
                       <input type="checkbox" name="acceptTerms" className="mt-0.5" required disabled={submitting} />
                       {salesCopy.checkout.terms}

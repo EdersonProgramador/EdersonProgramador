@@ -58,7 +58,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/((?!assets/|brand/|.*\\.(pdf|jpg|jpeg|png|webp|svg)$).*)",
+      "source": "/(.*)",
       "destination": "/index.html"
     }
   ],

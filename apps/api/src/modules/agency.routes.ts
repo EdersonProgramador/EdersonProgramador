@@ -66,6 +66,12 @@ import { dispatchAutomationEvent } from "../automation/dispatch.js";
 import { upsertMarketingContactProfile } from "../marketing/cdp-contact.js";
 import { onCheckoutLoyalty } from "../marketing/loyalty.js";
 import { buildLaunchPageSnapshot, slugifyLaunchTitle } from "../agency/launch-page.js";
+import {
+  createMercadoPagoPreference,
+  getMercadoPagoPayment,
+  mercadoPagoConfig,
+  verifyMercadoPagoWebhookSignature
+} from "../integrations/mercadopago.js";
 import { sendLaunchTemplateEmail } from "../mail/send-launch-template-email.js";
 import { pushHotmartProductDraft } from "../agency/hotmart-sync.js";
 import type { LaunchTemplateId } from "@ederson-agencia/shared";
@@ -123,6 +129,59 @@ async function assertProjectAccess(
   if (user.role === "FREELANCER" && project.freelancerId === user.id) return project;
   if (user.role === "CLIENT" && project.clientId === user.id) return project;
   throw Object.assign(new Error("Acesso negado."), { statusCode: 403 });
+}
+
+function webOrigin(): string {
+  const raw = process.env.WEB_ORIGIN?.trim() || env.WEB_ORIGIN;
+  return (raw.split(",")[0] ?? "https://www.edersonprogramador.com.br").trim().replace(/\/$/, "");
+}
+
+function apiPublicUrl(): string {
+  return (process.env.API_PUBLIC_URL?.trim() || env.API_PUBLIC_URL).replace(/\/$/, "");
+}
+
+/**
+ * Ativa o projeto após pagamento confirmado (admin manual ou webhook do
+ * Mercado Pago): ativação, notificação, automação e loyalty num lugar só.
+ */
+async function confirmAgencyProjectPayment(
+  project: { id: string; clientId: string },
+  paymentStatus: "PARTIAL" | "PAID",
+  log: Parameters<typeof dispatchAutomationEvent>[2]
+) {
+  let updated = await activateProjectAfterCheckout(project.id);
+  if (paymentStatus === "PAID") {
+    updated = await prisma.project.update({
+      where: { id: project.id },
+      data: { paymentStatus: "PAID" },
+      include: projectInclude
+    });
+  }
+  const client = await prisma.user.findUnique({ where: { id: project.clientId } });
+  await notifyAgencyUser({
+    userId: project.clientId,
+    projectId: project.id,
+    kind: "checkout",
+    title: "Pagamento confirmado",
+    body: "Sua jornada de desenvolvimento foi liberada. Acompanhe as etapas abaixo."
+  });
+  dispatchAutomationEvent(
+    "checkout.completed",
+    {
+      user: client
+        ? { id: client.id, name: client.name, email: client.email }
+        : { id: project.clientId, name: "", email: "" },
+      project: {
+        id: updated.id,
+        title: updated.title,
+        packageTier: updated.packageTier,
+        clientId: updated.clientId
+      }
+    },
+    log
+  );
+  if (client) void onCheckoutLoyalty(client.email, client.name);
+  return updated;
 }
 
 export async function registerAgencyRoutes(app: FastifyInstance) {
@@ -1503,42 +1562,117 @@ export async function registerAgencyRoutes(app: FastifyInstance) {
       return reply.code(404).send({ message: "Projeto não encontrado." });
     }
 
-    let updated = await activateProjectAfterCheckout(project.id);
-    if (body.paymentStatus === "PAID") {
-      updated = await prisma.project.update({
-        where: { id: project.id },
-        data: { paymentStatus: "PAID" },
-        include: projectInclude
-      });
-    }
-    const client = await prisma.user.findUnique({ where: { id: project.clientId } });
-    await notifyAgencyUser({
-      userId: project.clientId,
-      projectId: project.id,
-      kind: "checkout",
-      title: "Pagamento confirmado",
-      body: "Sua jornada de desenvolvimento foi liberada. Acompanhe as etapas abaixo."
-    });
-    dispatchAutomationEvent(
-      "checkout.completed",
-      {
-        user: client
-          ? { id: client.id, name: client.name, email: client.email }
-          : { id: project.clientId, name: "", email: "" },
-        project: {
-          id: updated.id,
-          title: updated.title,
-          packageTier: updated.packageTier,
-          clientId: updated.clientId
-        }
-      },
-      request.log
-    );
-    if (client) void onCheckoutLoyalty(client.email, client.name);
+    const updated = await confirmAgencyProjectPayment(project, body.paymentStatus, request.log);
     return {
       project: updated,
       message: "Pagamento confirmado. Projeto ativo."
     };
+  });
+
+  /**
+   * Checkout Mercado Pago da entrada do projeto (valor do servidor:
+   * entryValueCents). Só gera a preferência; ativação apenas pelo webhook
+   * com pagamento aprovado e valor conferido. Pix manual segue como fallback.
+   */
+  app.post("/agency/projects/:id/checkout/mercadopago", async (request, reply) => {
+    requireClientRole(request.agencyUser ?? null);
+    const user = request.agencyUser!;
+    const params = z.object({ id: z.string() }).parse(request.params);
+    const settings = mercadoPagoConfig();
+    if (!settings || !apiPublicUrl().startsWith("https://") || !webOrigin().startsWith("https://")) {
+      return reply.code(503).send({ message: "Pagamento temporariamente indisponível." });
+    }
+    const project = await prisma.project.findUnique({ where: { id: params.id } });
+    if (!project || project.clientId !== user.id) {
+      return reply.code(404).send({ message: "Projeto não encontrado." });
+    }
+    if (project.contractStatus !== "SIGNED") {
+      return reply.code(400).send({ message: "Assine o contrato antes do checkout." });
+    }
+    if (project.status === "ACTIVE") {
+      return reply.code(409).send({ message: "Projeto já ativo." });
+    }
+    if (project.status !== "AWAITING_CHECKOUT") {
+      return reply.code(400).send({ message: "Este projeto não está aguardando checkout." });
+    }
+    if (!Number.isSafeInteger(project.entryValueCents) || project.entryValueCents < 100) {
+      return reply.code(400).send({ message: "Valor da entrada não configurado para este projeto." });
+    }
+    const checkoutUrl = await createMercadoPagoPreference({
+      accessToken: settings.accessToken,
+      externalReference: `agency:${project.id}`,
+      notificationUrl: `${apiPublicUrl()}/public/agency/mercadopago/webhook`,
+      backUrls: {
+        success: `${webOrigin()}/agencia?payment=approved`,
+        pending: `${webOrigin()}/agencia?payment=pending`,
+        failure: `${webOrigin()}/agencia?payment=failure`
+      },
+      items: [{ title: `Entrada do projeto: ${project.title}`.slice(0, 200), quantity: 1, unitPriceCents: project.entryValueCents }],
+      payerEmail: user.email
+    });
+    if (!project.checkoutRequestedAt) {
+      await prisma.project.update({ where: { id: project.id }, data: { checkoutRequestedAt: new Date() } });
+      void notifyAgencyAdmins(
+        {
+          projectId: project.id,
+          kind: "checkout",
+          title: "Checkout Mercado Pago gerado",
+          body: `${project.title} — cliente gerou o checkout da entrada; ativação automática após pagamento aprovado.`
+        },
+        request.log
+      );
+    }
+    return { checkoutUrl };
+  });
+
+  /**
+   * Webhook Mercado Pago da agência: assinatura válida + pagamento aprovado
+   * consultado na API + valor/moeda conferidos => ativa o projeto.
+   * Idempotente: projeto já ativo responde ok sem repetir efeitos.
+   */
+  app.post("/public/agency/mercadopago/webhook", async (request, reply) => {
+    const settings = mercadoPagoConfig();
+    if (!settings) return reply.code(503).send({ message: "Pagamento indisponível." });
+    const query = (request.query ?? {}) as Record<string, unknown>;
+    const body = (request.body ?? {}) as { type?: unknown; data?: { id?: unknown } };
+    const dataIdRaw = query["data.id"] ?? body.data?.id;
+    const dataId = dataIdRaw === undefined || dataIdRaw === null ? undefined : String(dataIdRaw);
+    const valid = verifyMercadoPagoWebhookSignature({
+      secret: settings.webhookSecret,
+      xSignature: request.headers["x-signature"] as string | undefined,
+      xRequestId: request.headers["x-request-id"] as string | undefined,
+      dataId
+    });
+    if (!valid) return reply.code(401).send({ message: "Assinatura inválida." });
+    const type = typeof query.type === "string" ? query.type : body.type;
+    if (type !== undefined && type !== "payment") return { ok: true, ignored: true };
+    if (!dataId || !/^\d{1,32}$/.test(dataId)) return reply.code(400).send({ message: "Notificação inválida." });
+
+    const payment = await getMercadoPagoPayment({ accessToken: settings.accessToken, paymentId: dataId });
+    if (payment.status !== "approved") return { ok: true, ignored: true };
+    const projectId = payment.externalReference?.startsWith("agency:")
+      ? payment.externalReference.slice("agency:".length)
+      : null;
+    if (!projectId) return reply.code(400).send({ message: "Pagamento sem referência de projeto." });
+    const project = await prisma.project.findUnique({ where: { id: projectId } });
+    if (!project) return reply.code(404).send({ message: "Projeto não encontrado." });
+    if (project.status === "ACTIVE") return { ok: true, alreadyActive: true };
+    if (project.contractStatus !== "SIGNED" || project.status !== "AWAITING_CHECKOUT") {
+      request.log.warn({ paymentId: payment.id, projectId }, "Pagamento Mercado Pago para projeto fora do checkout");
+      return reply.code(400).send({ message: "Projeto não está aguardando checkout." });
+    }
+    if (payment.currencyId !== "BRL" || payment.amountCents !== project.entryValueCents) {
+      request.log.warn({ paymentId: payment.id, projectId }, "Pagamento Mercado Pago com valor/moeda divergente da entrada do projeto");
+      return reply.code(400).send({ message: "Pagamento não confirmado." });
+    }
+    const paymentStatus = project.entryValueCents >= project.totalValueCents ? "PAID" : "PARTIAL";
+    try {
+      await confirmAgencyProjectPayment(project, paymentStatus, request.log);
+    } catch (error) {
+      if ((error as { statusCode?: number }).statusCode === 409) return { ok: true, alreadyActive: true };
+      throw error;
+    }
+    return { ok: true };
   });
 
   app.get("/agency/notifications", async (request) => {
