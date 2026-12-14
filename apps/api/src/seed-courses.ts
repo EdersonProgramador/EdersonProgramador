@@ -10,6 +10,7 @@ import {
 import { ensureTanarCourse, TANAR_SLUG } from "./courses/import-tanar-course.js";
 import { ensurePortalStarterContent } from "./courses/portal-starter.js";
 import { prisma } from "./prisma.js";
+import { ensureAgentPackCourse } from "./products/academy-delivery.js";
 
 const USP_LEITURA_SLUG = "praticas-leitura-escrita-academicas-usp";
 
@@ -42,6 +43,7 @@ export async function ensureSeedCourses(log: FastifyBaseLogger) {
 
   log.info({ slug: course.slug }, "Curso FL disponível na área Cursos.");
 
+  await ensureAgentPackCourse();
   await ensureUspLeituraEscritaCourse(prisma, log);
   await ensureTanarCourse(prisma, log);
   await ensureEnemCronogramaCourse(prisma, log);

@@ -13,7 +13,14 @@ import {
   mercadoPagoPublicKey,
   verifyMercadoPagoWebhookSignature
 } from "../integrations/mercadopago.js";
+import { requireAcademyUser } from "../auth-access.js";
 import { sendProductDeliveryEmail } from "../mail/send-product-delivery-email.js";
+import {
+  AGENT_PACK_ACADEMY_PATH,
+  AGENT_PACK_COURSE_SLUG,
+  deliverAgentPackToAcademy,
+  revokeAgentPackAcademyAccess
+} from "../products/academy-delivery.js";
 import { prisma } from "../prisma.js";
 import {
   AGENT_PACK_CURRENCY,
@@ -68,6 +75,56 @@ const checkoutSchema = z.object({
   acceptTerms: z.literal(true),
   testToken: z.string().trim().min(20).max(300).optional()
 });
+
+
+type ProductOrderRow = NonNullable<Awaited<ReturnType<typeof prisma.productOrder.findUnique>>>;
+
+/**
+ * Entrega principal: conta + matrícula na Academia pelo e-mail da compra.
+ * Idempotente via academyDeliveredAt; e-mail sai uma vez, com link de criar
+ * senha para conta nova e o download temporário como reserva.
+ */
+async function ensureAcademyDelivery(
+  order: ProductOrderRow,
+  log: { info: (obj: unknown, msg?: string) => void; warn: (obj: unknown, msg?: string) => void; error: (obj: unknown, msg?: string) => void },
+  emailDownloadToken?: string
+) {
+  if (order.academyDeliveredAt) return;
+  try {
+    const delivery = await deliverAgentPackToAcademy(order);
+    const claimed = await prisma.productOrder.updateMany({
+      where: { id: order.id, academyDeliveredAt: null },
+      data: { academyUserId: delivery.userId, academyDeliveredAt: new Date() }
+    });
+    if (!claimed.count) return;
+    const token = emailDownloadToken ?? newSecretToken();
+    const expiresAt =
+      order.downloadExpiresAt && order.downloadExpiresAt.getTime() > Date.now()
+        ? order.downloadExpiresAt
+        : new Date(Date.now() + DOWNLOAD_TTL_MS);
+    if (!emailDownloadToken) {
+      await prisma.productOrder.update({
+        where: { id: order.id },
+        data: { emailTokenHash: hashToken(token), downloadExpiresAt: expiresAt }
+      });
+    }
+    await sendProductDeliveryEmail(
+      {
+        to: order.buyerEmail,
+        name: order.buyerName,
+        downloadUrl: `${apiPublicUrl()}/public/product/download?token=${encodeURIComponent(token)}`,
+        expiresAt,
+        academyUrl: `${webOrigin()}${AGENT_PACK_ACADEMY_PATH}`,
+        setPasswordUrl: delivery.setPasswordToken
+          ? `${webOrigin()}/redefinir-senha?token=${encodeURIComponent(delivery.setPasswordToken)}`
+          : null
+      },
+      log
+    ).catch(() => undefined);
+  } catch (error) {
+    log.error({ err: error, orderId: order.id }, "Falha na entrega do pacote pela Academia");
+  }
+}
 
 export async function registerProductCheckoutRoutes(app: FastifyInstance) {
   app.post(
@@ -303,6 +360,7 @@ export async function registerProductCheckoutRoutes(app: FastifyInstance) {
           revokedAt: new Date()
         }
       });
+      await revokeAgentPackAcademyAccess(order.buyerEmail, order.id).catch(() => undefined);
       return { ok: true, revoked: true };
     }
 
@@ -322,11 +380,11 @@ export async function registerProductCheckoutRoutes(app: FastifyInstance) {
       }
     });
     if (result.count === 1) {
-      const downloadUrl = `${apiPublicUrl()}/public/product/download?token=${encodeURIComponent(downloadToken)}`;
-      void sendProductDeliveryEmail(
-        { to: order.buyerEmail, name: order.buyerName, downloadUrl, expiresAt },
-        request.log
-      ).catch(() => undefined);
+      const fresh = await prisma.productOrder.findUnique({ where: { id: order.id } });
+      if (fresh) void ensureAcademyDelivery(fresh, request.log, downloadToken);
+    } else if (order.status === "PAID") {
+      // Webhook repetido: garante a entrega na Academia se a primeira falhou.
+      void ensureAcademyDelivery(order, request.log);
     }
     return { ok: true };
   });
@@ -348,6 +406,7 @@ export async function registerProductCheckoutRoutes(app: FastifyInstance) {
         return reply.code(404).send({ message: "Pedido não encontrado." });
       }
       if (order.status !== "PAID") return { status: order.status };
+      void ensureAcademyDelivery(order, request.log);
       if (!downloadAllowed(order)) {
         return { status: order.status, downloadAvailable: false };
       }
@@ -358,6 +417,7 @@ export async function registerProductCheckoutRoutes(app: FastifyInstance) {
       });
       return {
         status: order.status,
+        academyPath: AGENT_PACK_ACADEMY_PATH,
         downloadAvailable: true,
         downloadUrl: `${apiPublicUrl()}/public/product/download?token=${encodeURIComponent(downloadToken)}`,
         downloadExpiresAt: order.downloadExpiresAt,
@@ -399,6 +459,39 @@ export async function registerProductCheckoutRoutes(app: FastifyInstance) {
         .header("Cache-Control", "no-store")
         .header("X-Content-Type-Options", "nosniff")
         .send(zip);
+    }
+  );
+
+  // Download dentro da Academia: autenticado + matrícula ativa no produto.
+  app.get(
+    `/courses/${AGENT_PACK_COURSE_SLUG}/download`,
+    { config: { rateLimit: { max: 30, timeWindow: "15 minutes" } } },
+    async (request, reply) => {
+      const user = await requireAcademyUser(request, reply);
+      if (!user) return;
+      const course = await prisma.course.findUnique({ where: { slug: AGENT_PACK_COURSE_SLUG } });
+      const enrollment = course
+        ? await prisma.courseEnrollment.findUnique({
+            where: { userId_courseId: { userId: user.id, courseId: course.id } }
+          })
+        : null;
+      if (!enrollment || enrollment.status !== "ACTIVE") {
+        return reply.code(403).send({ message: "Produto não liberado nesta conta." });
+      }
+      const key = env.PRODUCT_FILE_ENCRYPTION_KEY;
+      if (!key) return reply.code(503).send({ message: "Entrega temporariamente indisponível. Fale com o suporte." });
+      try {
+        const zip = decryptProductFile(await loadEncryptedProductFile(), key);
+        return reply
+          .header("Content-Type", "application/zip")
+          .header("Content-Disposition", 'attachment; filename="pacote-agentes-ederson-almeida-v1.zip"')
+          .header("Cache-Control", "no-store")
+          .header("X-Content-Type-Options", "nosniff")
+          .send(zip);
+      } catch (error) {
+        request.log.error({ err: error }, "Falha no download do pacote pela Academia");
+        return reply.code(503).send({ message: "Entrega temporariamente indisponível. Fale com o suporte." });
+      }
     }
   );
 }

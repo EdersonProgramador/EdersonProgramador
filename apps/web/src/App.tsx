@@ -44,6 +44,7 @@ import { AcademyCoursesInstitutionalPage } from "./pages/AcademyCoursesInstituti
 import { AcademyStoreCheckoutPage } from "./pages/AcademyStoreCheckoutPage";
 import { AccountHubPage } from "./pages/AccountHubPage";
 import { CoursesCatalogPage } from "./pages/CoursesCatalogPage";
+import { AcademyAgentPackPage } from "./pages/AcademyAgentPackPage";
 import { AcademyOpsCrmRedirect } from "./pages/AcademyOpsCrmRedirect";
 import { FreelancerDashboard } from "./pages/DashboardPages";
 import { AgencyClientPortalLayout } from "./components/AgencyClientPortalLayout";
@@ -145,6 +146,7 @@ export default function App() {
           <Route element={<AcademyShellLayout title="Academia" />}>
             <Route index element={<CoursesCatalogPage />} />
             <Route path="perfil" element={<UserProfilePage realm="academy" />} />
+            <Route path="pacote-agentes" element={<AcademyAgentPackPage />} />
           </Route>
           <Route path="cursos/:courseSlug/*" element={<CourseStudyPage />} />
         </Route>

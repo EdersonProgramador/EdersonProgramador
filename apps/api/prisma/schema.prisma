@@ -676,6 +676,8 @@ model ProductOrder {
   downloadCount     Int       @default(0)
   revokedAt         DateTime?
   paidAt            DateTime?
+  academyUserId     String?
+  academyDeliveredAt DateTime?
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
 

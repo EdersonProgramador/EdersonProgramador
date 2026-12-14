@@ -195,6 +195,12 @@ export async function apiPost<T>(url: string, body?: unknown): Promise<T> {
   return data;
 }
 
+/** Download autenticado (blob) usando o token do realm da rota. */
+export async function apiDownloadBlob(url: string): Promise<Blob> {
+  const { data } = await client.get<Blob>(url, { responseType: "blob" });
+  return data;
+}
+
 export async function apiUploadForm<T>(url: string, form: FormData): Promise<T> {
   const { data } = await client.post<T>(url, form, {
     headers: { "Content-Type": "multipart/form-data" }

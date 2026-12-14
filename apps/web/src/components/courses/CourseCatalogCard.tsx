@@ -67,10 +67,10 @@ export function CourseCatalogCard({ course, variant, onCheckout }: CourseCatalog
 
         {course.hasAccess && course.contentReady !== false ? (
           <Link
-            to={`${ACADEMY_APP_BASE}/cursos/${course.slug}`}
+            to={course.slug === "pacote-agentes-ia" ? `${ACADEMY_APP_BASE}/pacote-agentes` : `${ACADEMY_APP_BASE}/cursos/${course.slug}`}
             className="btn-primary mt-4 inline-flex w-full min-h-11 items-center justify-center sm:w-auto"
           >
-            {variant === "store" ? COURSES_UI.store.enter : COURSES_UI.catalog.enter} →
+            {course.slug === "pacote-agentes-ia" ? "Baixar o produto" : variant === "store" ? COURSES_UI.store.enter : COURSES_UI.catalog.enter} →
           </Link>
         ) : course.locked && onCheckout ? (
           <div className="mt-4 space-y-3">

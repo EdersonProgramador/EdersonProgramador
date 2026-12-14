@@ -6,7 +6,14 @@ function escapeHtml(value: string): string {
 
 /** E-mail de entrega do pacote de agentes via Resend, se configurado. */
 export async function sendProductDeliveryEmail(
-  payload: { to: string; name: string; downloadUrl: string; expiresAt: Date },
+  payload: {
+    to: string;
+    name: string;
+    downloadUrl: string;
+    expiresAt: Date;
+    academyUrl?: string;
+    setPasswordUrl?: string | null;
+  },
   log: { info: (obj: unknown, msg?: string) => void; warn: (obj: unknown, msg?: string) => void }
 ): Promise<{ sent: boolean }> {
   const from = env.MAIL_FROM;
@@ -20,13 +27,16 @@ export async function sendProductDeliveryEmail(
     <div style="font-family:system-ui,sans-serif;line-height:1.5;color:#111">
       <h1 style="font-size:1.25rem">Seu pacote de agentes está liberado</h1>
       <p>Olá, ${escapeHtml(payload.name)}! Pagamento confirmado.</p>
-      <p><a href="${escapeHtml(payload.downloadUrl)}">Baixar o pacote de agentes (ZIP)</a></p>
-      <p style="font-size:0.875rem;color:#555">O link vale até ${expires} e tem limite de downloads. Baixe e guarde o arquivo. Dentro do ZIP, comece pelo README e pelo guia de instalação da sua plataforma (Claude, Cursor, Muse ou OpenBot).</p>
+      <p>Seu produto foi liberado na <strong>Academia</strong>, na conta do e-mail desta compra (<strong>${escapeHtml(payload.to)}</strong>).</p>
+      ${payload.setPasswordUrl ? `<p>Primeiro acesso: <a href="${escapeHtml(payload.setPasswordUrl)}">crie sua senha da Academia</a> (link válido por 7 dias) e entre com o e-mail da compra.</p>` : ""}
+      ${payload.academyUrl ? `<p><a href="${escapeHtml(payload.academyUrl)}">Entrar na Academia e baixar o pacote</a></p>` : ""}
+      <p>Reserva: <a href="${escapeHtml(payload.downloadUrl)}">baixar o ZIP direto</a> (link válido até ${expires}, com limite de downloads).</p>
+      <p style="font-size:0.875rem;color:#555">Dentro do ZIP, comece pelo README e pelo guia de instalação da sua plataforma (Claude, Cursor, Muse ou OpenBot).</p>
     </div>`.trim();
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [payload.to], subject: "Seu pacote de agentes — download liberado", html })
+    body: JSON.stringify({ from, to: [payload.to], subject: "Seu pacote de agentes foi liberado na Academia", html })
   });
   if (!res.ok) {
     log.warn({ status: res.status }, "Falha ao enviar e-mail de entrega do pacote");

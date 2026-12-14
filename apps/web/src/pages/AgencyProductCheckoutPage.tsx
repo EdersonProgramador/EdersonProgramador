@@ -242,7 +242,8 @@ export function AgencyProductCheckoutPage() {
       </h1>
       <p className="mt-4 text-zinc-300">
         Arquivos prontos para instalar no Claude, Cursor, Muse ou OpenBot. Pague aqui mesmo, sem sair
-        da página. Depois do pagamento aprovado, o download é liberado e enviado para o seu e-mail.
+        da página. O produto é entregue na Academia: o e-mail da compra vira seu login e o download
+        fica liberado lá dentro.
       </p>
 
       <div className="mt-8 space-y-4 rounded-3xl border border-white/10 bg-white/[0.03] p-6">
@@ -251,7 +252,7 @@ export function AgencyProductCheckoutPage() {
           <input className={inputClass} value={name} onChange={(e) => setName(e.target.value)} required autoComplete="name" />
         </label>
         <label className="block">
-          <span className="mb-1 block text-sm font-semibold">E-mail (recebe o download)</span>
+          <span className="mb-1 block text-sm font-semibold">E-mail (será seu login na Academia)</span>
           <input className={inputClass} type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />
         </label>
         <label className="block">
@@ -410,16 +411,21 @@ export function AgencyProductThanksPage() {
           <p className="text-sm font-bold uppercase tracking-widest text-emerald-400">Pagamento confirmado</p>
           <h1 className="mt-3 text-4xl font-extrabold leading-tight">Seu pacote de agentes está liberado</h1>
           <p className="mt-4 text-zinc-300">
-            Baixe o ZIP e guarde o arquivo. Dentro dele, comece pelo README e pelo guia de instalação
-            da sua plataforma. O mesmo link também foi enviado para o seu e-mail.
+            Seu produto foi liberado na Academia, na conta do e-mail da compra. Se é seu primeiro
+            acesso, crie sua senha pelo link que enviamos ao seu e-mail. Dentro do ZIP, comece pelo
+            README e pelo guia de instalação da sua plataforma.
           </p>
+          <a href="/academia/pacote-agentes" className="mt-8 inline-block rounded-full bg-emerald-500 px-8 py-4 text-base font-extrabold uppercase tracking-wide text-white transition hover:bg-emerald-400">
+            Entrar na Academia e baixar
+          </a>
           {state?.downloadAvailable && state.downloadUrl ? (
-            <a
-              href={state.downloadUrl}
-              className="mt-8 inline-block rounded-full bg-sky-500 px-8 py-4 text-base font-extrabold uppercase tracking-wide text-white transition hover:bg-sky-400"
-            >
-              Baixar o pacote de agentes
-            </a>
+            <p className="mt-4 text-sm text-zinc-400">
+              Reserva:{" "}
+              <a href={state.downloadUrl} className="font-semibold text-sky-400 underline">
+                baixar o ZIP direto por link temporário
+              </a>
+              .
+            </p>
           ) : (
             <p className="mt-8 rounded-xl bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
               O link de download expirou ou atingiu o limite de usos. Fale com o suporte informando o e-mail da compra.
