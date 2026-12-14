@@ -19,6 +19,12 @@ import {
 } from "./components/ProtectedRoute";
 import { ShellLayout } from "./components/ShellLayout";
 import { AmplificaCrmLandingPage } from "./pages/AmplificaCrmLandingPage";
+import {
+  AgencyCapturePage,
+  AgencyHomePage,
+  AgencySalesPage,
+  AgencyThanksPage
+} from "./pages/AgencySitePages";
 import { LandingPage } from "./pages/LandingPage";
 import { LaunchPublicPage } from "./pages/LaunchPublicPage";
 import { CadastroPage } from "./pages/CadastroPage";
@@ -64,7 +70,11 @@ export default function App() {
       <AuthSessionBridge />
       <ThemeSync />
       <Routes>
-        <Route index element={<AmplificaCrmLandingPage />} />
+        <Route index element={<AgencyHomePage />} />
+        <Route path="vendas" element={<AgencySalesPage />} />
+        <Route path="captura" element={<AgencyCapturePage />} />
+        <Route path="obrigado" element={<AgencyThanksPage />} />
+        <Route path="crm-produto" element={<AmplificaCrmLandingPage />} />
         <Route path="vsl" element={<LandingPage />} />
         <Route path="l/:slug" element={<LaunchPublicPage />} />
         <Route path="cadastro" element={<CadastroPage />} />
