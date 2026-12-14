@@ -31,6 +31,7 @@ import {
 } from "@ederson-agencia/shared";
 import { ApiError, apiAssetUrl, apiGet, apiPost, apiPut } from "../api";
 import { isYoutubeUrl } from "../lib/youtube";
+import { sanitizeHtml } from "../lib/sanitize-html";
 import type { TelegramConfig } from "../courses/telegram";
 import { ThemeToggle } from "../components/theme/ThemeToggle";
 import { useAcademySession, useAuthStore } from "../stores/authStore";
@@ -866,7 +867,7 @@ export function CourseStudyPage() {
             <article className="panel p-6 md:p-8">
               <h2 className="text-xl font-bold">{activeBonus.title}</h2>
               {activeBonus.html ? (
-                <div className="course-lesson-prose mt-4 text-sm" dangerouslySetInnerHTML={{ __html: activeBonus.html }} />
+                <div className="course-lesson-prose mt-4 text-sm" dangerouslySetInnerHTML={{ __html: sanitizeHtml(activeBonus.html) }} />
               ) : null}
             </article>
           ) : activeItem && courseSlug ? (

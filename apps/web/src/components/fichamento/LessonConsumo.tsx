@@ -7,6 +7,7 @@ import {
 } from "../../courses/telegram";
 import { enhanceLessonProseHtml } from "../../lib/scripture-prose";
 import { parseYoutubeVideoId, youtubeEmbedUrl } from "../../lib/youtube";
+import { sanitizeHtml } from "../../lib/sanitize-html";
 
 export type LessonConsumoItem = {
   order: number;
@@ -167,7 +168,7 @@ export function LessonConsumo({
         <div
           className={proseClassName}
           dangerouslySetInnerHTML={{
-            __html: enhanceLessonProseHtml(rewriteCourseLibraryLinks(prose, courseSlug))
+            __html: sanitizeHtml(enhanceLessonProseHtml(rewriteCourseLibraryLinks(prose, courseSlug)))
           }}
         />
       ) : null}

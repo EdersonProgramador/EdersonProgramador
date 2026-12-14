@@ -13,7 +13,7 @@ export const INTEGRATION_SECRET_FIELDS: readonly BrandingFieldDef[] = [
     id: iid("ingress", "hmac-secret"),
     label: "Segredo HMAC (webhooks genérico)",
     type: "text",
-    description: "Header X-Ederson-Signature: sha256=<hex>. Opcional; se vazio, webhooks aceitos sem assinatura."
+    description: "Header X-Ederson-Signature: sha256=<hex> sobre o corpo cru. Sem este segredo nem o do provedor, o webhook é rejeitado."
   },
   {
     id: iid("hotmart", "hmac-secret"),

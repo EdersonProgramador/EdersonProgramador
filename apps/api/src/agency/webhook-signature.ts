@@ -9,8 +9,9 @@ export function verifyEdersonWebhookSignature(
   payload: string,
   signatureHeader: string | undefined
 ): { ok: boolean; reason?: string } {
+  // Fail-closed: sem segredo configurado, o webhook é rejeitado.
   if (!secret?.trim()) {
-    return { ok: true, reason: "no_secret_configured" };
+    return { ok: false, reason: "no_secret_configured" };
   }
   if (!signatureHeader?.trim()) {
     return { ok: false, reason: "missing_signature" };
@@ -32,7 +33,8 @@ export function verifyProviderWebhookSecret(
   secret: string | undefined,
   headerValue: string | undefined
 ): boolean {
-  if (!secret?.trim()) return true;
+  // Fail-closed: sem segredo configurado, não há como validar.
+  if (!secret?.trim()) return false;
   if (!headerValue?.trim()) return false;
   const a = secret.trim();
   const b = headerValue.trim();

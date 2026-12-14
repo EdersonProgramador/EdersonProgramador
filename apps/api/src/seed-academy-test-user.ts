@@ -6,14 +6,26 @@ export const ACADEMY_STORE_CUSTOMER_MARKER = "__academy_store__";
 
 const TEST_EMAIL = "aluno@gmail.com";
 const TEST_NAME = "Aluno Teste";
-const DEFAULT_TEST_PASSWORD = "123465";
 
+/**
+ * Conta de teste da Academia — somente para desenvolvimento.
+ * Exige flag explícita (ACADEMY_SYNC_TEST_ALUNO=true) E senha forte via
+ * ACADEMY_TEST_ALUNO_PASSWORD. Sem senha configurada, não cria nem altera nada.
+ * Nunca deve ser chamada a partir de rota pública.
+ */
 export async function ensureAcademyTestUser(
   log: FastifyBaseLogger,
-  password: string = DEFAULT_TEST_PASSWORD
+  password: string | undefined
 ): Promise<void> {
+  if (!password || password.trim().length < 12) {
+    log.warn(
+      "ACADEMY_SYNC_TEST_ALUNO ativo, mas ACADEMY_TEST_ALUNO_PASSWORD ausente ou fraca (mín. 12 caracteres) — conta de teste não sincronizada."
+    );
+    return;
+  }
+
   const email = TEST_EMAIL.toLowerCase();
-  const passwordHash = await hashPassword(password);
+  const passwordHash = await hashPassword(password.trim());
 
   const user = await prisma.user.upsert({
     where: { email },
@@ -29,7 +41,9 @@ export async function ensureAcademyTestUser(
       name: TEST_NAME,
       passwordHash,
       status: "ACTIVE",
-      company: ACADEMY_STORE_CUSTOMER_MARKER
+      company: ACADEMY_STORE_CUSTOMER_MARKER,
+      // Revoga tokens emitidos com a senha anterior.
+      tokenVersion: { increment: 1 }
     }
   });
 

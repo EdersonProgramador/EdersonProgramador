@@ -6,16 +6,104 @@
   "outputDirectory": "dist",
   "framework": null,
   "redirects": [
-    { "source": "/agencia/admin/", "destination": "/agencia/admin", "permanent": false }
+    {
+      "source": "/agencia/admin/",
+      "destination": "/agencia/admin",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/agencia/admin/studio/:path*", "destination": "/index.html" },
-    { "source": "/agencia/admin/academia/:path*", "destination": "/index.html" },
-    { "source": "/agencia/admin/crm/:path*", "destination": "/index.html" },
-    { "source": "/agencia/admin/cursos/:path*", "destination": "/index.html" },
-    { "source": "/agencia/admin/", "destination": "https://ederson-agencia-crm.onrender.com/agencia/admin/" },
-    { "source": "/agencia/admin", "destination": "https://ederson-agencia-crm.onrender.com/agencia/admin" },
-    { "source": "/agencia/admin/:path*", "destination": "https://ederson-agencia-crm.onrender.com/agencia/admin/:path*" },
-    { "source": "/((?!assets/).*)", "destination": "/index.html" }
+    {
+      "source": "/privacidade",
+      "destination": "/privacidade/index.html"
+    },
+    {
+      "source": "/privacidade/",
+      "destination": "/privacidade/index.html"
+    },
+    {
+      "source": "/agencia/admin/studio/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/agencia/admin/academia/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/agencia/admin/crm/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/agencia/admin/cursos/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/agencia/admin/",
+      "destination": "https://ederson-agencia-crm.onrender.com/agencia/admin/"
+    },
+    {
+      "source": "/agencia/admin",
+      "destination": "https://ederson-agencia-crm.onrender.com/agencia/admin"
+    },
+    {
+      "source": "/agencia/admin/:path*",
+      "destination": "https://ederson-agencia-crm.onrender.com/agencia/admin/:path*"
+    },
+    {
+      "source": "/cursos",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cursos/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/((?!assets/|brand/|.*\\.(pdf|jpg|jpeg|png|webp|svg)$).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/((?!agencia/admin(?:/.*)?$).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-ESamtp5gXK52uMCbn24pT2pa708hJYr/xQ3saYojHew='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://ederson-agencia-api.onrender.com https://ederson-agencia-crm.onrender.com; media-src 'self' blob: https:; object-src 'self' blob: https://ederson-agencia-api.onrender.com; frame-src 'self' blob: https://www.youtube-nocookie.com https://www.youtube.com https://www.google.com https://scholar.google.com; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), usb=(), payment=(self)"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
   ]
 }

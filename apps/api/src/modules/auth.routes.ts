@@ -206,6 +206,7 @@ export async function registerAuthRoutes(app: FastifyInstance) {
       github?: string | null;
       phone?: string | null;
       passwordHash?: string;
+      tokenVersion?: { increment: number };
     } = {};
 
     if (body.name !== undefined) data.name = body.name;
@@ -222,6 +223,8 @@ export async function registerAuthRoutes(app: FastifyInstance) {
         return reply.code(400).send({ message: "Senha atual incorreta." });
       }
       data.passwordHash = await hashPassword(body.newPassword);
+      // Revoga todos os tokens anteriores; a resposta emite um token novo.
+      data.tokenVersion = { increment: 1 };
     }
 
     if (Object.keys(data).length === 0) {
@@ -311,7 +314,8 @@ export async function registerAuthRoutes(app: FastifyInstance) {
 
       await prisma.user.update({
         where: { id: record.userId },
-        data: { passwordHash }
+        // Revoga sessões existentes após o reset.
+        data: { passwordHash, tokenVersion: { increment: 1 } }
       });
       await prisma.passwordResetToken.update({
         where: { id: record.id },

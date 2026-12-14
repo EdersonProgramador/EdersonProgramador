@@ -12,7 +12,7 @@ import {
 } from "@ederson-agencia/shared";
 import { Lock, LogIn, Mail, Zap } from "lucide-react";
 import { ApiError, apiPost, getStoredToken, type LoginResponse } from "../../api";
-import { normalizeAuthFields, warmAcademyStoreTestAccount } from "../../lib/academy-store-auth";
+import { normalizeAuthFields } from "../../lib/academy-store-auth";
 import { BrandLogo } from "../brand/BrandLogo";
 import { useAcademySession, useAgencySession, useAuthStore } from "../../stores/authStore";
 import "../../styles/crm-auth-login.css";
@@ -149,11 +149,6 @@ export function AuthLoginView({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- session/context drive redirect
   }, [sessionForContext, context, returnPath, error]);
 
-  useEffect(() => {
-    // Só em background — nunca no caminho crítico do login (API remota já adiciona latência).
-    if (context === "academy") void warmAcademyStoreTestAccount();
-  }, [context]);
-
   async function goAfterAuth(data: LoginResponse) {
     await goToDestination(data.user.role);
   }
@@ -197,7 +192,7 @@ export function AuthLoginView({
       const raw = err instanceof ApiError ? err.message : err instanceof Error ? err.message : "Falha na autenticação.";
       const hint =
         context === "academy" && err instanceof ApiError && err.status === 401
-          ? " Compradores: use aluno@gmail.com / 123465 ou cadastre-se em /cursos/finalizar."
+          ? " Confira seu e-mail e senha. Se comprou um curso, entre com o e-mail usado na compra ou cadastre-se em /cursos/finalizar."
           : "";
       const safe =
         raw.length > 180 || /prisma|invocation|\.ts:\d+/i.test(raw)

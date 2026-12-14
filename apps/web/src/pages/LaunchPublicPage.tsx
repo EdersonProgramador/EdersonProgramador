@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { apiPost } from "../api";
 import { apiGet } from "../api";
+import { sanitizeHtml } from "../lib/sanitize-html";
 
 type LaunchPublicPayload = {
   slug: string;
@@ -75,10 +76,10 @@ export function LaunchPublicPage() {
         .launch-form button { padding: 0.75rem; border: 0; border-radius: 0.375rem; background: #38bdf8; font-weight: 700; cursor: pointer; color: #0f172a; }
       `}</style>
 
-      <div dangerouslySetInnerHTML={{ __html: data.heroHtml }} />
+      <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(data.heroHtml) }} />
 
       <section className="launch-capture">
-        <div dangerouslySetInnerHTML={{ __html: data.captureHtml }} />
+        <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(data.captureHtml) }} />
         {done ? (
           <p className="mt-4 rounded-lg bg-emerald-900/40 p-4 text-center text-sm text-emerald-100">
             Inscrição confirmada. Verifique seu e-mail.

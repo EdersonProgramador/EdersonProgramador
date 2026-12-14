@@ -12,20 +12,46 @@ const avatarFileParam = z
   .string()
   .regex(/^[a-z0-9]{10,40}\.(jpg|jpeg|png|webp|gif)$/i, "Arquivo inválido.");
 
+const CONTENT_TYPE_BY_EXT: Record<string, string> = {
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".png": "image/png",
+  ".webp": "image/webp",
+  ".gif": "image/gif",
+  ".svg": "image/svg+xml",
+  ".pdf": "application/pdf",
+  ".mp3": "audio/mpeg",
+  ".m4a": "audio/mp4",
+  ".wav": "audio/wav",
+  ".ogg": "audio/ogg",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+  ".mov": "video/quicktime",
+  ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  ".doc": "application/msword",
+  ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  ".zip": "application/zip"
+};
+
 function contentTypeForExt(filename: string): string {
-  const ext = extname(filename).toLowerCase();
-  switch (ext) {
-    case ".png":
-      return "image/png";
-    case ".webp":
-      return "image/webp";
-    case ".gif":
-      return "image/gif";
-    case ".jpeg":
-    case ".jpg":
-    default:
-      return "image/jpeg";
-  }
+  return CONTENT_TYPE_BY_EXT[extname(filename).toLowerCase()] ?? "application/octet-stream";
+}
+
+/** Arquivo enviado por usuário nunca executa script na origem da API. */
+function setSafeFileHeaders(
+  reply: { header: (name: string, value: string) => unknown; type: (value: string) => unknown },
+  filename: string
+) {
+  const contentType = contentTypeForExt(filename);
+  reply.type(contentType);
+  reply.header("X-Content-Type-Options", "nosniff");
+  reply.header("Content-Security-Policy", "default-src 'none'; sandbox");
+  const inline =
+    contentType.startsWith("image/") ||
+    contentType.startsWith("audio/") ||
+    contentType.startsWith("video/") ||
+    contentType === "application/pdf";
+  reply.header("Content-Disposition", inline ? "inline" : "attachment");
 }
 
 export async function registerUploadRoutes(app: FastifyInstance) {
@@ -41,6 +67,7 @@ export async function registerUploadRoutes(app: FastifyInstance) {
       return reply.code(404).send({ message: "Arquivo não encontrado." });
     }
     reply.header("Cache-Control", "private, max-age=3600");
+    setSafeFileHeaders(reply, params.filename);
     return reply.send(createReadStream(full));
   });
 
@@ -51,7 +78,7 @@ export async function registerUploadRoutes(app: FastifyInstance) {
       return reply.code(404).send({ message: "Imagem não encontrada." });
     }
     reply.header("Cache-Control", "public, max-age=3600");
-    reply.type(contentTypeForExt(filename));
+    setSafeFileHeaders(reply, filename);
     return reply.send(createReadStream(full));
   });
 

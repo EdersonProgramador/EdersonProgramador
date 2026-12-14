@@ -26,15 +26,24 @@ function parseAudienceFilter(json: unknown): CampaignAudienceFilter {
 }
 
 function buildAudienceWhere(filter: CampaignAudienceFilter): Prisma.MarketingContactProfileWhereInput {
+  // Opt-out/descadastro sempre fora da audiência.
+  const base: Prisma.MarketingContactProfileWhereInput = { optedOutAt: null };
   if (filter.packageTier) {
     return {
+      ...base,
       attributesJson: {
         path: ["packageTier"],
         equals: filter.packageTier
       }
     };
   }
-  return {};
+  return base;
+}
+
+function contactOptedOut(attributesJson: unknown): boolean {
+  if (!attributesJson || typeof attributesJson !== "object") return false;
+  const attrs = attributesJson as Record<string, unknown>;
+  return attrs.optOut === true || attrs.optedOut === true || attrs.unsubscribed === true;
 }
 
 function contactMatchesSource(sourcesJson: unknown, source: string): boolean {
@@ -55,6 +64,7 @@ export async function resolveCampaignRecipients(
     take: fetchCap,
     select: { email: true, name: true, phone: true, sourcesJson: true, attributesJson: true }
   });
+  rows = rows.filter((r) => !contactOptedOut(r.attributesJson));
   if (filter.source) {
     rows = rows.filter((r) => contactMatchesSource(r.sourcesJson, filter.source!));
   }
@@ -120,7 +130,7 @@ async function dispatchToRecipient(
 export async function executeCampaignSend(
   campaignId: string,
   log?: FastifyBaseLogger
-): Promise<{ ok: boolean; message: string; stats?: { sent: number; failed: number; total: number; skippedNoPhone?: number } }> {
+): Promise<{ ok: boolean; message: string; stats?: { sent: number; failed: number; skipped: number; total: number; skippedNoPhone?: number } }> {
   const campaign = await prisma.marketingCampaign.findUnique({ where: { id: campaignId } });
   if (!campaign) return { ok: false, message: "Campanha não encontrada." };
   const channel = campaign.channel;
@@ -152,22 +162,44 @@ export async function executeCampaignSend(
     return { ok: false, message: hint };
   }
 
-  await prisma.marketingCampaign.update({
-    where: { id: campaignId },
+  // Claim atômico: só um processo (tick, rota manual ou outra instância)
+  // consegue tirar a campanha de DRAFT/SCHEDULED para SENDING.
+  const claim = await prisma.marketingCampaign.updateMany({
+    where: { id: campaignId, status: { in: ["DRAFT", "SCHEDULED"] } },
     data: { status: "SENDING" }
   });
+  if (claim.count === 0) {
+    return { ok: false, message: "Campanha já está sendo enviada ou já foi enviada." };
+  }
 
   let sent = 0;
   let failed = 0;
-  for (const contact of recipients) {
-    const res = await dispatchToRecipient(channel, contact, subject, body, log);
-    if (res.ok && !res.skipped) sent += 1;
-    else if (res.skipped) sent += 1;
-    else failed += 1;
+  let skipped = 0;
+  try {
+    for (const contact of recipients) {
+      const res = await dispatchToRecipient(channel, contact, subject, body, log);
+      if (res.ok && !res.skipped) sent += 1;
+      else if (res.skipped) skipped += 1;
+      else failed += 1;
+    }
+  } catch (error) {
+    // Não deixa a campanha presa em SENDING se o processo falhar no meio.
+    await prisma.marketingCampaign
+      .update({
+        where: { id: campaignId },
+        data: {
+          status: "DRAFT",
+          statsJson: { sent, failed, skipped, total: recipients.length, skippedNoPhone, interrupted: true } as Prisma.InputJsonValue
+        }
+      })
+      .catch(() => undefined);
+    throw error;
   }
 
-  const stats = { sent, failed, total: recipients.length, skippedNoPhone };
-  const status = failed === recipients.length ? "DRAFT" : "SENT";
+  const stats = { sent, failed, skipped, total: recipients.length, skippedNoPhone };
+  // Skipped (provedor não configurado/sem canal) não é envio: se nada saiu,
+  // volta para DRAFT para poder tentar de novo após configurar o provedor.
+  const status = sent === 0 ? "DRAFT" : "SENT";
   await prisma.marketingCampaign.update({
     where: { id: campaignId },
     data: {
@@ -181,8 +213,8 @@ export async function executeCampaignSend(
   return {
     ok: status === "SENT",
     message:
-      failed > 0
-        ? `${channelLabel}: ${sent} ok, ${failed} falha(s) de ${recipients.length}.${
+      failed > 0 || skipped > 0
+        ? `${channelLabel}: ${sent} ok, ${failed} falha(s), ${skipped} ignorado(s) de ${recipients.length}.${
             skippedNoPhone ? ` (${skippedNoPhone} sem telefone ignorados na audiência bruta)` : ""
           }`
         : `${sent} mensagem(ns) ${channelLabel} enviada(s).${
@@ -192,13 +224,23 @@ export async function executeCampaignSend(
   };
 }
 
+let scheduledTickRunning = false;
+
 export async function processDueScheduledCampaigns(log?: FastifyBaseLogger) {
-  const due = await prisma.marketingCampaign.findMany({
-    where: { status: "SCHEDULED", scheduledAt: { lte: new Date() } },
-    take: 3,
-    orderBy: { scheduledAt: "asc" }
-  });
-  for (const row of due) {
-    await executeCampaignSend(row.id, log);
+  // Trava contra tick sobreposto (intervalo de 60s + chamada manual).
+  if (scheduledTickRunning) return { skipped: true as const };
+  scheduledTickRunning = true;
+  try {
+    const due = await prisma.marketingCampaign.findMany({
+      where: { status: "SCHEDULED", scheduledAt: { lte: new Date() } },
+      take: 3,
+      orderBy: { scheduledAt: "asc" }
+    });
+    for (const row of due) {
+      await executeCampaignSend(row.id, log);
+    }
+    return { skipped: false as const, processed: due.length };
+  } finally {
+    scheduledTickRunning = false;
   }
 }

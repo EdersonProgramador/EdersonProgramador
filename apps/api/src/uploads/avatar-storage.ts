@@ -1,8 +1,8 @@
-import { createWriteStream, existsSync, mkdirSync, readdirSync, unlinkSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, renameSync, unlinkSync } from "node:fs";
 import { resolve } from "node:path";
-import { pipeline } from "node:stream/promises";
 import type { Readable } from "node:stream";
 import { env } from "../env.js";
+import { writeValidatedUpload } from "./file-validation.js";
 
 const ALLOWED_MIME = new Map<string, string>([
   ["image/jpeg", ".jpg"],
@@ -63,16 +63,19 @@ export async function saveAvatarUpload(
     throw Object.assign(new Error("Imagem maior que 2 MB."), { statusCode: 400 });
   }
 
-  removeAvatarFilesForUser(userId);
-
   const dir = uploadsRoot();
   const fileName = avatarFileName(userId, ext);
   const dest = resolve(dir, fileName);
-  if (!dest.startsWith(dir)) {
+  // Grava em temporário e só substitui o avatar atual após validar
+  // magic bytes e tamanho — upload inválido não apaga a foto vigente.
+  const tmpDest = resolve(dir, `${userId}.tmp${ext}`);
+  if (!dest.startsWith(dir) || !tmpDest.startsWith(dir)) {
     throw Object.assign(new Error("Caminho inválido."), { statusCode: 400 });
   }
 
-  await pipeline(stream, createWriteStream(dest));
+  await writeValidatedUpload(stream, tmpDest, mimeType, MAX_BYTES);
+  removeAvatarFilesForUser(userId);
+  renameSync(tmpDest, dest);
 
   return { avatarUrl: avatarPublicPath(userId, ext), ext };
 }

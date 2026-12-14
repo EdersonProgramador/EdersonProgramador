@@ -11,3 +11,17 @@ apps/api/uploads/
 .DS_Store
 playlist.json
 scripts/playlist-*.raw.json
+
+# Backups, dumps e estado local do CRM (nunca versionar)
+**/backups/
+**/backup_*.sql
+**/*.sql.gz
+**/*.dump
+**/uploads_secure/
+**/chat_messages_v2.json
+**/whatsapp_auth_sessions/
+**/whatsapp_auth_info/
+**/whatsapp_polls.json
+**/whatsapp_interaction_logs.txt
+**/whatsapp_debug.txt
+**/n8n_interaction_logs.txt

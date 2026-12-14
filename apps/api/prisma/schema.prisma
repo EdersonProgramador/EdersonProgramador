@@ -18,6 +18,8 @@ model User {
   github       String?
   phone        String?
   avatarUrl    String?
+  // Incrementado em troca/reset de senha: revoga JWTs emitidos antes.
+  tokenVersion Int      @default(0)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
@@ -348,6 +350,8 @@ model Project {
   description     String?
   status          String   @default("DRAFT")
   paymentStatus   String   @default("PENDING")
+  // Cliente declarou pagamento; ativação só após confirmação do admin/provedor.
+  checkoutRequestedAt DateTime?
   totalValueCents Int      @default(300000)
   entryValueCents Int      @default(150000)
   packageTier            String    @default("professional")
@@ -413,6 +417,8 @@ model MarketingContactProfile {
   phone         String?
   attributesJson Json?
   sourcesJson   Json?
+  // Descadastro/opt-out de marketing: contato fora de campanhas e drip.
+  optedOutAt    DateTime?
   lastEventAt   DateTime?
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
@@ -536,8 +542,11 @@ model ProjectExternalEvent {
   provider    String
   eventType   String
   payloadJson Json
+  // Idempotência de webhook: id do evento do provedor ou hash do corpo cru.
+  dedupeKey   String?
   createdAt   DateTime @default(now())
 
+  @@unique([projectId, provider, dedupeKey])
   @@index([projectId, createdAt])
 }
 

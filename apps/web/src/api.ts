@@ -86,20 +86,23 @@ export function setAuthToken(context: AuthContext, token: string | null) {
 
 function isAcademyApiPath(url: string): boolean {
   const path = url.split("?")[0] ?? url;
-  return path.startsWith("/courses") || path.startsWith("/admin/courses");
+  return path.startsWith("/courses");
 }
 
 function isAgencyApiPath(url: string): boolean {
   const path = url.split("?")[0] ?? url;
-  return path.startsWith("/agency");
+  // /admin/* (incl. /admin/courses) é área do admin da agência: token da agência.
+  return path.startsWith("/agency") || path.startsWith("/admin/");
 }
 
 function tokenForRequest(url: string): string | null {
+  // Cada realm usa só o próprio token: sem fallback cruzado entre agência e
+  // academia (um token de aluno nunca vai para rota da agência e vice-versa).
   if (isAgencyApiPath(url)) return agencyToken;
-  if (isAcademyApiPath(url)) return academyToken ?? agencyToken;
+  if (isAcademyApiPath(url)) return academyToken;
   const pathname = typeof window !== "undefined" ? window.location.pathname : "";
-  if (pathname.startsWith("/agencia/admin/academia")) return agencyToken ?? academyToken;
-  if (pathname.startsWith("/academia")) return academyToken ?? agencyToken;
+  if (pathname.startsWith("/agencia/admin/academia")) return agencyToken;
+  if (pathname.startsWith("/academia") || pathname.startsWith("/cursos")) return academyToken;
   if (
     pathname.startsWith("/agencia") ||
     pathname === "/login" ||
@@ -108,7 +111,9 @@ function tokenForRequest(url: string): string | null {
   ) {
     return agencyToken;
   }
-  return agencyToken ?? academyToken;
+  // Rotas públicas/ambíguas (/public, /auth/login etc.) vão sem token;
+  // quem precisa de um token específico passa o header explicitamente.
+  return null;
 }
 
 function realmForRequest(url: string): AuthContext | "unknown" {
@@ -129,6 +134,8 @@ function realmForRequest(url: string): AuthContext | "unknown" {
 }
 
 client.interceptors.request.use((config) => {
+  // Header explícito (ex.: fetchAuthMe com o token do realm) nunca é sobrescrito.
+  if (config.headers?.Authorization) return config;
   const url = String(config.url ?? "");
   const token = tokenForRequest(url);
   if (token) config.headers.Authorization = `Bearer ${token}`;

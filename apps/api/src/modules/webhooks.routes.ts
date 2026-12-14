@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import { prisma } from "../prisma.js";
@@ -12,6 +13,40 @@ import { loadProjectWorkspace } from "../agency/project-workspace-persist.js";
 import { verifyInboundWebhookAuth } from "../agency/webhook-auth.js";
 
 const providerSchema = z.enum(["hotmart", "kiwify", "monetizze", "leadlovers"]);
+
+/**
+ * Chave de idempotência: id do evento/transação do provedor quando houver;
+ * senão, hash do corpo cru (reenvio idêntico é duplicado).
+ */
+function webhookDedupeKey(body: unknown, rawBody: string | undefined, eventType: string): string {
+  const candidates: unknown[] = [];
+  if (body && typeof body === "object") {
+    const b = body as Record<string, unknown>;
+    const nested = (key: string) =>
+      b[key] && typeof b[key] === "object" ? (b[key] as Record<string, unknown>) : {};
+    candidates.push(
+      b.id,
+      b.event_id,
+      b.eventId,
+      b.transaction,
+      b.order_id,
+      b.orderId,
+      b.codigo,
+      nested("purchase").transaction,
+      nested("data").id,
+      nested("data").transaction,
+      nested("order").id
+    );
+  }
+  const providerId = candidates.find(
+    (v) => (typeof v === "string" && v.trim()) || typeof v === "number"
+  );
+  if (providerId !== undefined) return `${eventType}:${String(providerId).trim()}`.slice(0, 200);
+  const hash = createHash("sha256")
+    .update(rawBody ?? JSON.stringify(body ?? {}), "utf8")
+    .digest("hex");
+  return `${eventType}:sha256:${hash}`;
+}
 
 export async function registerInboundWebhookRoutes(app: FastifyInstance) {
   app.post("/public/webhooks/:provider/:ingressToken", async (request, reply) => {
@@ -43,6 +78,7 @@ export async function registerInboundWebhookRoutes(app: FastifyInstance) {
       provider: params.provider as WebhookProviderId,
       fields: workspace.fields,
       body,
+      rawBody: request.rawBody,
       headers: request.headers as Record<string, string | string[] | undefined>
     });
     if (!auth.ok) {
@@ -50,14 +86,30 @@ export async function registerInboundWebhookRoutes(app: FastifyInstance) {
     }
     const eventType = inferWebhookEventType(params.provider as WebhookProviderId, body);
 
-    const event = await prisma.projectExternalEvent.create({
-      data: {
-        projectId: project.id,
-        provider: params.provider,
-        eventType,
-        payloadJson: body as object
+    const dedupeKey = webhookDedupeKey(body, request.rawBody, eventType);
+    let event;
+    try {
+      event = await prisma.projectExternalEvent.create({
+        data: {
+          projectId: project.id,
+          provider: params.provider,
+          eventType,
+          payloadJson: body as object,
+          dedupeKey
+        }
+      });
+    } catch (error) {
+      if ((error as { code?: string }).code === "P2002") {
+        // Reenvio do mesmo evento: confirma recebimento sem duplicar
+        // notificação nem automação.
+        const existing = await prisma.projectExternalEvent.findFirst({
+          where: { projectId: project.id, provider: params.provider, dedupeKey },
+          select: { id: true }
+        });
+        return { received: true, duplicate: true, eventId: existing?.id ?? null, eventType };
       }
-    });
+      throw error;
+    }
 
     if (isPurchaseLikeEvent(eventType)) {
       await notifyAgencyAdmins(

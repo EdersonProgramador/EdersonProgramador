@@ -27,7 +27,8 @@ test("checkout grants courses only after a verified payment and webhook is idemp
     : new Response(JSON.stringify({ success: true, paid, amount: providerAmount }));
   const app = Fastify();
   app.decorateRequest("user", null);
-  app.decorateRequest("jwtVerify", async function (this: any) { this.user = { id: "u1", role: "CLIENT", email: "test@example.invalid", authContext: "academy" }; });
+  (prisma.user as any).findUnique = async () => ({ id: "u1", name: "Test", role: "CLIENT", email: "test@example.invalid", status: "ACTIVE", company: null, github: null, phone: null, avatarUrl: null, tokenVersion: 0 });
+  app.decorateRequest("jwtVerify", async function (this: any) { this.user = { id: "u1", role: "CLIENT", email: "test@example.invalid", authContext: "academy", tokenVersion: 0, exp: Math.floor(Date.now() / 1000) + 3600 }; });
   try {
     await registerAcademyCheckoutRoutes(app);
     const coupon = await app.inject({ method: "POST", url: "/courses/checkout/infinitepay", payload: { courseSlugs: ["course"], couponCode: "ACADEMIA10", expectedCents: 900, acceptTerms: true } });

@@ -3,6 +3,7 @@ import { prisma } from "../prisma.js";
 import { funnelConfigPublicDto, getAgencyFunnelConfigRow, resolveFunnelPackages } from "./funnel-config.js";
 import { listRecentNotifications, listUnreadNotifications } from "./notifications.js";
 import { projectInclude } from "../modules/agency-project.js";
+import { sanitizeProjectForViewer } from "./project-dto.js";
 
 export async function linkLeadToUser(userId: string, email: string) {
   const normalized = email.trim().toLowerCase();
@@ -131,9 +132,16 @@ export async function resolveClientFunnelState(userId: string, email: string, na
       : null,
     liveOk,
     canSelectPackage,
-    pendingContractProject: pendingContract,
-    awaitingCheckoutProject: awaitingCheckout,
-    activeProject,
+    // Cliente dono: sem token de webhook nem segredos de integração.
+    pendingContractProject: pendingContract
+      ? sanitizeProjectForViewer(pendingContract, { role: "CLIENT", id: userId })
+      : null,
+    awaitingCheckoutProject: awaitingCheckout
+      ? sanitizeProjectForViewer(awaitingCheckout, { role: "CLIENT", id: userId })
+      : null,
+    activeProject: activeProject
+      ? sanitizeProjectForViewer(activeProject, { role: "CLIENT", id: userId })
+      : null,
     deliveryProgress: activeProject
       ? {
           projectId: activeProject.id,

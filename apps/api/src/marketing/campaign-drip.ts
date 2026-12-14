@@ -301,7 +301,23 @@ async function dispatchStep(
   return sendSmsMessage({ phone, content: body }, { provider: "auto" }, log);
 }
 
+let dripTickRunning = false;
+
+const DRIP_MAX_ATTEMPTS = 3;
+const DRIP_RETRY_DELAYS_MS = [60 * 60 * 1000, 6 * 60 * 60 * 1000, 24 * 60 * 60 * 1000];
+
 export async function processDueCampaignEnrollments(log?: FastifyBaseLogger) {
+  // Trava contra tick sobreposto (intervalo de 60s + chamada manual).
+  if (dripTickRunning) return { processed: 0, due: 0, skipped: true as const };
+  dripTickRunning = true;
+  try {
+    return await processDueCampaignEnrollmentsInner(log);
+  } finally {
+    dripTickRunning = false;
+  }
+}
+
+async function processDueCampaignEnrollmentsInner(log?: FastifyBaseLogger) {
   const due = await prisma.marketingCampaignEnrollment.findMany({
     where: { status: "ACTIVE", nextSendAt: { lte: new Date() } },
     take: 40,
@@ -311,17 +327,23 @@ export async function processDueCampaignEnrollments(log?: FastifyBaseLogger) {
 
   let processed = 0;
   for (const enrollment of due) {
-    const sequence = parseSequenceJson(enrollment.campaign.sequenceJson);
-    if (!sequence.length) {
-      await prisma.marketingCampaignEnrollment.update({
-        where: { id: enrollment.id },
-        data: { status: "COMPLETED", nextSendAt: null }
-      });
-      continue;
-    }
+    // Claim atômico com lease de 15 min: outra instância/tick não processa
+    // a mesma matrícula ao mesmo tempo; se o processo cair, ela volta a
+    // ficar devida após o lease em vez de duplicar o envio.
+    const claim = await prisma.marketingCampaignEnrollment.updateMany({
+      where: {
+        id: enrollment.id,
+        status: "ACTIVE",
+        stepIndex: enrollment.stepIndex,
+        nextSendAt: enrollment.nextSendAt
+      },
+      data: { nextSendAt: new Date(Date.now() + 15 * 60 * 1000) }
+    });
+    if (claim.count === 0) continue;
 
+    const sequence = parseSequenceJson(enrollment.campaign.sequenceJson);
     const step = sequence[enrollment.stepIndex];
-    if (!step) {
+    if (!sequence.length || !step) {
       await prisma.marketingCampaignEnrollment.update({
         where: { id: enrollment.id },
         data: { status: "COMPLETED", nextSendAt: null }
@@ -330,47 +352,77 @@ export async function processDueCampaignEnrollments(log?: FastifyBaseLogger) {
     }
 
     const meta = (enrollment.metaJson ?? {}) as Record<string, unknown>;
+
+    // Opt-out/descadastro: encerra a matrícula sem enviar.
+    const contact = await prisma.marketingContactProfile.findUnique({
+      where: { email: enrollment.email },
+      select: { optedOutAt: true, attributesJson: true }
+    });
+    const attrs = (contact?.attributesJson ?? {}) as Record<string, unknown>;
+    if (contact?.optedOutAt || attrs.optOut === true || attrs.optedOut === true || attrs.unsubscribed === true) {
+      await prisma.marketingCampaignEnrollment.update({
+        where: { id: enrollment.id },
+        data: {
+          status: "UNSUBSCRIBED",
+          nextSendAt: null,
+          metaJson: { ...meta, lastResult: "opted_out" } as Prisma.InputJsonValue
+        }
+      });
+      continue;
+    }
+
     const name = typeof meta.name === "string" && meta.name ? meta.name : enrollment.email;
     const phone = typeof meta.phone === "string" ? meta.phone : null;
     const res = await dispatchStep(step, { email: enrollment.email, name, phone }, log);
     processed += 1;
 
-    const nextIndex = enrollment.stepIndex + 1;
-    if (nextIndex >= sequence.length) {
+    const attempts = typeof meta.attempts === "number" ? meta.attempts : 0;
+
+    // Falha de envio não avança a etapa: agenda retry com backoff e, após
+    // o limite de tentativas, marca FAILED com o registro do erro.
+    if (!res.ok && !res.skipped) {
+      const nextAttempts = attempts + 1;
+      const exhausted = nextAttempts >= DRIP_MAX_ATTEMPTS;
       await prisma.marketingCampaignEnrollment.update({
         where: { id: enrollment.id },
         data: {
-          status: "COMPLETED",
-          stepIndex: nextIndex,
-          lastSentAt: new Date(),
-          nextSendAt: null,
+          status: exhausted ? "FAILED" : "ACTIVE",
+          nextSendAt: exhausted
+            ? null
+            : new Date(Date.now() + (DRIP_RETRY_DELAYS_MS[nextAttempts - 1] ?? DRIP_RETRY_DELAYS_MS[2])),
           metaJson: {
             ...meta,
-            lastResult: res.ok ? "ok" : res.skipped ? "skipped" : "failed",
-            lastDetail: res.detail ?? null
+            attempts: nextAttempts,
+            lastResult: "failed",
+            lastDetail: res.detail ?? null,
+            lastFailedAt: new Date().toISOString()
           } as Prisma.InputJsonValue
         }
       });
       continue;
     }
 
-    const currentDay = step.dayOffset;
-    const nextStep = sequence[nextIndex];
-    const deltaDays = Math.max(0, nextStep.dayOffset - currentDay);
+    // Sucesso avança; skipped (ex.: sem telefone no canal) também avança,
+    // porque repetir não resolve — mas não conta como enviado.
+    const nextIndex = enrollment.stepIndex + 1;
+    const done = nextIndex >= sequence.length;
+    const deltaDays = done ? 0 : Math.max(0, sequence[nextIndex].dayOffset - step.dayOffset);
     await prisma.marketingCampaignEnrollment.update({
       where: { id: enrollment.id },
       data: {
+        status: done ? "COMPLETED" : "ACTIVE",
         stepIndex: nextIndex,
-        lastSentAt: new Date(),
-        nextSendAt: addDays(new Date(), deltaDays || 0),
+        lastSentAt: res.ok && !res.skipped ? new Date() : enrollment.lastSentAt,
+        nextSendAt: done ? null : addDays(new Date(), deltaDays),
         metaJson: {
           ...meta,
-          lastResult: res.ok ? "ok" : res.skipped ? "skipped" : "failed",
+          attempts: 0,
+          lastResult: res.skipped ? "skipped" : "ok",
           lastDetail: res.detail ?? null
         } as Prisma.InputJsonValue
       }
     });
   }
 
-  return { processed, due: due.length };
+  return { processed, due: due.length, skipped: false as const };
 }

@@ -34,11 +34,11 @@ projects:
               - key: JWT_SECRET
                 generateValue: true
               - key: WEB_ORIGIN
-                value: https://www.edersonprogramador.com.br,https://edersonprogramador.com.br,http://localhost:5174,http://127.0.0.1:5174
+                value: https://www.edersonprogramador.com.br,https://edersonprogramador.com.br
               - key: ADMIN_BOOTSTRAP
-                value: "true"
+                value: "false"
               - key: ACADEMY_SYNC_TEST_ALUNO
-                value: "true"
+                value: "false"
               - key: ADMIN_EMAIL
                 sync: false
               - key: ADMIN_PASSWORD

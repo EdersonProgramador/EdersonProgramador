@@ -1,9 +1,20 @@
 node_modules
+dist
 .env
+.env.*
+# Backups, dumps e estado local: nunca entrar na imagem.
+# Padrões estreitos de propósito: os .sql de db/ continuam no contexto.
+backups
+backup_*.sql
+*.sql.gz
+*.dump
+uploads_secure
+chat_messages_v2.json
 whatsapp_auth_sessions
 whatsapp_auth_info
 whatsapp_polls.json
 whatsapp_interaction_logs.txt
+whatsapp_debug.txt
 n8n_interaction_logs.txt
 .git
 .DS_Store

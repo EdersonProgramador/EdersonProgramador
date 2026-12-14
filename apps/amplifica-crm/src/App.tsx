@@ -81,15 +81,17 @@ const VALID_VIEWS = new Set<string>([
 
 function readEmbedBoot() {
   if (typeof window === 'undefined') {
-    return { embed: false, view: 'dashboard' as ViewType, embedToken: null as string | null };
+    return { embed: false, view: 'dashboard' as ViewType };
   }
   const params = new URLSearchParams(window.location.search);
   const raw = params.get('view') || 'dashboard';
   const view = (VALID_VIEWS.has(raw) ? raw : 'dashboard') as ViewType;
+  // Token/usuário NUNCA vêm da query string (vaza em histórico/log/Referer e o
+  // papel viria forjado do cliente). Sessão só via crm_embed_boot (sessionStorage,
+  // emitido pelo servidor) ou login normal, validados em /api/auth/me.
   return {
     embed: params.get('embed') === '1',
-    view,
-    embedToken: params.get('embedToken')
+    view
   };
 }
 
@@ -213,8 +215,8 @@ import { supabase } from './lib/supabaseClient';
 export default function App() {
   const queryClient = useQueryClient();
   const embedBoot = useMemo(() => readEmbedBoot(), []);
-  // embed=1 (legado iframe) ou sessão SSO via query — UI full-page da agência.
-  const isEmbed = embedBoot.embed || Boolean(embedBoot.embedToken);
+  // embed=1 (legado iframe) — UI full-page da agência. Autenticação não vem da URL.
+  const isEmbed = embedBoot.embed;
   const [agencyConfig, setAgencyConfig] = useState(() => {
     try {
       const saved = storageService.getItem('agency_config');
@@ -557,55 +559,97 @@ export default function App() {
     return () => { delete (window as any).onLogout; };
   }, []);
 
-  // Check persisted auth + Agency Admin embed SSO (?embedToken=&embedUser=)
+  // Sessão persistida ou boot SSO (crm_embed_boot no sessionStorage, emitido
+  // pelo servidor após validar a conta da agência). Token/usuário da query
+  // string são ignorados e removidos da URL. Antes de montar a UI autenticada,
+  // o token é validado no servidor (/api/auth/me) e id/papel/owner vêm de lá.
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
+    let cancelled = false;
+    stripEmbedTokenFromUrl();
+
     const storedBoot = sessionStorage.getItem('crm_embed_boot');
     sessionStorage.removeItem('crm_embed_boot');
     let boot: { token?: string; user?: unknown } = {};
     try { if (storedBoot) boot = JSON.parse(storedBoot); } catch { /* invalid session */ }
-    const embedToken = boot.token || params.get('embedToken') || embedBoot.embedToken;
-    const embedUserRaw = boot.user ? JSON.stringify(boot.user) : params.get('embedUser');
 
-    if (embedToken && embedUserRaw) {
-      try {
-        let parsed = embedUserRaw;
-        try {
-          parsed = decodeURIComponent(embedUserRaw);
-        } catch {
-          /* already decoded by URLSearchParams */
+    const candidateToken = boot.token || storageService.getItem('agency_token');
+    const candidateUserRaw = boot.user
+      ? JSON.stringify(boot.user)
+      : storageService.getItem('agency_user');
+
+    const finishUnauthenticated = (clearStored: boolean) => {
+      if (cancelled) return;
+      if (clearStored) {
+        storageService.removeItem('agency_token');
+        storageService.removeItem('agency_user');
+      }
+      setIsAuthenticated(false);
+      setCurrentUser(null);
+      setAuthView((prev) => {
+        if (prev === 'signup' || prev === 'privacy' || prev === 'terms') return prev;
+        return 'login';
+      });
+      setAuthChecked(true);
+    };
+
+    if (!candidateToken || !candidateUserRaw) {
+      finishUnauthenticated(false);
+      return;
+    }
+
+    let candidateUser: User;
+    try {
+      candidateUser = JSON.parse(candidateUserRaw) as User;
+    } catch {
+      finishUnauthenticated(true);
+      return;
+    }
+
+    const apiPrefix = window.location.pathname.startsWith('/agencia/admin')
+      ? '/agencia/admin'
+      : window.location.pathname.startsWith('/amplifica-crm')
+        ? '/amplifica-crm'
+        : '';
+    fetch(`${apiPrefix}/api/auth/me`, {
+      headers: { Authorization: `Bearer ${candidateToken}` }
+    })
+      .then(async (res) => {
+        if (cancelled) return;
+        if (res.status === 401 || res.status === 403) {
+          finishUnauthenticated(true);
+          return;
         }
-        const user = JSON.parse(parsed);
-        storageService.setItem('agency_token', embedToken, true);
+        if (!res.ok) {
+          // Erro transitório do servidor: não monta UI autenticada sem validar,
+          // mas preserva a sessão salva para a próxima tentativa.
+          finishUnauthenticated(false);
+          return;
+        }
+        const data = (await res.json()) as {
+          user?: { id?: string; role?: User['role']; ownerId?: string };
+        };
+        if (!data.user?.id || !data.user.role) {
+          finishUnauthenticated(true);
+          return;
+        }
+        const user: User = {
+          ...candidateUser,
+          id: data.user.id,
+          role: data.user.role,
+          ownerId: data.user.ownerId || candidateUser.ownerId || data.user.id
+        };
+        storageService.setItem('agency_token', candidateToken, true);
         storageService.setItem('agency_user', JSON.stringify(user), true);
         setCurrentUser(user);
         setIsAuthenticated(true);
         setAuthChecked(true);
-        stripEmbedTokenFromUrl();
-        return;
-      } catch (e) {
-        console.warn('[embed] payload inválido', e);
-      }
-    }
+      })
+      .catch(() => finishUnauthenticated(false));
 
-    const savedUser = storageService.getItem('agency_user');
-    const token = storageService.getItem('agency_token');
-
-    if (savedUser && token) {
-      setCurrentUser(JSON.parse(savedUser));
-      setIsAuthenticated(true);
-      setAuthChecked(true);
-      return;
-    }
-
-    setIsAuthenticated(false);
-    setCurrentUser(null);
-    setAuthView((prev) => {
-      if (prev === 'signup' || prev === 'privacy' || prev === 'terms') return prev;
-      return 'login';
-    });
-    setAuthChecked(true);
-  }, [embedBoot.embedToken, isEmbed]);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Sem sessão CRM: /login canônico. Se SSO falhou (nossso), fica no LoginView do CRM (sem loop).
   useEffect(() => {

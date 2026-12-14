@@ -13,8 +13,6 @@ import { getPublicCourseProgram } from "../courses/course-program-public.js";
 import { funnelConfigPublicDto, getAgencyFunnelConfigRow } from "../agency/funnel-config.js";
 import { registerSeedLaunchClient } from "../agency/seed-launch-signup.js";
 import { prisma } from "../prisma.js";
-import { ensureAcademyTestUser } from "../seed-academy-test-user.js";
-import { env } from "../env.js";
 import { notifyLeadInboxChannels } from "../agency/lead-inbox-notify.js";
 import { notifyAdminsOfNewLead } from "../agency/notifications.js";
 import { dispatchAutomationEvent } from "../automation/dispatch.js";
@@ -118,13 +116,6 @@ export async function registerPublicRoutes(app: FastifyInstance) {
     return { course: program };
   });
 
-  app.post("/public/academy/sync-test-aluno", async (request, reply) => {
-    if (!env.ACADEMY_SYNC_TEST_ALUNO) {
-      return reply.code(404).send({ message: "Not found" });
-    }
-    await ensureAcademyTestUser(request.log, env.ACADEMY_TEST_ALUNO_PASSWORD);
-    return { ok: true, email: "aluno@gmail.com", message: "Conta de teste sincronizada." };
-  });
 
   app.post("/public/academy/signup", async (request, reply) => {
     const body = z

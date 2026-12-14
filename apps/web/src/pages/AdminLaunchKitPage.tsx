@@ -9,6 +9,7 @@ import {
   type LaunchKitExport
 } from "@ederson-agencia/shared";
 import { ApiError, apiGet, apiPost } from "../api";
+import { sanitizeHtml } from "../lib/sanitize-html";
 import { getProjectWorkspace, patchProjectWorkspace } from "../api/project-workspace-api";
 import { ADMIN_BASE } from "../components/admin/AdminOperationsLayout";
 import { BrandingFieldEditor } from "../components/admin/BrandingFieldEditor";
@@ -309,7 +310,7 @@ export function AdminLaunchKitPage() {
                 {block.channel === "lp" ? (
                   <div
                     className="prose prose-sm max-w-none rounded-lg border border-[var(--app-border)] bg-[var(--app-hover)]/30 p-4 dark:prose-invert"
-                    dangerouslySetInnerHTML={{ __html: block.content }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(block.content) }}
                   />
                 ) : (
                   <pre className="max-h-64 overflow-auto whitespace-pre-wrap rounded-lg bg-[var(--app-hover)]/40 p-3 text-xs">

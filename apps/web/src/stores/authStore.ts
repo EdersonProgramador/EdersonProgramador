@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import type { AuthContext, AuthUser } from "@ederson-agencia/shared";
 import {
+  ApiError,
   fetchAuthMe,
   getStoredToken,
   migrateLegacyAuthToken,
@@ -28,8 +29,13 @@ async function loadRealm(context: AuthContext): Promise<RealmSession | null> {
   try {
     const data = await fetchAuthMe(token);
     return { user: data.user, token };
-  } catch {
-    setAuthToken(context, null);
+  } catch (err) {
+    // Só 401/403 significam sessão inválida. Erro de rede, timeout ou 5xx
+    // (ex.: API acordando no Render) mantém o token para tentar de novo no
+    // próximo carregamento, em vez de deslogar um usuário válido.
+    if (err instanceof ApiError && (err.status === 401 || err.status === 403)) {
+      setAuthToken(context, null);
+    }
     return null;
   }
 }

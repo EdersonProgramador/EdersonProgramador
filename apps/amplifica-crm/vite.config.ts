@@ -1,17 +1,15 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig, loadEnv} from 'vite';
+import {defineConfig} from 'vite';
 
-export default defineConfig(({mode}) => {
-  const env = loadEnv(mode, '.', '');
+// Sem loadEnv/define de segredos: chave de IA (GEMINI_API_KEY) fica só no servidor,
+// nunca no bundle do navegador.
+export default defineConfig(() => {
   return {
     plugins: [react(), tailwindcss()],
     // App padrão da agência: http://localhost:5174/agencia/admin/
     base: '/agencia/admin/',
-    define: {
-      'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

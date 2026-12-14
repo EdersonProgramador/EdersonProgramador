@@ -1,9 +1,9 @@
-import { createWriteStream, existsSync, mkdirSync, unlinkSync } from "node:fs";
+import { existsSync, mkdirSync, unlinkSync } from "node:fs";
 import { randomBytes } from "node:crypto";
-import { extname, resolve } from "node:path";
-import { pipeline } from "node:stream/promises";
+import { resolve } from "node:path";
 import type { Readable } from "node:stream";
 import { env } from "../env.js";
+import { writeValidatedUpload } from "./file-validation.js";
 
 const MAX_BYTES = 80 * 1024 * 1024;
 
@@ -74,8 +74,10 @@ export async function saveBrandingUpload(
   if (fieldId.length > 120 || !/^branding:[a-z0-9:-]+$/i.test(fieldId)) {
     throw Object.assign(new Error("Campo inválido."), { statusCode: 400 });
   }
-  const ext = MIME_EXT.get(mimeType) ?? extname(originalName).toLowerCase();
-  if (!ext || ext === ".") {
+  // Allowlist estrita: a extensão vem só do MIME permitido, nunca do nome
+  // original (que permitia gravar .html/.svg arbitrário).
+  const ext = MIME_EXT.get(mimeType);
+  if (!ext) {
     throw Object.assign(new Error("Tipo de arquivo não permitido."), { statusCode: 400 });
   }
   if (reportedSize != null && reportedSize > MAX_BYTES) {
@@ -85,14 +87,14 @@ export async function saveBrandingUpload(
   const projectDir = resolve(brandingRoot(), projectId);
   if (!existsSync(projectDir)) mkdirSync(projectDir, { recursive: true });
 
-  const token = randomBytes(8).toString("hex");
+  const token = randomBytes(16).toString("hex");
   const fileName = `${token}${ext}`;
   const dest = resolve(projectDir, fileName);
   if (!dest.startsWith(projectDir)) {
     throw Object.assign(new Error("Caminho inválido."), { statusCode: 400 });
   }
 
-  await pipeline(stream, createWriteStream(dest));
+  await writeValidatedUpload(stream, dest, mimeType, MAX_BYTES);
 
   const uploadedAt = new Date().toISOString();
   return {

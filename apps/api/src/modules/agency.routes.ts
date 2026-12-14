@@ -48,6 +48,11 @@ import {
 import { saveBrandingUpload } from "../uploads/project-branding-storage.js";
 import { ensureProjectWebhookToken } from "../agency/webhook-ingress.js";
 import {
+  sanitizeProjectForViewer,
+  sanitizeProjectsForViewer,
+  sanitizeWorkspaceDocument
+} from "../agency/project-dto.js";
+import {
   extractBrandingFields,
   projectWorkspaceFeedProjections,
   projectWorkspaceSummary,
@@ -316,7 +321,7 @@ export async function registerAgencyRoutes(app: FastifyInstance) {
       include: projectInclude
     });
     if (user.role !== "ADMIN") {
-      return { projects };
+      return { projects: sanitizeProjectsForViewer(projects, user) };
     }
     return {
       projects: projects.map((project) => ({
@@ -335,7 +340,7 @@ export async function registerAgencyRoutes(app: FastifyInstance) {
       include: projectInclude
     });
     if (!project) throw Object.assign(new Error("Projeto não encontrado."), { statusCode: 404 });
-    return { project };
+    return { project: sanitizeProjectForViewer(project, user) };
   });
 
   app.get("/agency/projects/:id/launch-operation", async (request) => {
@@ -390,7 +395,8 @@ export async function registerAgencyRoutes(app: FastifyInstance) {
       }
     });
     if (!project) throw Object.assign(new Error("Projeto não encontrado."), { statusCode: 404 });
-    const workspace = loadProjectWorkspace(project);
+    // Cliente/freelancer não recebem segredos de integração nem tokens OAuth.
+    const workspace = sanitizeWorkspaceDocument(loadProjectWorkspace(project), user.role);
     return {
       projectId: project.id,
       projectTitle: project.title,
@@ -817,7 +823,12 @@ export async function registerAgencyRoutes(app: FastifyInstance) {
     if (user.role === "CLIENT" && project.clientId !== user.id) {
       throw Object.assign(new Error("Acesso negado."), { statusCode: 403 });
     }
-    if (user.role !== "ADMIN" && (body.freelancerId !== undefined || body.paymentStatus !== undefined)) {
+    // Status, pagamento e alocação são decisões do admin: cliente/freelancer
+    // não ativam nem concluem o próprio projeto por esta rota.
+    if (
+      user.role !== "ADMIN" &&
+      (body.freelancerId !== undefined || body.paymentStatus !== undefined || body.status !== undefined)
+    ) {
       throw Object.assign(new Error("Acesso negado."), { statusCode: 403 });
     }
 
@@ -835,7 +846,7 @@ export async function registerAgencyRoutes(app: FastifyInstance) {
         body: `Você foi designado para ${project.title}.`
       });
     }
-    return { project: updated };
+    return { project: sanitizeProjectForViewer(updated, user) };
   });
 
   app.post("/agency/projects/:id/upgrade-requests", async (request, reply) => {
@@ -1306,7 +1317,7 @@ export async function registerAgencyRoutes(app: FastifyInstance) {
 
     const pkg = resolveFunnelPackages(configRow).find((p) => p.id === tier);
     return reply.code(201).send({
-      project,
+      project: sanitizeProjectForViewer(project, user),
       contractSummary: pkg?.contractSummary ?? contractSummaryForTier(tier)
     });
   });
@@ -1401,12 +1412,20 @@ export async function registerAgencyRoutes(app: FastifyInstance) {
       request.log
     );
     return {
-      project: updated,
+      project: sanitizeProjectForViewer(updated, user),
       contractVersion: AGENCY_CONTRACT_VERSION,
       message: "Contrato assinado. Continue para o checkout."
     };
   });
 
+  /**
+   * Cliente declara que pagou (ex.: Pix manual). NÃO ativa o projeto nem
+   * marca como pago: registra checkoutRequestedAt e aguarda confirmação do
+   * admin/provedor em POST /agency/projects/:id/confirm-payment.
+   * Contrato: resposta mantém { project, message } e adiciona
+   * paymentConfirmationPending: true; project.status segue AWAITING_CHECKOUT
+   * e paymentStatus segue PENDING até a confirmação.
+   */
   app.post("/agency/projects/:id/complete-checkout", async (request, reply) => {
     requireClientRole(request.agencyUser ?? null);
     const user = request.agencyUser!;
@@ -1417,28 +1436,95 @@ export async function registerAgencyRoutes(app: FastifyInstance) {
     if (!project || project.clientId !== user.id) {
       return reply.code(404).send({ message: "Projeto não encontrado." });
     }
+    if (project.contractStatus !== "SIGNED") {
+      return reply.code(400).send({ message: "Assine o contrato antes do checkout." });
+    }
+    if (project.status === "ACTIVE") {
+      return reply.code(409).send({ message: "Projeto já ativo." });
+    }
+    if (project.status !== "AWAITING_CHECKOUT") {
+      return reply.code(400).send({ message: "Este projeto não está aguardando checkout." });
+    }
 
-    const updated = await activateProjectAfterCheckout(project.id);
-    await notifyAgencyUser({
-      userId: user.id,
-      projectId: project.id,
-      kind: "checkout",
-      title: "Checkout registrado",
-      body: "Sua jornada de desenvolvimento foi liberada. Acompanhe as etapas abaixo."
-    });
-    void notifyAgencyAdmins(
-      {
+    const alreadyRequested = Boolean(project.checkoutRequestedAt);
+    const updated = alreadyRequested
+      ? await prisma.project.findUnique({ where: { id: project.id }, include: projectInclude })
+      : await prisma.project.update({
+          where: { id: project.id },
+          data: { checkoutRequestedAt: new Date() },
+          include: projectInclude
+        });
+    if (!updated) {
+      return reply.code(404).send({ message: "Projeto não encontrado." });
+    }
+
+    if (!alreadyRequested) {
+      await notifyAgencyUser({
+        userId: user.id,
         projectId: project.id,
         kind: "checkout",
-        title: "Checkout concluído",
-        body: `${updated.title} — projeto ativo na jornada.`
-      },
-      request.log
-    );
+        title: "Pagamento em conferência",
+        body: "Recebemos sua confirmação de pagamento. Assim que conferirmos, sua jornada é liberada."
+      });
+      void notifyAgencyAdmins(
+        {
+          projectId: project.id,
+          kind: "checkout",
+          title: "Pagamento aguardando confirmação",
+          body: `${updated.title} — cliente declarou pagamento; confira e confirme para ativar.`
+        },
+        request.log
+      );
+    }
+    return {
+      project: sanitizeProjectForViewer(updated, user),
+      paymentConfirmationPending: true,
+      message: "Pagamento registrado. Aguardando confirmação da equipe para liberar o projeto."
+    };
+  });
+
+  /**
+   * Confirmação de pagamento pelo admin (conferência manual do Pix ou
+   * retorno de provedor): só aqui o projeto é ativado e marcado como pago
+   * parcial. Idempotente em relação a projeto já ativo (409).
+   */
+  app.post("/agency/projects/:id/confirm-payment", async (request, reply) => {
+    requireRole(request.agencyUser ?? null, ["ADMIN"]);
+    const params = z.object({ id: z.string() }).parse(request.params);
+    const body = z
+      .object({
+        paymentStatus: z.enum(["PARTIAL", "PAID"]).default("PARTIAL"),
+        note: z.string().max(500).optional()
+      })
+      .parse(request.body ?? {});
+
+    const project = await prisma.project.findUnique({ where: { id: params.id } });
+    if (!project) {
+      return reply.code(404).send({ message: "Projeto não encontrado." });
+    }
+
+    let updated = await activateProjectAfterCheckout(project.id);
+    if (body.paymentStatus === "PAID") {
+      updated = await prisma.project.update({
+        where: { id: project.id },
+        data: { paymentStatus: "PAID" },
+        include: projectInclude
+      });
+    }
+    const client = await prisma.user.findUnique({ where: { id: project.clientId } });
+    await notifyAgencyUser({
+      userId: project.clientId,
+      projectId: project.id,
+      kind: "checkout",
+      title: "Pagamento confirmado",
+      body: "Sua jornada de desenvolvimento foi liberada. Acompanhe as etapas abaixo."
+    });
     dispatchAutomationEvent(
       "checkout.completed",
       {
-        user: { id: user.id, name: user.name, email: user.email },
+        user: client
+          ? { id: client.id, name: client.name, email: client.email }
+          : { id: project.clientId, name: "", email: "" },
         project: {
           id: updated.id,
           title: updated.title,
@@ -1448,10 +1534,10 @@ export async function registerAgencyRoutes(app: FastifyInstance) {
       },
       request.log
     );
-    void onCheckoutLoyalty(user.email, user.name);
+    if (client) void onCheckoutLoyalty(client.email, client.name);
     return {
       project: updated,
-      message: "Checkout concluído. Projeto ativo."
+      message: "Pagamento confirmado. Projeto ativo."
     };
   });
 

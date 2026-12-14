@@ -177,31 +177,31 @@ async function startServer() {
     next();
   });
   
+  // CORS restrito às origens reais do site/CRM. Nada de wildcard de plataforma
+  // (*.vercel.app/*.onrender.com/*.run.app): qualquer site hospedado nelas faria
+  // requisições credenciadas a partir do navegador da vítima. Origens extras só
+  // via CRM_ALLOWED_ORIGINS (lista separada por vírgula). Localhost só fora de produção.
+  const isProduction = process.env.NODE_ENV === "production";
+  const allowedOrigins = new Set<string>([
+    APP_URL,
+    "https://edersonprogramador.com.br",
+    "https://www.edersonprogramador.com.br",
+    "https://crm.amplifamarketing.com.br",
+    ...(process.env.CRM_ALLOWED_ORIGINS || "")
+      .split(",")
+      .map((origin) => origin.trim())
+      .filter(Boolean),
+  ]);
+  const isAllowedOrigin = (origin: string | undefined): boolean => {
+    if (!origin) return true; // requisição sem Origin (servidor/curl), sem credencial de navegador
+    if (allowedOrigins.has(origin)) return true;
+    if (!isProduction && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return true;
+    return false;
+  };
+
   // CORS before routes (including /api/health) so Agency Admin (:5174) can probe the CRM
   app.use(cors({
-    origin: (origin, callback) => {
-      const allowedOrigins = [
-        APP_URL,
-        "https://crm.amplifamarketing.com.br",
-        "http://localhost:5174",
-        "http://127.0.0.1:5174",
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-      ];
-      
-      if (
-        !origin || 
-        allowedOrigins.includes(origin) || 
-        /^https:\/\/.*\.run\.app$/.test(origin) || 
-        /^https:\/\/.*\.vercel\.app$/.test(origin) ||
-        /^https:\/\/.*\.onrender\.com$/.test(origin) ||
-        /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
-      ) {
-        callback(null, true);
-      } else {
-        callback(null, false);
-      }
-    },
+    origin: (origin, callback) => callback(null, isAllowedOrigin(origin)),
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true
@@ -211,7 +211,12 @@ async function startServer() {
   app.get("/api/health", (_req, res) => res.json({ status: "ok", timestamp: new Date().toISOString() }));
 
   const isDev = process.env.NODE_ENV !== "production";
-  // Em dev desliga CSP (Vite HMR + Jitsi). Em produção mantém política + meet.jit.si.
+  // Em dev desliga CSP (Vite HMR + Jitsi). Em produção mantém política restrita.
+  // O CRM é acessado em página cheia no mesmo domínio do site (rewrite da Vercel
+  // /agencia/admin/*), então frame-ancestors fica só no próprio site/CRM.
+  // 'unsafe-inline' permanece apenas em script/style porque o index.html tem um
+  // script inline (registro do service worker) e o React/Tailwind usa estilos
+  // inline; 'unsafe-eval' foi removido ('wasm-unsafe-eval' cobre MediaPipe/Tesseract).
   app.use(helmet({
     contentSecurityPolicy: isDev
       ? false
@@ -221,55 +226,51 @@ async function startServer() {
             scriptSrc: [
               "'self'",
               "https://apis.google.com",
-              "https://crm.amplifamarketing.com.br",
               "https://meet.jit.si",
               "'unsafe-inline'",
-              "'unsafe-eval'",
+              "'wasm-unsafe-eval'",
             ],
             styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
-            imgSrc: ["'self'", "data:", "blob:", "https://*.supabase.co", "https://*.facebook.com", "https://*.google.com"],
+            imgSrc: ["'self'", "data:", "blob:", "https:"],
             connectSrc: [
               "'self'",
               "https://ederson-agencia-api.onrender.com",
               "https://*.supabase.co",
+              "wss://*.supabase.co",
               "https://graph.facebook.com",
               "https://www.googleapis.com",
-              "wss://*.amplifamarketing.com.br",
-              "wss://seu-dominio.com",
-              "https://*.run.app",
               "https://meet.jit.si",
               "wss://*.jitsi.net",
               "https://*.jitsi.net",
+              "https://0.peerjs.com",
+              "wss://0.peerjs.com",
             ],
-            fontSrc: ["'self'", "https://fonts.gstatic.com"],
+            fontSrc: ["'self'", "data:", "https://fonts.gstatic.com"],
             objectSrc: ["'none'"],
-            mediaSrc: ["'self'", "blob:", "https://*.supabase.co"],
+            mediaSrc: ["'self'", "blob:", "https:"],
+            workerSrc: ["'self'", "blob:"],
+            manifestSrc: ["'self'"],
             frameSrc: [
               "'self'",
-              "https://*.facebook.com",
-              "https://*.google.com",
-              "https://ai.studio",
               "https://meet.jit.si",
-              "https://*.jit.si",
+              "https://www.facebook.com",
+              "https://www.google.com",
+              "https://www.youtube.com",
+              "https://www.youtube-nocookie.com",
             ],
             frameAncestors: [
               "'self'",
-              "http://localhost:5174",
-              "http://127.0.0.1:5174",
-              "http://localhost:5173",
-              "http://127.0.0.1:5173",
-              "https://ai.studio",
-              "https://*.google.com",
-              "https://*.run.app",
-              "https://*.onrender.com",
-              "https://*.vercel.app"
+              "https://edersonprogramador.com.br",
+              "https://www.edersonprogramador.com.br",
+              "https://crm.amplifamarketing.com.br",
             ],
+            baseUri: ["'self'"],
+            formAction: ["'self'"],
           },
         },
     crossOriginEmbedderPolicy: false,
-    // Agency Admin embeds CRM from another origin/port (e.g. Vite :5174 → CRM :3010)
     crossOriginOpenerPolicy: false,
-    crossOriginResourcePolicy: { policy: "cross-origin" },
+    crossOriginResourcePolicy: { policy: "same-site" },
     xFrameOptions: false,
   }));
 
@@ -388,28 +389,10 @@ async function startServer() {
   const agencyProxySocket = Boolean(process.env.CRM_HMR_CLIENT_PORT);
   const io = new Server(httpServer, {
     path: agencyProxySocket ? "/agencia/admin/socket.io" : "/socket.io",
-    cors: { 
+    cors: {
       origin: (origin, callback) => {
-        const allowedOrigins = [
-          APP_URL,
-          "https://crm.amplifamarketing.com.br",
-          "http://localhost:5174",
-          "https://localhost:5174",
-          "http://127.0.0.1:5174",
-          "https://127.0.0.1:5174",
-        ];
-        
-        // Exact matching or strictly defined development environments
-        if (
-          !origin || 
-          allowedOrigins.includes(origin) || 
-          /^https:\/\/.*\.run\.app$/.test(origin) || 
-          /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
-        ) {
-          callback(null, true);
-        } else {
-          callback(new Error("Acesso CORS negado para esta origem."));
-        }
+        if (isAllowedOrigin(origin)) callback(null, true);
+        else callback(new Error("Acesso CORS negado para esta origem."));
       },
       methods: ["GET", "POST"],
       credentials: true
@@ -772,6 +755,13 @@ async function startServer() {
   };
 
   app.use("/api", authMiddleware as any);
+
+  // Validação leve de sessão para o front montar a UI só com token conferido
+  // no servidor (id/papel/owner vêm do JWT verificado, nunca do cliente).
+  app.get("/api/auth/me", async (req: AuthRequest, res) => {
+    if (!req.user?.id) return res.status(401).json({ error: "Sessão inválida ou expirada" });
+    res.json({ user: req.user });
+  });
 
   // --- SOCIAL MEDIA SCHEDULER API ---
   app.get("/api/social-accounts", async (req: AuthRequest, res) => {

@@ -5,6 +5,7 @@ import { CourseCover } from "../CourseCover";
 import { apiGet } from "../../services/agencyAcademyApi";
 import { isYoutubeUrl, parseYoutubeVideoId, youtubeEmbedUrl } from "../../lib/youtube";
 import { cn } from "../../lib/utils";
+import { sanitizeHtml } from "../../lib/sanitizeHtml";
 
 type TrailItem = {
   order: number;
@@ -116,7 +117,7 @@ function LessonMedia({
       {noteHtml?.trim() ? (
         <div
           className="prose prose-sm max-w-none dark:prose-invert prose-headings:text-gray-900 prose-p:text-gray-700 dark:prose-headings:text-gray-100 dark:prose-p:text-gray-300"
-          dangerouslySetInnerHTML={{ __html: noteHtml }}
+          dangerouslySetInnerHTML={{ __html: sanitizeHtml(noteHtml) }}
         />
       ) : !videoSrc && !pdfSrc ? (
         <p className="text-sm text-gray-500 dark:text-gray-400">Sem conteúdo publicado nesta aula.</p>

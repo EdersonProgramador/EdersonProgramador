@@ -1,5 +1,6 @@
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
+import { sanitizeHtml } from "../lib/sanitize-html";
 
 const EXPORT_STYLES = `
   body { font-family: Georgia, "Times New Roman", serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #111; }
@@ -43,7 +44,7 @@ export function downloadHtmlDocument(filename: string, bodyHtml: string, title: 
 </head>
 <body>
 <h1>${escapeHtml(title)}</h1>
-${bodyHtml}
+${sanitizeHtml(bodyHtml)}
 </body>
 </html>`;
   triggerDownload(new Blob([doc], { type: "text/html;charset=utf-8" }), `${safeName}.html`);
@@ -61,7 +62,7 @@ export function downloadWordDocument(filename: string, bodyHtml: string, title: 
 </head>
 <body>
 <h1>${escapeHtml(title)}</h1>
-${bodyHtml}
+${sanitizeHtml(bodyHtml)}
 </body>
 </html>`;
   triggerDownload(new Blob(["\ufeff", wordHtml], { type: "application/msword" }), `${safeName}.doc`);
@@ -73,7 +74,7 @@ export async function downloadPdfDocument(filename: string, bodyHtml: string, ti
   host.setAttribute("aria-hidden", "true");
   host.style.cssText =
     "position:fixed;left:-10000px;top:0;width:720px;padding:24px;background:#fff;color:#111;font-family:Georgia,serif;line-height:1.65;";
-  host.innerHTML = `<h1 style="font-size:1.5rem;margin:0 0 1rem;">${escapeHtml(title)}</h1>${bodyHtml}`;
+  host.innerHTML = `<h1 style="font-size:1.5rem;margin:0 0 1rem;">${escapeHtml(title)}</h1>${sanitizeHtml(bodyHtml)}`;
   document.body.appendChild(host);
 
   try {

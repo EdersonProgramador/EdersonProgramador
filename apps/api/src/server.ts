@@ -28,9 +28,56 @@ import { ensureDefaultMarketingAutomations } from "./automation/ensure-defaults.
 import { ensureLoyaltyProgramDefault, evaluateMarketingSetup } from "./marketing/marketing-setup.js";
 
 const app = Fastify({
-  logger: true,
+  logger: {
+    redact: ["req.headers.authorization", "req.headers.cookie"],
+    serializers: {
+      req(request) {
+        return {
+          method: request.method,
+          // Nunca logar o token de ingresso de webhook que vai na URL.
+          url: String(request.url).replace(
+            /(\/public\/webhooks\/[^/]+\/)[^/?]+/,
+            "$1[redacted]"
+          ),
+          host: request.headers.host,
+          remoteAddress: request.ip
+        };
+      }
+    }
+  },
   trustProxy: true
 });
+
+declare module "fastify" {
+  interface FastifyRequest {
+    /** Corpo JSON cru, para HMAC de webhook sobre os bytes recebidos. */
+    rawBody?: string;
+  }
+}
+
+/**
+ * Parser JSON que preserva o corpo cru (HMAC de webhook precisa dos bytes
+ * originais, não do JSON reserializado). Comportamento equivalente ao padrão,
+ * exceto corpo vazio virar {} em vez de erro.
+ */
+app.addContentTypeParser(
+  "application/json",
+  { parseAs: "string" },
+  (request, body, done) => {
+    const raw = typeof body === "string" ? body : body.toString("utf8");
+    request.rawBody = raw;
+    if (!raw.trim()) {
+      done(null, {});
+      return;
+    }
+    try {
+      done(null, JSON.parse(raw));
+    } catch {
+      const error = Object.assign(new Error("JSON inválido."), { statusCode: 400 });
+      done(error, undefined);
+    }
+  }
+);
 
 /** Front com VITE_API_URL terminando em `/api` envia `/api/agency/...`; rotas reais não têm esse prefixo. */
 app.addHook("onRequest", async (request) => {
@@ -49,8 +96,11 @@ await app.register(cors, {
       callback(null, true);
       return;
     }
-    // Front local (Vite) ou preview — evita 500 quando VITE_API_URL aponta direto ao Render.
-    if (/^https?:\/\/(localhost|127\.0\.0\.1):\d+$/i.test(origin)) {
+    // Front local (Vite) só fora de produção.
+    if (
+      env.NODE_ENV !== "production" &&
+      /^https?:\/\/(localhost|127\.0\.0\.1):\d+$/i.test(origin)
+    ) {
       callback(null, true);
       return;
     }
@@ -71,7 +121,8 @@ app.addHook("onSend", async (request, reply, payload) => {
 });
 
 await app.register(rateLimit, { max: 120, timeWindow: "1 minute" });
-await app.register(jwt, { secret: env.JWT_SECRET });
+// Todos os tokens expiram em 7 dias; revogação via tokenVersion (auth.ts).
+await app.register(jwt, { secret: env.JWT_SECRET, sign: { expiresIn: "7d" } });
 await app.register(multipart, {
   limits: {
     fileSize: 2 * 1024 * 1024,
@@ -166,7 +217,8 @@ void (async () => {
     app.log.warn({ err }, "Seed de cursos não concluído");
   }
 
-  if (env.ACADEMY_SYNC_TEST_ALUNO) {
+  // Conta de teste nunca é sincronizada em produção, mesmo com a flag ligada.
+  if (env.ACADEMY_SYNC_TEST_ALUNO && env.NODE_ENV !== "production") {
     try {
       await ensureAcademyTestUser(app.log, env.ACADEMY_TEST_ALUNO_PASSWORD);
     } catch (err) {
