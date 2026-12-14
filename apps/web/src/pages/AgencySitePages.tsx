@@ -65,7 +65,7 @@ const FAQ = [
   },
   {
     q: "Qual é o preço?",
-    a: "As condições de lançamento serão anunciadas primeiro no grupo do WhatsApp. Entre na lista para receber o acesso e o valor assim que abrir, sem compromisso."
+    a: "R$ 397 à vista. O acesso é liberado pelo grupo do WhatsApp, onde anunciamos a abertura e as instruções de compra. Entrar no grupo não gera compromisso."
   },
   {
     q: "Os agentes garantem vendas ou resultados?",
@@ -278,11 +278,11 @@ export function AgencyHomePage() {
         <div className="mt-10 grid items-center gap-8 rounded-3xl border border-emerald-400/25 bg-emerald-400/[0.06] p-8 md:grid-cols-[1fr_auto] md:p-10">
           <div>
             <p className="leading-relaxed text-zinc-300">
-              O pacote está em fase de lançamento. As condições e o acesso
-              serão anunciados primeiro no grupo do WhatsApp.
+              Pacote completo por <strong className="text-white">R$ 397 à vista</strong>.
+              O acesso é liberado pelo grupo do WhatsApp.
             </p>
             <p className="mt-3 text-sm text-zinc-400">
-              Entre na lista para receber em primeira mão, sem compromisso.
+              Entre no grupo para garantir o acesso, sem compromisso ao entrar.
             </p>
           </div>
           <Link
@@ -291,6 +291,38 @@ export function AgencyHomePage() {
           >
             Ver o pacote completo
           </Link>
+        </div>
+      </Section>
+
+      <Section eyebrow="Produtos" title="Vitrine de produtos">
+        <div className="grid gap-4 md:grid-cols-2">
+          <article className="rounded-3xl border border-emerald-400/25 bg-emerald-400/[0.06] p-8">
+            <p className="text-xs font-bold uppercase tracking-widest text-emerald-300">
+              Disponível via grupo
+            </p>
+            <h3 className="mt-3 text-2xl font-black">Pacote de Agentes de IA em Arquivos</h3>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+              Times de pesquisa, copy, criação, mídia, tecnologia e dados em
+              arquivos prontos para Claude, Cursor, Muse e OpenBot. Você
+              instala, conversa e aprova; os agentes executam.
+            </p>
+            <p className="mt-5 text-3xl font-black">
+              R$ 397 <span className="text-sm font-semibold text-zinc-400">à vista</span>
+            </p>
+            <Link
+              to="/vendas"
+              className="mt-6 inline-block rounded-full bg-emerald-400 px-6 py-3 font-bold text-emerald-950 transition hover:bg-emerald-300"
+            >
+              Ver o pacote
+            </Link>
+          </article>
+          <article className="flex items-center rounded-3xl border border-dashed border-white/15 bg-white/[0.02] p-8">
+            <p className="leading-relaxed text-zinc-400">
+              Novos produtos estão sendo criados para compor e ampliar esta
+              oferta. Quando existirem, eles aparecem aqui — sem promessa
+              antecipada e sem valor fictício.
+            </p>
+          </article>
         </div>
       </Section>
 
@@ -316,7 +348,7 @@ export function AgencyHomePage() {
 export function AgencySalesPage() {
   usePageMeta(
     "Pacote de agentes de IA em arquivos — Claude, Cursor, Muse e OpenBot",
-    "Times de pesquisa, copy, criação, mídia, tecnologia e dados em arquivos prontos para instalar. Você conversa, os agentes executam, você aprova. Condições de lançamento no grupo."
+    "Times de pesquisa, copy, criação, mídia, tecnologia e dados em arquivos prontos para instalar por R$ 397 à vista. Você conversa, os agentes executam, você aprova."
   );
   const deliverables = [
     "Arquivos de agentes do time de pesquisa: mercado, concorrentes e público",
@@ -343,7 +375,7 @@ export function AgencySalesPage() {
         />
         <div className="relative mx-auto max-w-4xl px-5 pb-16 pt-16 text-center md:pt-24">
           <p className="inline-flex rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-emerald-300">
-            Lançamento · lista aberta no WhatsApp
+            R$ 397 à vista · acesso pelo grupo no WhatsApp
           </p>
           <h1 className="mt-6 text-4xl font-black leading-[1.05] md:text-6xl">
             Instale um time de agentes de IA e passe a só aprovar.
@@ -352,7 +384,8 @@ export function AgencySalesPage() {
             Pesquisa, copy, criação, mídia, tecnologia e dados em arquivos
             prontos para configurar no <strong className="text-white">Claude, Cursor,
             Muse e OpenBot</strong>. Você conversa, os agentes pesquisam, escrevem,
-            criam, planejam e organizam — e você aprova.
+            criam, planejam e organizam — e você aprova. Pacote completo por{" "}
+            <strong className="text-white">R$ 397 à vista</strong>.
           </p>
           <div className="mt-9 flex justify-center">
             <CtaButtons />
@@ -389,7 +422,7 @@ export function AgencySalesPage() {
         <TeamsGrid />
       </Section>
 
-      <Section eyebrow="O que vem no pacote" title="Arquivos prontos, guia de instalação e método de uso">
+      <Section eyebrow="Tudo que você leva" title="A composição de valor do pacote, time por time">
         <div className="grid gap-8 md:grid-cols-2">
           <ul className="space-y-3">
             {deliverables.map((item) => (
@@ -401,10 +434,16 @@ export function AgencySalesPage() {
           </ul>
           <div className="rounded-3xl border border-emerald-400/25 bg-emerald-400/[0.06] p-8">
             <p className="text-sm font-bold uppercase tracking-widest text-emerald-300">
-              Acesso de lançamento
+              Pacote completo
             </p>
-            <p className="mt-3 text-3xl font-black leading-tight">
-              Condições anunciadas primeiro no grupo
+            <p className="mt-3 text-5xl font-black">
+              R$ 397
+              <span className="ml-2 text-base font-semibold text-zinc-400">à vista</span>
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+              Um único pacote com os seis times e os arquivos das quatro
+              plataformas. Sem valores individuais fictícios somando um total
+              inventado: o preço é um só, pelo conjunto.
             </p>
             <ul className="mt-6 space-y-2 text-sm text-zinc-300">
               <li>✓ Arquivos para Claude, Cursor, Muse e OpenBot</li>
@@ -419,8 +458,8 @@ export function AgencySalesPage() {
               Entrar no grupo e receber o acesso
             </Link>
             <p className="mt-4 text-center text-xs text-zinc-400">
-              Entrar no grupo não gera compromisso de compra. É lá que o
-              acesso e as condições de lançamento serão anunciados.
+              Entrar no grupo não gera compromisso de compra. É por lá que o
+              acesso e as instruções de compra são liberados.
             </p>
           </div>
         </div>
@@ -454,7 +493,7 @@ export function AgencySalesPage() {
       <Section eyebrow="Como funciona" title="Do arquivo instalado à entrega aprovada">
         <ol className="grid gap-4 md:grid-cols-4">
           {[
-            ["1. Você entra no grupo", "Deixa nome, e-mail e WhatsApp e entra no grupo para receber o acesso de lançamento."],
+            ["1. Você entra no grupo", "Deixa nome, e-mail e WhatsApp e entra no grupo para receber o acesso ao pacote de R$ 397."],
             ["2. Você instala os arquivos", "Segue o guia da sua plataforma: Claude, Cursor, Muse ou OpenBot."],
             ["3. Você conversa e pede", "O time certo assume: pesquisa, copy, criação, mídia, tecnologia ou dados."],
             ["4. Você aprova", "Os agentes entregam pronto para revisar. Você aprova, pede ajuste ou descarta."]
@@ -485,8 +524,8 @@ export function AgencySalesPage() {
           Pare de fazer tudo sozinho. Instale os agentes e aprove.
         </h2>
         <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-zinc-300">
-          Entre no grupo para receber o acesso e as condições de lançamento do
-          pacote de agentes em arquivos.
+          Entre no grupo para garantir o pacote de agentes em arquivos por
+          R$ 397 à vista.
         </p>
         <div className="mt-8 flex justify-center">
           <CtaButtons />
@@ -499,7 +538,7 @@ export function AgencySalesPage() {
 export function AgencyCapturePage() {
   usePageMeta(
     "Entre no grupo no WhatsApp — Agência Ederson Almeida",
-    "Deixe nome, e-mail e WhatsApp para entrar no grupo e receber o acesso e as condições de lançamento do pacote de agentes."
+    "Deixe nome, e-mail e WhatsApp para entrar no grupo e receber o acesso ao pacote de agentes de R$ 397."
   );
   const navigate = useNavigate();
   const [name, setName] = useState("");
@@ -555,7 +594,7 @@ export function AgencyCapturePage() {
             Entre no grupo e tire suas dúvidas sem compromisso
           </h1>
           <p className="mt-4 text-center leading-relaxed text-zinc-300">
-            Deixe seus dados para receber o acesso de lançamento. Na tela
+            Deixe seus dados para receber o acesso ao pacote. Na tela
             seguinte está o botão de entrada do grupo.
           </p>
 
@@ -604,8 +643,7 @@ export function AgencyCapturePage() {
                 className="mt-1 h-4 w-4 shrink-0 accent-emerald-400"
               />
               <span>
-                Autorizo o contato por WhatsApp e e-mail sobre o lançamento do
-                pacote de agentes e conteúdos relacionados, conforme a{" "}
+                Autorizo o contato por WhatsApp e e-mail sobre o pacote de agentes e conteúdos relacionados, conforme a{" "}
                 <a href="/privacidade" className="font-semibold text-emerald-300 underline">
                   Política de Privacidade
                 </a>
@@ -647,7 +685,7 @@ export function AgencyCapturePage() {
 export function AgencyThanksPage() {
   usePageMeta(
     "Obrigado — entre no grupo no WhatsApp",
-    "Cadastro recebido. Toque no botão para entrar no grupo no WhatsApp do lançamento dos agentes."
+    "Cadastro recebido. Toque no botão para entrar no grupo no WhatsApp do pacote de agentes."
   );
   return (
     <Shell>
@@ -684,7 +722,7 @@ export function AgencyThanksPage() {
               <strong className="text-white">2.</strong> Diga seu nome e em qual plataforma você usa IA: Claude, Cursor, Muse ou OpenBot.
             </li>
             <li className="rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4">
-              <strong className="text-white">3.</strong> Aguarde o anúncio do acesso e das condições de lançamento por lá.
+              <strong className="text-white">3.</strong> Aguarde as instruções de acesso e compra por lá.
             </li>
           </ol>
           <p className="mt-10 text-sm text-zinc-400">
