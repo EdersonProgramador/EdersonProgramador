@@ -64,7 +64,7 @@ export async function createMercadoPagoPreference(
         item.unitPriceCents > 0
     ) ||
     !Number.isSafeInteger(totalCents) ||
-    totalCents < 100
+    totalCents < 1
   ) {
     throw new Error("Dados inválidos para criar checkout Mercado Pago.");
   }
@@ -252,7 +252,7 @@ export async function createMercadoPagoPayment(
     !input.accessToken.trim() ||
     !input.idempotencyKey.trim() ||
     !Number.isSafeInteger(input.amountCents) ||
-    input.amountCents < 100 ||
+    input.amountCents < 1 ||
     !input.externalReference.trim() ||
     !isHttpsUrl(input.notificationUrl) ||
     !input.payerEmail.includes("@")

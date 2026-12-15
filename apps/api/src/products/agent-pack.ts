@@ -6,8 +6,8 @@ export const AGENT_PACK_CURRENCY = "BRL";
 export const AGENT_PACK_TITLE = "Pacote de Agentes de IA — Ederson Almeida";
 export const DOWNLOAD_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 export const DOWNLOAD_MAX_USES = 10;
-/** Teste interno autorizado: R$ 3,97, só com token assinado e de uso único. */
-export const AGENT_PACK_TEST_PRICE_CENTS = 397;
+/** Teste interno autorizado: R$ 0,97, só com token assinado e de uso único. */
+export const AGENT_PACK_TEST_PRICE_CENTS = 97;
 
 /**
  * Token de teste assinado com a chave de entrega já existente no servidor

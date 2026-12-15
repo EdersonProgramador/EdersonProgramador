@@ -96,10 +96,10 @@ test("assinatura do webhook: válida passa, adulterada não", () => {
   );
 });
 
-test("token de teste: válido passa, expirado/adulterado/chave errada não; preço R$ 3,97", () => {
+test("token de teste: válido passa, expirado/adulterado/chave errada não; preço R$ 0,97", () => {
   const key = randomBytes(32).toString("base64");
   const token = signTestCheckoutToken(key, Date.now() + 60_000);
-  assert.equal(AGENT_PACK_TEST_PRICE_CENTS, 397);
+  assert.equal(AGENT_PACK_TEST_PRICE_CENTS, 97);
   assert.equal(verifyTestCheckoutToken(token, key), true);
   assert.equal(verifyTestCheckoutToken(token, randomBytes(32).toString("base64")), false);
   assert.equal(verifyTestCheckoutToken(signTestCheckoutToken(key, Date.now() - 1000), key), false);

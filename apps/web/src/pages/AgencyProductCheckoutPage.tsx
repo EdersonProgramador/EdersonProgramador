@@ -134,9 +134,9 @@ export function AgencyProductCheckoutPage() {
   const [searchParams] = useSearchParams();
   const testToken = searchParams.get("teste") ?? undefined;
   const isTest = !!testToken;
-  const amount = isTest ? 3.97 : 397;
-  const amountLabel = isTest ? "R$ 3,97" : "R$ 397,00";
-  usePageMeta(isTest ? "Teste de compra — R$ 3,97" : "Finalizar compra — Pacote de Agentes de IA");
+  const amount = isTest ? 0.97 : 397;
+  const amountLabel = isTest ? "R$ 0,97" : "R$ 397,00";
+  usePageMeta(isTest ? "Teste de compra — R$ 0,97" : "Finalizar compra — Pacote de Agentes de IA");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");

@@ -135,7 +135,7 @@ test("transparent card: sends only Brick token, never card data", async () => {
     {
       accessToken: "fake-token",
       idempotencyKey: "order-2",
-      amountCents: 397,
+      amountCents: 97,
       description: "Pacote de Agentes (teste)",
       externalReference: "order-2",
       notificationUrl: "https://api.example.invalid/public/product/mercadopago/webhook",
@@ -147,13 +147,13 @@ test("transparent card: sends only Brick token, never card data", async () => {
       return new Response(JSON.stringify({ id: 1000, status: "approved", status_detail: "accredited" }));
     }
   );
-  assert.equal(sentBody.transaction_amount, 3.97);
+  assert.equal(sentBody.transaction_amount, 0.97);
   assert.equal(sentBody.token, "card-token");
   assert.equal(sentBody.card_number, undefined);
   assert.equal(created.status, "approved");
   await assert.rejects(createMercadoPagoPayment(
     {
-      accessToken: "fake-token", idempotencyKey: "x", amountCents: 50, description: "x",
+      accessToken: "fake-token", idempotencyKey: "x", amountCents: 0, description: "x",
       externalReference: "x", notificationUrl: "https://api.example.invalid/hook",
       payerEmail: "a@example.invalid", payment: { method: "pix" }
     },
