@@ -1,4 +1,4 @@
-import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
 /** Pacote de agentes: preço fixo no servidor. Nunca confiar em valor do cliente. */
 export const AGENT_PACK_PRICE_CENTS = 39700;
@@ -6,35 +6,6 @@ export const AGENT_PACK_CURRENCY = "BRL";
 export const AGENT_PACK_TITLE = "Pacote de Agentes de IA — Ederson Almeida";
 export const DOWNLOAD_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 export const DOWNLOAD_MAX_USES = 10;
-/** Teste interno autorizado: R$ 0,97, só com token assinado e de uso único. */
-export const AGENT_PACK_TEST_PRICE_CENTS = 97;
-
-/**
- * Token de teste assinado com a chave de entrega já existente no servidor
- * (PRODUCT_FILE_ENCRYPTION_KEY). Formato: base64url(exp.nonce).base64url(hmac).
- * Nada do token fica no repositório; o uso único é garantido pelo hash
- * gravado no pedido (testTokenHash único).
- */
-export function signTestCheckoutToken(keyBase64: string, expiresAtMs: number, nonce = randomBytes(16).toString("base64url")): string {
-  const payload = `${expiresAtMs}.${nonce}`;
-  const sig = createHmac("sha256", Buffer.from(keyBase64, "base64")).update(`agent-pack-test:${payload}`).digest("base64url");
-  return `${Buffer.from(payload).toString("base64url")}.${sig}`;
-}
-
-export function verifyTestCheckoutToken(token: string, keyBase64: string | undefined, now = Date.now()): boolean {
-  if (!token || !keyBase64) return false;
-  const [payloadB64, sig] = token.split(".");
-  if (!payloadB64 || !sig) return false;
-  let payload: string;
-  try { payload = Buffer.from(payloadB64, "base64url").toString("utf8"); } catch { return false; }
-  const [expRaw, nonce] = payload.split(".");
-  const exp = Number(expRaw);
-  if (!nonce || !Number.isFinite(exp) || exp <= now) return false;
-  const expected = createHmac("sha256", Buffer.from(keyBase64, "base64")).update(`agent-pack-test:${payload}`).digest();
-  const given = Buffer.from(sig, "base64url");
-  return given.length === expected.length && timingSafeEqual(given, expected);
-}
-
 export function newSecretToken(): string {
   return randomBytes(32).toString("base64url");
 }

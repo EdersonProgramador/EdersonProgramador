@@ -25,7 +25,6 @@ import { prisma } from "../prisma.js";
 import {
   AGENT_PACK_CURRENCY,
   AGENT_PACK_PRICE_CENTS,
-  AGENT_PACK_TEST_PRICE_CENTS,
   AGENT_PACK_TITLE,
   DOWNLOAD_MAX_USES,
   DOWNLOAD_TTL_MS,
@@ -34,8 +33,7 @@ import {
   downloadAllowed,
   hashToken,
   newSecretToken,
-  tokenMatches,
-  verifyTestCheckoutToken
+  tokenMatches
 } from "../products/agent-pack.js";
 
 function webOrigin(): string {
@@ -72,8 +70,7 @@ const checkoutSchema = z.object({
     .trim()
     .transform((v) => v.replace(/\D/g, ""))
     .refine((v) => v.length >= 10 && v.length <= 15, "WhatsApp inválido."),
-  acceptTerms: z.literal(true),
-  testToken: z.string().trim().min(20).max(300).optional()
+  acceptTerms: z.literal(true)
 });
 
 
@@ -139,12 +136,8 @@ export async function registerProductCheckoutRoutes(app: FastifyInstance) {
       if (!parsed.success) {
         return reply.code(400).send({ message: "Confira nome, e-mail e WhatsApp e aceite os termos." });
       }
-      const { name, email, whatsapp, testToken } = parsed.data;
-      const isTest = testToken !== undefined;
-      if (isTest && !verifyTestCheckoutToken(testToken, env.PRODUCT_FILE_ENCRYPTION_KEY)) {
-        return reply.code(403).send({ message: "Link de teste inválido ou expirado." });
-      }
-      const amountCents = isTest ? AGENT_PACK_TEST_PRICE_CENTS : AGENT_PACK_PRICE_CENTS;
+      const { name, email, whatsapp } = parsed.data;
+      const amountCents = AGENT_PACK_PRICE_CENTS;
       const externalReference = randomUUID();
       const accessToken = newSecretToken();
       let order;
@@ -155,15 +148,13 @@ export async function registerProductCheckoutRoutes(app: FastifyInstance) {
           buyerEmail: email.toLowerCase(),
           buyerWhatsapp: whatsapp,
           amountCents,
-          isTest,
-          testTokenHash: isTest ? hashToken(testToken) : null,
           currency: AGENT_PACK_CURRENCY,
           externalReference,
           accessTokenHash: hashToken(accessToken)
         }
         });
       } catch {
-        return reply.code(409).send({ message: "Este link de teste já foi usado." });
+        return reply.code(409).send({ message: "Não foi possível registrar o pedido. Tente de novo." });
       }
       const backBase = `${webOrigin()}/compra/obrigado?ref=${externalReference}`;
       let checkoutUrl: string;
@@ -177,7 +168,7 @@ export async function registerProductCheckoutRoutes(app: FastifyInstance) {
             pending: `${backBase}&status=pending`,
             failure: `${backBase}&status=failure`
           },
-          items: [{ title: isTest ? `${AGENT_PACK_TITLE} (teste)` : AGENT_PACK_TITLE, quantity: 1, unitPriceCents: amountCents }],
+          items: [{ title: AGENT_PACK_TITLE, quantity: 1, unitPriceCents: amountCents }],
           payerEmail: order.buyerEmail
         });
       } catch (error) {
@@ -231,12 +222,8 @@ export async function registerProductCheckoutRoutes(app: FastifyInstance) {
       if (!parsed.success) {
         return reply.code(400).send({ message: "Confira nome, e-mail, WhatsApp, documento e aceite os termos." });
       }
-      const { name, email, whatsapp, testToken, payment } = parsed.data;
-      const isTest = testToken !== undefined;
-      if (isTest && !verifyTestCheckoutToken(testToken, env.PRODUCT_FILE_ENCRYPTION_KEY)) {
-        return reply.code(403).send({ message: "Link de teste inválido ou expirado." });
-      }
-      const amountCents = isTest ? AGENT_PACK_TEST_PRICE_CENTS : AGENT_PACK_PRICE_CENTS;
+      const { name, email, whatsapp, payment } = parsed.data;
+      const amountCents = AGENT_PACK_PRICE_CENTS;
       const externalReference = randomUUID();
       const accessToken = newSecretToken();
       let order;
@@ -247,15 +234,13 @@ export async function registerProductCheckoutRoutes(app: FastifyInstance) {
             buyerEmail: email.toLowerCase(),
             buyerWhatsapp: whatsapp,
             amountCents,
-            isTest,
-            testTokenHash: isTest ? hashToken(testToken) : null,
             currency: AGENT_PACK_CURRENCY,
             externalReference,
             accessTokenHash: hashToken(accessToken)
           }
         });
       } catch {
-        return reply.code(409).send({ message: "Este link de teste já foi usado." });
+        return reply.code(409).send({ message: "Não foi possível registrar o pedido. Tente de novo." });
       }
       const [firstName, ...restName] = name.split(/\s+/);
       try {
@@ -263,7 +248,7 @@ export async function registerProductCheckoutRoutes(app: FastifyInstance) {
           accessToken: settings.accessToken,
           idempotencyKey: externalReference,
           amountCents,
-          description: isTest ? `${AGENT_PACK_TITLE} (teste)` : AGENT_PACK_TITLE,
+          description: AGENT_PACK_TITLE,
           externalReference,
           notificationUrl: `${apiPublicUrl()}/public/product/mercadopago/webhook`,
           payerEmail: order.buyerEmail,
@@ -281,7 +266,7 @@ export async function registerProductCheckoutRoutes(app: FastifyInstance) {
                   token: payment.token,
                   paymentMethodId: payment.paymentMethodId,
                   issuerId: payment.issuerId,
-                  installments: isTest ? 1 : payment.installments
+                  installments: payment.installments
                 }
         });
         const rejected = created.status === "rejected" || created.status === "cancelled";
@@ -289,7 +274,7 @@ export async function registerProductCheckoutRoutes(app: FastifyInstance) {
           where: { id: order.id },
           data: {
             paymentId: created.id,
-            ...(rejected ? { status: "FAILED", testTokenHash: null } : {})
+            ...(rejected ? { status: "FAILED" } : {})
           }
         });
         return {
@@ -303,10 +288,9 @@ export async function registerProductCheckoutRoutes(app: FastifyInstance) {
               : null
         };
       } catch (error) {
-        // Falha definitiva na criação: libera o token de teste para nova tentativa.
         await prisma.productOrder.update({
           where: { id: order.id },
-          data: { status: "FAILED", testTokenHash: null }
+          data: { status: "FAILED" }
         }).catch(() => undefined);
         request.log.warn({ err: error }, "Falha ao criar pagamento transparente do pacote de agentes");
         return reply.code(502).send({ message: "Não foi possível processar o pagamento. Confira os dados e tente de novo." });

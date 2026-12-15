@@ -64,7 +64,7 @@ function TopBar() {
   );
 }
 
-function Summary({ amountLabel, isTest }: { amountLabel: string; isTest: boolean }) {
+function Summary({ amountLabel }: { amountLabel: string }) {
   return (
     <div className="co-sum-card">
       <div className="co-sum-hero">
@@ -83,7 +83,7 @@ function Summary({ amountLabel, isTest }: { amountLabel: string; isTest: boolean
         <div className="co-price-row"><span>Pacote de Agentes de IA</span><span>{amountLabel}</span></div>
         <div className="co-price-row"><span>Entrega digital (Academia)</span><span>Grátis</span></div>
         <div className="co-price-row total"><span>Total</span><b>{amountLabel}</b></div>
-        <small>{isTest ? "Valor de teste interno." : "Pix à vista ou cartão em até 12x (parcelamento conforme o Mercado Pago)."}</small>
+        <small>Pix à vista ou cartão em até 12x (parcelamento conforme o Mercado Pago).</small>
       </div>
       <div className="co-delivery">
         {I.grad}
@@ -131,12 +131,9 @@ type TransparentResult = {
 };
 
 export function AgencyProductCheckoutPage() {
-  const [searchParams] = useSearchParams();
-  const testToken = searchParams.get("teste") ?? undefined;
-  const isTest = !!testToken;
-  const amount = isTest ? 0.97 : 397;
-  const amountLabel = isTest ? "R$ 0,97" : "R$ 397,00";
-  usePageMeta(isTest ? "Teste de compra — R$ 0,97" : "Finalizar compra — Pacote de Agentes de IA");
+  const amount = 397;
+  const amountLabel = "R$ 397,00";
+  usePageMeta("Finalizar compra — Pacote de Agentes de IA");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
@@ -216,14 +213,14 @@ export function AgencyProductCheckoutPage() {
     }
     const res = await apiPost<TransparentResult>("/public/product/checkout/transparent", {
       name: f.name, email: f.email, whatsapp: f.whatsapp, acceptTerms: true,
-      ...(testToken ? { testToken } : {}), payment
+      payment
     });
     if (res.paymentStatus === "rejected" || res.paymentStatus === "cancelled") {
       throw new Error("Pagamento recusado pelo Mercado Pago. Confira os dados ou tente outro meio de pagamento.");
     }
     startPolling(res.externalReference, res.accessToken);
     return res;
-  }, [startPolling, testToken]);
+  }, [startPolling]);
 
   useEffect(() => {
     if (!publicKey) return;
@@ -257,7 +254,7 @@ export function AgencyProductCheckoutPage() {
                 }
               }
             },
-            paymentMethods: { maxInstallments: isTest ? 1 : 12 }
+            paymentMethods: { maxInstallments: 12 }
           },
           callbacks: {
             onReady: () => { window.clearTimeout(readyTimeout); if (!cancelled) setCardState("ready"); },
@@ -293,7 +290,7 @@ export function AgencyProductCheckoutPage() {
       }
     })();
     return () => { cancelled = true; window.clearTimeout(readyTimeout); brickRef.current?.unmount(); brickRef.current = null; };
-  }, [publicKey, amount, isTest, submitTransparent, cardRetry]);
+  }, [publicKey, amount, submitTransparent, cardRetry]);
 
   function markAllTouched() {
     setTouched({ name: true, email: true, whatsapp: true, document: true });
@@ -331,7 +328,7 @@ export function AgencyProductCheckoutPage() {
     try {
       const res = await apiPost<{ checkoutUrl: string; externalReference: string; accessToken: string }>(
         "/public/product/checkout",
-        { name, email, whatsapp, acceptTerms: true, ...(testToken ? { testToken } : {}) }
+        { name, email, whatsapp, acceptTerms: true }
       );
       sessionStorage.setItem(`product-order-${res.externalReference}`, JSON.stringify({ accessToken: res.accessToken }));
       window.location.href = res.checkoutUrl;
@@ -363,12 +360,12 @@ export function AgencyProductCheckoutPage() {
     <div className="co">
       <TopBar />
       <main className="co-wrap">
-        <h1 className="co-title">Finalizar compra{isTest ? " (teste)" : ""}</h1>
+        <h1 className="co-title">Finalizar compra</h1>
         <p className="co-sub">Pagamento processado pelo Mercado Pago, sem sair desta página. Acesso liberado na Academia após a confirmação.</p>
 
         <details className="co-mobile-sum">
           <summary><span>Resumo do pedido</span><b>{amountLabel}</b></summary>
-          <Summary amountLabel={amountLabel} isTest={isTest} />
+          <Summary amountLabel={amountLabel} />
         </details>
 
         <div className="co-grid">
@@ -405,7 +402,7 @@ export function AgencyProductCheckoutPage() {
                       className={`co-method${method === "card" ? " on" : ""}`}
                       onClick={() => { setMethod("card"); setError(null); }}>
                       <b><span className="co-radio" />{I.card} Cartão de crédito</b>
-                      <small>{isTest ? "Pagamento de teste em 1x." : "Em até 12x, conforme as condições do Mercado Pago."}</small>
+                      <small>Em até 12x, conforme as condições do Mercado Pago.</small>
                     </button>
                   </div>
 
@@ -496,7 +493,7 @@ export function AgencyProductCheckoutPage() {
           </div>
 
           <aside className="co-summary" aria-label="Resumo do pedido">
-            <Summary amountLabel={amountLabel} isTest={isTest} />
+            <Summary amountLabel={amountLabel} />
           </aside>
         </div>
       </main>
