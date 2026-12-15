@@ -72,7 +72,7 @@ const FAQ = [
   },
   {
     q: "Qual é o preço?",
-    a: "R$ 397 à vista. O acesso é liberado pelo grupo do WhatsApp, onde anunciamos a abertura e as instruções de compra. Entrar no grupo não gera compromisso."
+    a: "R$ 397 no Pix ou no cartão em até 12x, direto no checkout do site, sem sair da página. Com o pagamento aprovado, o produto é liberado na Academia, na conta do e-mail que você usou na compra. O grupo do WhatsApp é o caminho secundário: bastidores, oferta e suporte, sem compromisso ao entrar."
   },
   {
     q: "Os agentes garantem vendas ou resultados?",
@@ -104,10 +104,10 @@ function Shell({ children }: { children: ReactNode }) {
             <Link className="hover:text-white" to="/login">Entrar</Link>
           </nav>
           <Link
-            to="/captura"
+            to="/comprar"
             className="rounded-full bg-emerald-400 px-4 py-2 text-sm font-bold text-emerald-950 transition hover:bg-emerald-300"
           >
-            Entrar no grupo
+            Comprar por R$ 397
           </Link>
         </div>
       </header>
@@ -123,7 +123,8 @@ function Shell({ children }: { children: ReactNode }) {
           </div>
           <div className="flex flex-col gap-2">
             <Link className="hover:text-white" to="/vendas">Página de vendas</Link>
-            <Link className="hover:text-white" to="/captura">Grupo no WhatsApp</Link>
+            <Link className="hover:text-white" to="/comprar">Comprar o pacote</Link>
+            <Link className="hover:text-white" to="/captura">Grupo no WhatsApp (bastidores e suporte)</Link>
             <Link className="hover:text-white" to="/cursos">Cursos</Link>
             <Link className="hover:text-white" to="/crm-produto">Produto CRM</Link>
           </div>
@@ -199,16 +200,16 @@ function CtaButtons() {
   return (
     <div className="flex flex-wrap gap-3">
       <Link
-        to="/captura"
+        to="/vendas"
         className="rounded-full bg-emerald-400 px-7 py-3.5 font-bold text-emerald-950 transition hover:bg-emerald-300"
       >
-        Quero entrar no grupo
+        Ver o pacote e comprar
       </Link>
       <Link
-        to="/vendas"
+        to="/captura"
         className="rounded-full border border-white/20 px-7 py-3.5 font-bold text-white transition hover:border-emerald-400/60"
       >
-        Ver a oferta completa
+        Entrar no grupo (bastidores)
       </Link>
     </div>
   );
@@ -285,18 +286,20 @@ export function AgencyHomePage() {
         <div className="mt-10 grid items-center gap-8 rounded-3xl border border-emerald-400/25 bg-emerald-400/[0.06] p-8 md:grid-cols-[1fr_auto] md:p-10">
           <div>
             <p className="leading-relaxed text-zinc-300">
-              Pacote completo por <strong className="text-white">R$ 397 à vista</strong>.
-              O acesso é liberado pelo grupo do WhatsApp.
+              Pacote completo por <strong className="text-white">R$ 397</strong> no Pix
+              ou no cartão em até 12x, direto no checkout do site.
             </p>
             <p className="mt-3 text-sm text-zinc-400">
-              Entre no grupo para garantir o acesso, sem compromisso ao entrar.
+              Com o pagamento aprovado, o produto é liberado na Academia, na
+              conta do e-mail da compra. O grupo do WhatsApp fica como
+              bastidores e suporte.
             </p>
           </div>
           <Link
-            to="/vendas"
+            to="/comprar"
             className="rounded-full bg-emerald-400 px-7 py-3.5 text-center font-bold text-emerald-950 transition hover:bg-emerald-300"
           >
-            Ver o pacote completo
+            Comprar agora por R$ 397
           </Link>
         </div>
       </Section>
@@ -305,7 +308,7 @@ export function AgencyHomePage() {
         <div className="grid gap-4 md:grid-cols-2">
           <article className="rounded-3xl border border-emerald-400/25 bg-emerald-400/[0.06] p-8">
             <p className="text-xs font-bold uppercase tracking-widest text-emerald-300">
-              Disponível via grupo
+              Disponível para compra direta
             </p>
             <h3 className="mt-3 text-2xl font-black">Pacote de Agentes de IA em Arquivos</h3>
             <p className="mt-3 text-sm leading-relaxed text-zinc-300">
@@ -314,14 +317,22 @@ export function AgencyHomePage() {
               instala, conversa e aprova; os agentes executam.
             </p>
             <p className="mt-5 text-3xl font-black">
-              R$ 397 <span className="text-sm font-semibold text-zinc-400">à vista</span>
+              R$ 397 <span className="text-sm font-semibold text-zinc-400">no Pix ou cartão em até 12x · entrega pela Academia</span>
             </p>
-            <Link
-              to="/vendas"
-              className="mt-6 inline-block rounded-full bg-emerald-400 px-6 py-3 font-bold text-emerald-950 transition hover:bg-emerald-300"
-            >
-              Ver o pacote
-            </Link>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                to="/comprar"
+                className="inline-block rounded-full bg-emerald-400 px-6 py-3 font-bold text-emerald-950 transition hover:bg-emerald-300"
+              >
+                Comprar agora
+              </Link>
+              <Link
+                to="/vendas"
+                className="inline-block rounded-full border border-white/20 px-6 py-3 font-bold text-white transition hover:border-emerald-400/60"
+              >
+                Ver a oferta completa
+              </Link>
+            </div>
           </article>
           <article className="flex items-center rounded-3xl border border-dashed border-white/15 bg-white/[0.02] p-8">
             <p className="leading-relaxed text-zinc-400">
@@ -355,7 +366,7 @@ export function AgencyHomePage() {
 export function AgencyCapturePage() {
   usePageMeta(
     "Entre no grupo no WhatsApp — Agência Ederson Almeida",
-    "Deixe nome, e-mail e WhatsApp para entrar no grupo e receber o acesso ao pacote de agentes de R$ 397."
+    "Deixe nome, e-mail e WhatsApp para entrar no grupo de bastidores do pacote de agentes de R$ 397 e receber a oferta."
   );
   const navigate = useNavigate();
   const [name, setName] = useState("");
@@ -408,11 +419,13 @@ export function AgencyCapturePage() {
             Grupo no WhatsApp
           </p>
           <h1 className="mt-4 text-center text-3xl font-black leading-tight md:text-4xl">
-            Entre no grupo e tire suas dúvidas sem compromisso
+            Entre no grupo de bastidores do pacote de agentes
           </h1>
           <p className="mt-4 text-center leading-relaxed text-zinc-300">
-            Deixe seus dados para receber o acesso ao pacote. Na tela
-            seguinte está o botão de entrada do grupo.
+            No grupo você acompanha os bastidores, vê os agentes trabalhando,
+            recebe a oferta do pacote de R$ 397 e tira dúvidas. A compra é
+            direta no site, quando você quiser. Na tela seguinte está o
+            botão de entrada.
           </p>
 
           <form
@@ -520,8 +533,8 @@ export function AgencyThanksPage() {
           </h1>
           <p className="mt-4 leading-relaxed text-zinc-300">
             Seus dados foram registrados. Toque no botão abaixo para entrar no
-            grupo no WhatsApp, se apresentar com o nome do seu comércio e tirar
-            suas dúvidas sobre a implantação.
+            grupo no WhatsApp: lá você acompanha os bastidores, recebe a
+            oferta do pacote de R$ 397 e tira suas dúvidas.
           </p>
           <a
             href={WHATSAPP_GROUP_URL}
@@ -539,14 +552,19 @@ export function AgencyThanksPage() {
               <strong className="text-white">2.</strong> Diga seu nome e em qual plataforma você usa IA: Claude, Cursor, Muse ou OpenBot.
             </li>
             <li className="rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4">
-              <strong className="text-white">3.</strong> Aguarde as instruções de acesso e compra por lá.
+              <strong className="text-white">3.</strong> Acompanhe os bastidores e a oferta. Quando quiser comprar, é direto no site, com entrega pela Academia.
             </li>
           </ol>
           <p className="mt-10 text-sm text-zinc-400">
-            Quer rever a oferta?{" "}
+            Já quer garantir o pacote?{" "}
             <Link to="/vendas" className="font-semibold text-emerald-300 underline">
-              Voltar para a página de vendas
+              Ver a oferta de R$ 397
+            </Link>{" "}
+            ou{" "}
+            <Link to="/comprar" className="font-semibold text-emerald-300 underline">
+              comprar direto
             </Link>
+            .
           </p>
         </div>
       </section>
