@@ -36,6 +36,7 @@ function Trust() {
       <li><span className="ck">✓</span> Arquivos prontos para instalar</li>
       <li><span className="ck">✓</span> Entrega pela Academia após aprovação</li>
       <li><span className="ck">✓</span> Você aprova tudo</li>
+      <li><span className="ck">✓</span> Bônus: Guia 50 Claude Skills</li>
     </ul>
   );
 }
@@ -294,6 +295,7 @@ const TEAMS = [
 ];
 
 const EXTRAS = [
+  { icon: "🎁", title: "Bônus: Guia 50 Claude Skills", text: "As 50 skills que valem a pena instalar, organizadas por categoria, com o kit inicial de 7 para quem está começando e como combinar cada skill com os times de agentes. Liberado na Academia junto com o pacote." },
   { icon: "▦", title: "Guia de instalação", text: "Passo a passo para configurar os arquivos no Claude, no Cursor, no Muse e no OpenBot, sem conhecimento técnico prévio." },
   { icon: "✦", title: "Método de conversa", text: "Como pedir, revisar e aprovar cada entrega para os agentes trabalharem com o contexto do seu negócio, não no genérico." },
   { icon: "◎", title: "Organização dos times", text: "Cada agente com função, limites e ordem de trabalho definidos: você sabe quem chamar para cada tipo de tarefa." },
@@ -312,12 +314,12 @@ const COMPARISON: Array<[string, string, string, string, string]> = [
 ];
 
 const FAQ = [
-  { q: "O que exatamente eu recebo?", a: "Um pacote de arquivos de agentes e instruções, organizado em seis times — pesquisa, copy, criação, mídia, tecnologia e dados — com guia de instalação para Claude, Cursor, Muse e OpenBot. Você instala, conversa e aprova; os agentes executam." },
+  { q: "O que exatamente eu recebo?", a: "Um pacote de arquivos de agentes e instruções, organizado em seis times — pesquisa, copy, criação, mídia, tecnologia e dados — com guia de instalação para Claude, Cursor, Muse e OpenBot. De bônus de lançamento, o Guia 50 Claude Skills em PDF, liberado na Academia junto com o pacote. Você instala, conversa e aprova; os agentes executam." },
   { q: "Quem faz o trabalho: você ou os agentes?", a: "Os agentes. Eu sou o criador do pacote: organizei os times, as instruções e o método. Depois de instalar, quem pesquisa, escreve, cria, planeja mídia, monta tecnologia e lê os dados são os agentes, na sua conversa." },
   { q: "Preciso saber programar?", a: "Não para usar. A instalação é guiada passo a passo e o uso é por conversa: você pede em linguagem simples, o agente entrega, você aprova ou pede ajuste." },
   { q: "Funciona em quais plataformas?", a: "O pacote traz arquivos de configuração para Claude, Cursor, Muse e OpenBot, com o caminho de instalação de cada uma. Não prometemos compatibilidade além desses arquivos de configuração." },
   { q: "Preciso pagar alguma plataforma além do pacote?", a: "Você usa a plataforma que já tem ou escolher assinar — Claude, Cursor, Muse ou OpenBot têm planos próprios, contratados direto com cada empresa. O pacote é o conjunto de agentes que roda dentro dela." },
-  { q: "Qual é o preço e como compro?", a: "R$ 397 no Pix ou no cartão em até 12x, no checkout transparente do site, sem redirecionar: você preenche seus dados e paga na própria página. Com o pagamento aprovado, o produto é liberado na Academia, na conta do e-mail que você usou na compra — é com esse e-mail que você entra e baixa o pacote. Se preferir conhecer antes, o grupo do WhatsApp continua aberto, sem compromisso." },
+  { q: "Qual é o preço e como compro?", a: "R$ 397 no Pix ou no cartão em até 12x, no checkout transparente do site, sem redirecionar: você preenche seus dados e paga na própria página. Com o pagamento aprovado, o produto é liberado na Academia, na conta do e-mail que você usou na compra — é com esse e-mail que você entra e baixa o pacote e o guia bônus. Se preferir conhecer antes, o grupo do WhatsApp continua aberto, sem compromisso." },
   { q: "Preciso aparecer em vídeo ou foto?", a: "Não. Os agentes escrevem roteiros e descrevem peças com ou sem você na câmera. A decisão de aparecer é sua, não uma exigência do método." },
   { q: "Serve para o meu tipo de negócio?", a: "O pacote foi desenhado para quem vende produto, serviço ou conteúdo e precisa executar marketing sem montar equipe: comércio local, prestador de serviço, afiliado, criador e quem está começando. A pesquisa inicial adapta os times ao seu mercado." },
   { q: "Os agentes garantem vendas ou resultados?", a: "Não, e desconfie de quem garante. Os agentes executam pesquisa, copy, criação, mídia, tecnologia e dados com método e velocidade. Resultado também depende da sua oferta, do seu mercado e das suas decisões de aprovação." },
@@ -363,7 +365,7 @@ export function AgencySalesPage() {
   useReveal();
   usePageMeta(
     "Agentes de IA em arquivos — Claude, Cursor, Muse e OpenBot | Ederson Almeida",
-    "Instale um time de agentes de IA por R$ 397 no Pix ou cartão em até 12x: checkout transparente no site e entrega pela Academia. Você instala, conversa e aprova."
+    "Instale um time de agentes de IA por R$ 397 no Pix ou cartão em até 12x, com o bônus Guia 50 Claude Skills: checkout transparente no site e entrega pela Academia. Você instala, conversa e aprova."
   );
   return (
     <div className="sp">
@@ -732,7 +734,8 @@ export function AgencySalesPage() {
                   "Método de conversa para pedir, revisar e aprovar cada entrega",
                   "Roteiros de partida para a primeira semana de uso",
                   "Atualizações do pacote comunicadas no grupo",
-                  "Suporte de instalação e uso no grupo do WhatsApp"
+                  "Suporte de instalação e uso no grupo do WhatsApp",
+                  "🎁 Bônus de lançamento: Guia 50 Claude Skills em PDF, com o kit inicial de 7 skills"
                 ].map((item) => (
                   <li key={item}><span className="ck">✓</span>{item}</li>
                 ))}
@@ -756,14 +759,14 @@ export function AgencySalesPage() {
         </div>
       </section>
 
-      {/* 12 — Bônus em criação */}
+      {/* 12 — Bônus de lançamento */}
       <section className="dark pad-sm" style={{ overflow: "hidden" }}>
         <div className="marquee" aria-hidden>
           <div className="track">
             {Array.from({ length: 2 }).map((_, k) => (
               <span key={k} style={{ display: "contents" }}>
                 {Array.from({ length: 6 }).map((__, i) => (
-                  <span key={i}>Novos produtos em criação ✦</span>
+                  <span key={i}>Bônus de lançamento ✦ Guia 50 Claude Skills ✦</span>
                 ))}
               </span>
             ))}
@@ -771,16 +774,20 @@ export function AgencySalesPage() {
         </div>
         <div className="wrap">
           <div className="bonusmock">
-            <p className="eyebrow">Compondo a oferta</p>
-            <b>Novos produtos estão sendo criados para ampliar o pacote</b>
+            <p className="eyebrow">Bônus de lançamento</p>
+            <b>🎁 Guia 50 Claude Skills, liberado na Academia junto com o pacote</b>
             <p>
-              Quando existirem, eles entram aqui com nome, função e condição
-              claros. Sem bônus inventado e sem valor fictício somando um
-              total que não existe: hoje, o pacote vale pelos seis times.
+              As 50 skills que valem a pena instalar, organizadas em seis
+              categorias, com o kit inicial de 7 para quem está começando e
+              como combinar cada skill com os times de agentes: o agente
+              decide, a skill ensina o como. Sem valor fictício somando um
+              total que não existe — é um guia prático, em PDF, para você
+              instalar só o que resolve a sua dor.
             </p>
             <div className="chiprow" style={{ justifyContent: "center" }}>
-              <span className="chip">EM CRIAÇÃO</span>
-              <span className="chip">ANUNCIADO NO GRUPO</span>
+              <span className="chip">50 SKILLS CURADAS</span>
+              <span className="chip">KIT INICIAL DE 7</span>
+              <span className="chip">PDF NA ACADEMIA</span>
             </div>
           </div>
         </div>

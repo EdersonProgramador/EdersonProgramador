@@ -56,7 +56,7 @@ const TEAMS = [
 const FAQ = [
   {
     q: "O que exatamente eu recebo?",
-    a: "Um pacote de arquivos de instruções e agentes prontos para configurar no Claude, no Cursor, no Muse e no OpenBot. Você instala seguindo o guia, conversa com os agentes e aprova o que eles produzem."
+    a: "Um pacote de arquivos de instruções e agentes prontos para configurar no Claude, no Cursor, no Muse e no OpenBot, com o bônus de lançamento Guia 50 Claude Skills em PDF liberado na Academia. Você instala seguindo o guia, conversa com os agentes e aprova o que eles produzem."
   },
   {
     q: "Quem faz o trabalho: você ou os agentes?",
@@ -72,7 +72,7 @@ const FAQ = [
   },
   {
     q: "Qual é o preço?",
-    a: "R$ 397 no Pix ou no cartão em até 12x, direto no checkout do site, sem sair da página. Com o pagamento aprovado, o produto é liberado na Academia, na conta do e-mail que você usou na compra. O grupo do WhatsApp é o caminho secundário: bastidores, oferta e suporte, sem compromisso ao entrar."
+    a: "R$ 397 no Pix ou no cartão em até 12x, direto no checkout do site, sem sair da página. Com o pagamento aprovado, o produto e o guia bônus são liberados na Academia, na conta do e-mail que você usou na compra. O grupo do WhatsApp é o caminho secundário: bastidores, oferta e suporte, sem compromisso ao entrar."
   },
   {
     q: "Os agentes garantem vendas ou resultados?",
@@ -313,8 +313,9 @@ export function AgencyHomePage() {
             <h3 className="mt-3 text-2xl font-black">Pacote de Agentes de IA em Arquivos</h3>
             <p className="mt-3 text-sm leading-relaxed text-zinc-300">
               Times de pesquisa, copy, criação, mídia, tecnologia e dados em
-              arquivos prontos para Claude, Cursor, Muse e OpenBot. Você
-              instala, conversa e aprova; os agentes executam.
+              arquivos prontos para Claude, Cursor, Muse e OpenBot, com o
+              bônus Guia 50 Claude Skills em PDF. Você instala, conversa e
+              aprova; os agentes executam.
             </p>
             <p className="mt-5 text-3xl font-black">
               R$ 397 <span className="text-sm font-semibold text-zinc-400">no Pix ou cartão em até 12x · entrega pela Academia</span>
@@ -334,11 +335,16 @@ export function AgencyHomePage() {
               </Link>
             </div>
           </article>
-          <article className="flex items-center rounded-3xl border border-dashed border-white/15 bg-white/[0.02] p-8">
-            <p className="leading-relaxed text-zinc-400">
-              Novos produtos estão sendo criados para compor e ampliar esta
-              oferta. Quando existirem, eles aparecem aqui — sem promessa
-              antecipada e sem valor fictício.
+          <article className="rounded-3xl border border-emerald-400/25 bg-emerald-400/[0.06] p-8">
+            <p className="text-xs font-bold uppercase tracking-widest text-emerald-300">
+              🎁 Bônus de lançamento
+            </p>
+            <h3 className="mt-3 text-2xl font-black">Guia 50 Claude Skills</h3>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+              As 50 skills que valem a pena instalar, organizadas por
+              categoria, com o kit inicial de 7 para quem está começando e
+              como combinar cada skill com os times de agentes. Liberado na
+              Academia junto com o pacote, para quem compra.
             </p>
           </article>
         </div>
@@ -423,7 +429,8 @@ export function AgencyCapturePage() {
           </h1>
           <p className="mt-4 text-center leading-relaxed text-zinc-300">
             No grupo você acompanha os bastidores, vê os agentes trabalhando,
-            recebe a oferta do pacote de R$ 397 e tira dúvidas. A compra é
+            recebe a oferta do pacote de R$ 397 com o bônus Guia 50 Claude
+            Skills e tira dúvidas. A compra é
             direta no site, quando você quiser. Na tela seguinte está o
             botão de entrada.
           </p>

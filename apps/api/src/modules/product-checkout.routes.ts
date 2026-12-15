@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { FastifyInstance } from "fastify";
+import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { z } from "zod";
 import { env } from "../env.js";
 import {
@@ -45,12 +45,12 @@ function apiPublicUrl(): string {
   return (process.env.API_PUBLIC_URL?.trim() || env.API_PUBLIC_URL).replace(/\/$/, "");
 }
 
-async function loadEncryptedProductFile(): Promise<Buffer> {
+async function loadEncryptedProductFile(fileName = "pacote-agentes-v1.zip.enc"): Promise<Buffer> {
   const here = dirname(fileURLToPath(import.meta.url));
   const candidates = [
-    resolve(here, "../../assets/pacote-agentes-v1.zip.enc"),
-    resolve(process.cwd(), "apps/api/assets/pacote-agentes-v1.zip.enc"),
-    resolve(process.cwd(), "assets/pacote-agentes-v1.zip.enc")
+    resolve(here, `../../assets/${fileName}`),
+    resolve(process.cwd(), `apps/api/assets/${fileName}`),
+    resolve(process.cwd(), `assets/${fileName}`)
   ];
   for (const path of candidates) {
     try {
@@ -448,36 +448,63 @@ export async function registerProductCheckoutRoutes(app: FastifyInstance) {
     }
   );
 
-  // Download dentro da Academia: autenticado + matrícula ativa no produto.
+  // Downloads dentro da Academia: autenticado + matrícula ativa no produto.
+  // ZIP do pacote e PDF do bônus seguem a mesma proteção: arquivo
+  // criptografado no servidor, descriptografado só nesta rota.
+  async function academyDownload(
+    request: FastifyRequest,
+    reply: FastifyReply,
+    file: { asset: string; contentType: string; downloadName: string; label: string }
+  ) {
+    const user = await requireAcademyUser(request, reply);
+    if (!user) return;
+    const course = await prisma.course.findUnique({ where: { slug: AGENT_PACK_COURSE_SLUG } });
+    const enrollment = course
+      ? await prisma.courseEnrollment.findUnique({
+          where: { userId_courseId: { userId: user.id, courseId: course.id } }
+        })
+      : null;
+    if (!enrollment || enrollment.status !== "ACTIVE") {
+      return reply.code(403).send({ message: "Produto não liberado nesta conta." });
+    }
+    const key = env.PRODUCT_FILE_ENCRYPTION_KEY;
+    if (!key) return reply.code(503).send({ message: "Entrega temporariamente indisponível. Fale com o suporte." });
+    try {
+      const data = decryptProductFile(await loadEncryptedProductFile(file.asset), key);
+      return reply
+        .header("Content-Type", file.contentType)
+        .header("Content-Disposition", `attachment; filename="${file.downloadName}"`)
+        .header("Cache-Control", "no-store")
+        .header("X-Content-Type-Options", "nosniff")
+        .send(data);
+    } catch (error) {
+      request.log.error({ err: error }, `Falha no download de ${file.label} pela Academia`);
+      return reply.code(503).send({ message: "Entrega temporariamente indisponível. Fale com o suporte." });
+    }
+  }
+
   app.get(
     `/courses/${AGENT_PACK_COURSE_SLUG}/download`,
     { config: { rateLimit: { max: 30, timeWindow: "15 minutes" } } },
-    async (request, reply) => {
-      const user = await requireAcademyUser(request, reply);
-      if (!user) return;
-      const course = await prisma.course.findUnique({ where: { slug: AGENT_PACK_COURSE_SLUG } });
-      const enrollment = course
-        ? await prisma.courseEnrollment.findUnique({
-            where: { userId_courseId: { userId: user.id, courseId: course.id } }
-          })
-        : null;
-      if (!enrollment || enrollment.status !== "ACTIVE") {
-        return reply.code(403).send({ message: "Produto não liberado nesta conta." });
-      }
-      const key = env.PRODUCT_FILE_ENCRYPTION_KEY;
-      if (!key) return reply.code(503).send({ message: "Entrega temporariamente indisponível. Fale com o suporte." });
-      try {
-        const zip = decryptProductFile(await loadEncryptedProductFile(), key);
-        return reply
-          .header("Content-Type", "application/zip")
-          .header("Content-Disposition", 'attachment; filename="pacote-agentes-ederson-almeida-v1.zip"')
-          .header("Cache-Control", "no-store")
-          .header("X-Content-Type-Options", "nosniff")
-          .send(zip);
-      } catch (error) {
-        request.log.error({ err: error }, "Falha no download do pacote pela Academia");
-        return reply.code(503).send({ message: "Entrega temporariamente indisponível. Fale com o suporte." });
-      }
-    }
+    async (request, reply) =>
+      academyDownload(request, reply, {
+        asset: "pacote-agentes-v1.zip.enc",
+        contentType: "application/zip",
+        downloadName: "pacote-agentes-ederson-almeida-v1.zip",
+        label: "pacote de agentes"
+      })
+  );
+
+  // Bônus de lançamento: Guia 50 Claude Skills (PDF), só para compradores.
+  app.get(
+    `/courses/${AGENT_PACK_COURSE_SLUG}/bonus/guia-50-claude-skills/download`,
+    { config: { rateLimit: { max: 30, timeWindow: "15 minutes" } } },
+    async (request, reply) =>
+      academyDownload(request, reply, {
+        asset: "guia-50-claude-skills.pdf.enc",
+        contentType: "application/pdf",
+        downloadName: "guia-50-claude-skills-ederson-almeida.pdf",
+        label: "guia bônus"
+      })
   );
 }

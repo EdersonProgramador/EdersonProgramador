@@ -20,7 +20,7 @@ export async function ensureAgentPackCourse() {
       slug: AGENT_PACK_COURSE_SLUG,
       title: AGENT_PACK_TITLE,
       summary:
-        "Produto digital: agentes de IA em arquivos para instalar no Claude, Cursor, Muse ou OpenBot. Download do ZIP dentro da Academia.",
+        "Produto digital: agentes de IA em arquivos para instalar no Claude, Cursor, Muse ou OpenBot, com o bônus Guia 50 Claude Skills. Downloads dentro da Academia.",
       status: "PUBLISHED",
       visibility: "PUBLIC_SALE",
       priceCents: AGENT_PACK_PRICE_CENTS,
@@ -31,6 +31,8 @@ export async function ensureAgentPackCourse() {
     },
     update: {
       title: AGENT_PACK_TITLE,
+      summary:
+        "Produto digital: agentes de IA em arquivos para instalar no Claude, Cursor, Muse ou OpenBot, com o bônus Guia 50 Claude Skills. Downloads dentro da Academia.",
       status: "PUBLISHED",
       visibility: "PUBLIC_SALE",
       priceCents: AGENT_PACK_PRICE_CENTS,
@@ -52,7 +54,8 @@ export async function ensureAgentPackCourse() {
     "<h2>Pacote de Agentes de IA</h2>",
     "<p>Seu produto foi liberado nesta conta da Academia, vinculada ao e-mail da compra.</p>",
     `<p><a href="${AGENT_PACK_ACADEMY_PATH}">Abrir a página do produto e baixar o ZIP</a></p>`,
-    "<p>Dentro do ZIP, comece pelo README e pelo guia de instalação da sua plataforma: Claude, Cursor, Muse ou OpenBot.</p>"
+    "<p>Dentro do ZIP, comece pelo README e pelo guia de instalação da sua plataforma: Claude, Cursor, Muse ou OpenBot.</p>",
+    "<p>Seu bônus de lançamento, o Guia 50 Claude Skills em PDF, também está liberado nesta conta, na página do produto.</p>"
   ].join("\n");
 
   await prisma.courseLesson.upsert({
@@ -67,6 +70,26 @@ export async function ensureAgentPackCourse() {
       bodyHtml
     },
     update: { title: "Baixar o pacote de agentes", status: "PUBLISHED", bodyHtml }
+  });
+
+  const bonusHtml = [
+    "<h2>Bônus de lançamento: Guia 50 Claude Skills</h2>",
+    "<p>As 50 skills organizadas por categoria, com o kit inicial de 7 para quem está começando e como combinar cada skill com os times de agentes.</p>",
+    `<p><a href="${AGENT_PACK_ACADEMY_PATH}">Abrir a página do produto e baixar o guia em PDF</a></p>`
+  ].join("\n");
+
+  await prisma.courseLesson.upsert({
+    where: { moduleId_slug: { moduleId: moduleRow.id, slug: "bonus-guia-50-claude-skills" } },
+    create: {
+      moduleId: moduleRow.id,
+      slug: "bonus-guia-50-claude-skills",
+      sortOrder: 1,
+      title: "Bônus: Guia 50 Claude Skills (PDF)",
+      lessonType: "article",
+      status: "PUBLISHED",
+      bodyHtml: bonusHtml
+    },
+    update: { title: "Bônus: Guia 50 Claude Skills (PDF)", status: "PUBLISHED", bodyHtml: bonusHtml }
   });
 
   return course;

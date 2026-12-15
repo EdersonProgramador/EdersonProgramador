@@ -87,7 +87,7 @@ function Summary({ amountLabel }: { amountLabel: string }) {
       </div>
       <div className="co-delivery">
         {I.grad}
-        <span><strong>Entrega pela Academia:</strong> o e-mail da compra vira seu login e o produto fica liberado lá dentro, logo após a confirmação do pagamento.</span>
+        <span><strong>Entrega pela Academia:</strong> o e-mail da compra vira seu login e o produto fica liberado lá dentro, junto com o bônus Guia 50 Claude Skills, logo após a confirmação do pagamento.</span>
       </div>
     </div>
   );
@@ -587,7 +587,7 @@ export function AgencyProductThanksPage() {
           <p className="text-sm font-bold uppercase tracking-widest text-emerald-400">Pagamento confirmado</p>
           <h1 className="mt-3 text-4xl font-extrabold leading-tight">Seu pacote de agentes está liberado</h1>
           <p className="mt-4 text-slate-600">
-            Seu produto foi liberado na Academia, na conta do e-mail da compra. Se é seu primeiro
+            Seu produto foi liberado na Academia, na conta do e-mail da compra, junto com o bônus Guia 50 Claude Skills em PDF. Se é seu primeiro
             acesso, crie sua senha pelo link que enviamos ao seu e-mail. Dentro do ZIP, comece pelo
             README e pelo guia de instalação da sua plataforma.
           </p>

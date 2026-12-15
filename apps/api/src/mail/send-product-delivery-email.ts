@@ -27,7 +27,7 @@ export async function sendProductDeliveryEmail(
     <div style="font-family:system-ui,sans-serif;line-height:1.5;color:#111">
       <h1 style="font-size:1.25rem">Seu pacote de agentes está liberado</h1>
       <p>Olá, ${escapeHtml(payload.name)}! Pagamento confirmado.</p>
-      <p>Seu produto foi liberado na <strong>Academia</strong>, na conta do e-mail desta compra (<strong>${escapeHtml(payload.to)}</strong>).</p>
+      <p>Seu produto foi liberado na <strong>Academia</strong>, na conta do e-mail desta compra (<strong>${escapeHtml(payload.to)}</strong>), junto com o bônus de lançamento <strong>Guia 50 Claude Skills</strong> em PDF.</p>
       ${payload.setPasswordUrl ? `<p>Primeiro acesso: <a href="${escapeHtml(payload.setPasswordUrl)}">crie sua senha da Academia</a> (link válido por 7 dias) e entre com o e-mail da compra.</p>` : ""}
       ${payload.academyUrl ? `<p><a href="${escapeHtml(payload.academyUrl)}">Entrar na Academia e baixar o pacote</a></p>` : ""}
       <p>Reserva: <a href="${escapeHtml(payload.downloadUrl)}">baixar o ZIP direto</a> (link válido até ${expires}, com limite de downloads).</p>
