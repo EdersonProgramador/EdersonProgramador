@@ -26,6 +26,7 @@ import {
 } from "./pages/AgencySitePages";
 import { AgencySalesPage } from "./pages/AgencySalesPage";
 import { AgencyLinksPage } from "./pages/AgencyLinksPage";
+import { AgencyLlyPage } from "./pages/AgencyLlyPage";
 import { AgencyProductCheckoutPage, AgencyProductThanksPage } from "./pages/AgencyProductCheckoutPage";
 import { LandingPage } from "./pages/LandingPage";
 import { LaunchPublicPage } from "./pages/LaunchPublicPage";
@@ -76,6 +77,8 @@ export default function App() {
         <Route index element={<AgencyHomePage />} />
         <Route path="vendas" element={<AgencySalesPage />} />
         <Route path="links" element={<AgencyLinksPage />} />
+        <Route path="lly" element={<AgencyLlyPage variant="implantacao" />} />
+        <Route path="lly-autoatendimento" element={<AgencyLlyPage variant="autoatendimento" />} />
         <Route path="comprar" element={<AgencyProductCheckoutPage />} />
         <Route path="compra/obrigado" element={<AgencyProductThanksPage />} />
         <Route path="captura" element={<AgencyCapturePage />} />

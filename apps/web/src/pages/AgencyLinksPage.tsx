@@ -45,6 +45,26 @@ const PRODUCTS: Product[] = [
     cta: "Quero conhecer"
   },
   {
+    slug: "lly",
+    name: "LLY — Atendimento Especializado para Sua Empresa",
+    description:
+      "Atendimento automático no WhatsApp oficial da empresa: resposta na hora, qualificação e follow-up, com implantação em até 7 dias úteis e garantia de entrega.",
+    price: "Implantação R$ 1.997 + gestão R$ 697/mês · Fundador (3 primeiros): R$ 1.497 + R$ 497/mês",
+    cta: "Conhecer o LLY",
+    href: "/lly",
+    internal: true
+  },
+  {
+    slug: "lly-autoatendimento",
+    name: "LLY Autoatendimento",
+    description:
+      "Você cria a conta, conecta o WhatsApp oficial da sua empresa e monta o fluxo por conta própria, com tutoriais. Acesso antecipado por ordem de cadastro, sem cobrança agora.",
+    price: "R$ 197/mês no lançamento (preço sujeito a ajuste), sem taxa de implantação",
+    cta: "Entrar na lista de acesso antecipado",
+    href: "/lly-autoatendimento",
+    internal: true
+  },
+  {
     slug: "sprint-497",
     name: "Sprint de implantação",
     description:
