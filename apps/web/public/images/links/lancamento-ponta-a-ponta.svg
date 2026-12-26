@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img">
+<defs>
+<linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b0764"/><stop offset="1" stop-color="#c026d3"/></linearGradient>
+<radialGradient id="r2" cx=".85" cy=".1" r=".9"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset=".55" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="800" height="520" fill="url(#g2)"/><rect width="800" height="520" fill="url(#r2)"/>
+<g fill="none" stroke="#ffffff" stroke-opacity=".14"><circle cx="700" cy="470" r="190"/><circle cx="700" cy="470" r="130"/><circle cx="60" cy="40" r="120"/></g>
+<g stroke="#fff" stroke-opacity=".18"><path d="M90 420h620M90 330h620M90 240h620M90 150h620"/></g><path d="M100 430 C260 420 330 330 450 270 S640 150 700 90" fill="none" stroke="#f0abfc" stroke-width="14" stroke-linecap="round"/><path d="M700 90l-58 6 34 40z" fill="#fff"/><rect x="130" y="360" width="54" height="70" rx="12" fill="#ffffff" fill-opacity="0.25"/><rect x="230" y="320" width="54" height="110" rx="12" fill="#ffffff" fill-opacity="0.35"/><rect x="330" y="275" width="54" height="155" rx="12" fill="#ffffff" fill-opacity="0.45"/><rect x="430" y="225" width="54" height="205" rx="12" fill="#ffffff" fill-opacity="0.55"/><rect x="530" y="175" width="54" height="255" rx="12" fill="#ffffff" fill-opacity="0.7"/><text x="90" y="105" font-family="Poppins,Arial,sans-serif" font-size="40" font-weight="800" fill="#fff" text-anchor="start" letter-spacing="0" opacity="1">LANÇAMENTO</text><text x="90" y="150" font-family="Poppins,Arial,sans-serif" font-size="40" font-weight="800" fill="#f5d0fe" text-anchor="start" letter-spacing="0" opacity="1">PONTA A PONTA</text><text x="92" y="195" font-family="Poppins,Arial,sans-serif" font-size="17" font-weight="700" fill="#ffffff" text-anchor="start" letter-spacing="3" opacity="0.85">ESTRATÉGIA · OFERTA · TRÁFEGO</text>
+</svg>
