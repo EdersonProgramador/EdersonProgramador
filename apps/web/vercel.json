@@ -58,17 +58,58 @@
       "destination": "/index.html"
     },
     {
+      "source": "/ia-no-trabalho",
+      "destination": "/ia-no-trabalho/index.html"
+    },
+    {
+      "source": "/ia-no-trabalho/",
+      "destination": "/ia-no-trabalho/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
   ],
   "headers": [
     {
-      "source": "/((?!agencia/admin(?:/.*)?$).*)",
+      "source": "/((?!agencia/admin(?:/.*)?$|ia-no-trabalho(?:/.*)?$).*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self' https://sdk.mercadopago.com https://http2.mlstatic.com 'sha256-ESamtp5gXK52uMCbn24pT2pa708hJYr/xQ3saYojHew='; style-src 'self' 'unsafe-inline' https://http2.mlstatic.com; img-src 'self' data: blob: https:; font-src 'self' data: https://*.mercadolibre.com https://http2.mlstatic.com; connect-src 'self' https://ederson-agencia-api.onrender.com https://ederson-agencia-crm.onrender.com https://api.mercadopago.com https://*.mercadopago.com https://*.mercadolibre.com https://http2.mlstatic.com; media-src 'self' blob: https:; object-src 'self' blob: https://ederson-agencia-api.onrender.com; frame-src 'self' blob: https://*.mercadopago.com https://*.mercadolibre.com https://www.youtube-nocookie.com https://www.youtube.com https://www.google.com https://scholar.google.com; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), usb=(), payment=(self)"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        }
+      ]
+    },
+    {
+      "source": "/ia-no-trabalho(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com https://connect.facebook.net; connect-src 'self' https://www.facebook.com https://connect.facebook.net; media-src 'self'; object-src 'none'; frame-src https://www.facebook.com; base-uri 'self'; form-action 'self' https://pay.kiwify.com.br; frame-ancestors 'none'; upgrade-insecure-requests"
         },
         {
           "key": "X-Content-Type-Options",
