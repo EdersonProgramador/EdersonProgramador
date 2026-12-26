@@ -33,6 +33,7 @@ const BINARY_ASSETS = [
     // (um .b64 único de 5,3 MB retornou HTTP 413).
     partsDir: "apps/web/assets/ia-no-trabalho-vsl",
     partsPrefix: "vsl.mp4.b64.part",
+    expectedParts: 2,
     dest: "ia-no-trabalho/vsl.mp4",
     // MP4: caixa "ftyp" nos bytes 4-8.
     isValid: (buf) => buf.length > 8 && buf.toString("ascii", 4, 8) === "ftyp"
@@ -45,7 +46,7 @@ const BINARY_ASSETS = [
   }
 ];
 
-function assetSources({ source, partsDir, partsPrefix }) {
+function assetSources({ source, partsDir, partsPrefix, expectedParts }) {
   if (source) return [source];
   let parts = [];
   try {
@@ -57,7 +58,7 @@ function assetSources({ source, partsDir, partsPrefix }) {
   }
   // Partes sequenciais part01..partNN, sem buraco: buraco = vídeo truncado.
   const expected = parts.map((_, i) => `${partsPrefix}${String(i + 1).padStart(2, "0")}`);
-  if (!parts.length || parts.join() !== expected.join()) {
+  if (parts.length !== expectedParts || parts.join() !== expected.join()) {
     console.error(`vercel-postbuild: partes base64 ausentes/fora de sequência em ${partsDir}`);
     process.exit(1);
   }
