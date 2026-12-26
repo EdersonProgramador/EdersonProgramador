@@ -41,6 +41,9 @@ type Product = {
   cta: string;
   href?: string;
   internal?: boolean;
+  /* Página estática fora do React Router (ex.: /ia-no-trabalho):
+     precisa de navegação completa, senão o clique cai na rota "*". */
+  staticPage?: boolean;
   image: string;
   imageAlt: string;
   icon: LucideIcon;
@@ -62,7 +65,7 @@ const PRODUCTS: Product[] = [
     price: "R$ 27",
     cta: "Conhecer o e-book",
     href: "/ia-no-trabalho",
-    internal: true,
+    staticPage: true,
     image: "/images/links/ia-no-trabalho.svg",
     imageAlt: "Arte do e-book IA no Trabalho, com 30 prompts prontos",
     icon: BookOpen,
@@ -398,6 +401,10 @@ export function AgencyLinksPage() {
                       <Link to={product.href} className="cta">
                         {ctaContent}
                       </Link>
+                    ) : product.href && product.staticPage ? (
+                      <a href={product.href} className="cta">
+                        {ctaContent}
+                      </a>
                     ) : product.href ? (
                       <a
                         href={product.href}
