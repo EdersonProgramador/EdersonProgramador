@@ -4,6 +4,7 @@
 <meta property="og:description" content="30 comandos prontos para responder clientes, criar ofertas e planejar posts. R$ 27, com reembolso em até 7 dias.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://edersonprogramador.com.br/ia-no-trabalho">
+<meta property="og:image" content="https://www.edersonprogramador.com.br/ia-no-trabalho/vsl-poster.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--g:#0F3D3E;--d:#082728;--y:#FFC83D;--i:#14201F;--m:#E8F1EE}*{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -13,17 +14,21 @@ h1,h2{font-family:'Bricolage Grotesque',sans-serif;line-height:1.05;margin:0 0 2
 .g{background:radial-gradient(circle at 80% 20%,#1d6361,var(--d) 70%);color:#fff}.m{background:var(--m)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:40px;align-items:center}
 .b{display:inline-block;background:var(--y);color:var(--i);font-weight:700;padding:18px 30px;border-radius:10px;text-decoration:none}.b:hover{filter:brightness(1.08)}
-.phone{background:#e9e2d8;color:var(--i);border:10px solid #000;border-radius:38px;padding:22px 16px;max-width:360px;margin:auto;box-shadow:0 30px 70px #0008}
-.msg{padding:11px 15px;border-radius:14px;margin:10px 0;width:88%;background:#fff;font-size:17px}.me{background:#d9fdd3;margin-left:auto}
+.hero{grid-template-columns:minmax(0,1fr) minmax(300px,350px);grid-template-areas:"copy video" "cta video";row-gap:10px}
+.hero-copy{grid-area:copy;align-self:end}.hero-cta{grid-area:cta;align-self:start}
+.vsl{grid-area:video;margin:0 auto;width:100%;max-width:350px}
+.vsl video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#000;border:1px solid #ffffff40;border-radius:22px;box-shadow:0 30px 70px #0008}
+.vsl figcaption{text-align:center;margin-top:14px;font-size:16px;color:#d7e8e2}
 .box{background:#fff;border-left:6px solid #bbb;padding:22px}.box.ok{border-color:var(--y);box-shadow:0 16px 40px #0f3d3e22}
 .row{display:grid;grid-template-columns:220px 1fr;gap:16px;border-top:1px solid #cfdcd8;padding:18px 0}.row b{font-size:22px}
 .offer{max-width:520px;margin:auto;text-align:center;background:#fff;color:var(--i);border-radius:18px;padding:40px 28px;border-top:10px solid var(--y)}.price{font:800 84px/1 'Bricolage Grotesque',sans-serif;margin:16px 0}
 details{border-bottom:1px solid #ddd;padding:14px 0}summary{font-weight:700;cursor:pointer}
 .bar{position:fixed;bottom:0;left:0;right:0;background:var(--d);color:#fff;display:flex;justify-content:center;gap:20px;align-items:center;padding:12px}.bar .b{padding:10px 20px}
-footer{font-size:15px}@media(max-width:600px){.row{grid-template-columns:1fr;gap:4px}}
+footer{font-size:15px}@media(max-width:760px){.hero{grid-template-columns:1fr;grid-template-areas:"copy" "video" "cta"}.vsl{max-width:320px}.hero-cta{text-align:center}}@media(max-width:600px){.row{grid-template-columns:1fr;gap:4px}}
 </style></head><body>
-<section class="g cols"><div><h1>O cliente chamou. Você já sabe o que responder?</h1><p>30 comandos prontos para a inteligência artificial escrever com você respostas, ofertas, posts e anúncios do seu pequeno negócio.</p><a class="b" href="#oferta">Quero os 30 prompts</a></div>
-<div class="phone" aria-label="Exemplo ilustrativo de conversa"><div class="msg">Oi! Quanto custa o bolo de aniversário?</div><div class="msg me">Oi! O de 2 kg sai por R$ 120, feito no dia da entrega. 🎂 Para qual data você precisa?</div><small>Exemplo ilustrativo</small></div></section>
+<section class="g cols hero"><div class="hero-copy"><h1>O cliente chamou. Você já sabe o que responder?</h1><p>30 comandos prontos para a inteligência artificial escrever com você respostas, ofertas, posts e anúncios do seu pequeno negócio.</p></div>
+<figure class="vsl"><video controls playsinline preload="metadata" poster="/ia-no-trabalho/vsl-poster.jpg" width="720" height="1280" title="IA no Trabalho — apresentação do guia" aria-label="Vídeo de apresentação do e-book IA no Trabalho, com 88 segundos"><source src="/ia-no-trabalho/vsl.mp4" type="video/mp4">Seu navegador não suporta vídeo. <a href="/ia-no-trabalho/vsl.mp4">Baixar o vídeo</a></video><figcaption>Veja em 88 segundos como o guia funciona</figcaption></figure>
+<div class="hero-cta"><a class="b" href="#oferta">Quero os 30 prompts</a></div></section>
 <section class="m"><h2>A diferença está no pedido</h2><div class="cols"><div class="box"><b>Pedido vago</b><p>“Faça um post para minha loja.”</p><p>Volta um texto genérico, que serve para qualquer um.</p></div><div class="box ok"><b>Pedido do guia</b><p>“Escreva 3 legendas sobre [tema], com primeira linha que prenda a atenção e um único convite à ação.”</p><p>Com a ficha do seu negócio, a resposta parte da sua realidade.</p></div></div></section>
 <section><h2>30 prompts para o dia inteiro</h2>
 <div class="row"><b>Atendimento</b><span>6 prompts: preço, dúvidas, reclamação, fora do horário e pós-venda.</span></div>
