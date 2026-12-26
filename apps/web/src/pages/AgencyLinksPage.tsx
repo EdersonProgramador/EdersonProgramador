@@ -1,17 +1,37 @@
-import { useEffect, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent
+} from "react";
 import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  AtSign,
+  BookMarked,
+  BookOpen,
+  Bot,
+  Check,
+  Instagram,
+  MessagesSquare,
+  Music2,
+  Newspaper,
+  Rocket,
+  Sparkles,
+  Store,
+  X,
+  Youtube,
+  Zap,
+  type LucideIcon
+} from "lucide-react";
 import { submitLeadCapture } from "../lib/submit-lead-capture";
+import "./agency-links.css";
 
 const WHATSAPP_GROUP_URL =
   "https://chat.whatsapp.com/JLrwZInE35f8I5hbBgAvkb?s=sw&p=i&iam=2";
 const AMAZON_BOOK_URL = "https://www.amazon.com.br/dp/B0HWF4NMJJ";
-
-const MAIN_LINKS = [
-  { label: "Blog", href: "https://www.edersonprogramador.com.br" },
-  { label: "Instagram — @edersonalmeidaoficial", href: "https://www.instagram.com/edersonalmeidaoficial" },
-  { label: "YouTube — @edersonalmeidaoficial", href: "https://www.youtube.com/@edersonalmeidaoficial" },
-  { label: "TikTok — @edersonalmeidaoficial", href: "https://www.tiktok.com/@edersonalmeidaoficial" }
-];
 
 type Product = {
   slug: string;
@@ -21,11 +41,18 @@ type Product = {
   cta: string;
   href?: string;
   internal?: boolean;
-  image?: string;
-  imageAlt?: string;
+  image: string;
+  imageAlt: string;
+  icon: LucideIcon;
+  accent: string;
+  accent2: string;
+  badge?: string;
   featured?: boolean;
+  imageFit?: "cover" | "contain";
 };
 
+/* Ordem pedida por Ederson: primeiro IA no Trabalho e IA no Balcão,
+   depois os demais produtos da agência. */
 const PRODUCTS: Product[] = [
   {
     slug: "ia-no-trabalho",
@@ -35,7 +62,31 @@ const PRODUCTS: Product[] = [
     price: "R$ 27",
     cta: "Conhecer o e-book",
     href: "/ia-no-trabalho",
+    internal: true,
+    image: "/images/links/ia-no-trabalho.svg",
+    imageAlt: "Arte do e-book IA no Trabalho, com 30 prompts prontos",
+    icon: BookOpen,
+    accent: "#1d4ed8",
+    accent2: "#0891b2",
+    badge: "Novo",
     featured: true
+  },
+  {
+    slug: "livro-ia-no-balcao",
+    name: "IA no Balcão",
+    description:
+      "Como um pequeno comércio vende mais com IA. Livro de Ederson Almeida, à venda na Amazon.",
+    price: "R$ 29,90",
+    cta: "Comprar na Amazon",
+    href: AMAZON_BOOK_URL,
+    image: "/images/links/capa-ia-no-balcao.jpg",
+    imageAlt: "Capa do livro IA no Balcão",
+    icon: BookMarked,
+    accent: "#b45309",
+    accent2: "#ea580c",
+    badge: "Livro",
+    featured: true,
+    imageFit: "contain"
   },
   {
     slug: "pacote-agentes",
@@ -45,7 +96,12 @@ const PRODUCTS: Product[] = [
     price: "R$ 397",
     cta: "Conhecer e comprar",
     href: "/vendas",
-    internal: true
+    internal: true,
+    image: "/images/agentes/mockup-notebook-agentes.webp",
+    imageAlt: "Notebook com os agentes de IA do pacote",
+    icon: Bot,
+    accent: "#2563eb",
+    accent2: "#4f46e5"
   },
   {
     slug: "lancamento-ponta-a-ponta",
@@ -53,7 +109,12 @@ const PRODUCTS: Product[] = [
     description:
       "Estratégia, posicionamento, páginas de vendas, oferta, scripts e gestão de tráfego, em método de 4 semanas. Verba de mídia do cliente separada, sem garantia de faturamento.",
     price: "Implantação R$ 4.997 + gestão R$ 2.497/mês · Fundador (3 primeiros): R$ 3.497 + R$ 1.997/mês",
-    cta: "Quero conhecer"
+    cta: "Quero conhecer",
+    image: "/images/links/lancamento-ponta-a-ponta.svg",
+    imageAlt: "Arte do Lançamento Ponta a Ponta, com gráfico de crescimento",
+    icon: Rocket,
+    accent: "#9333ea",
+    accent2: "#c026d3"
   },
   {
     slug: "lly",
@@ -63,7 +124,12 @@ const PRODUCTS: Product[] = [
     price: "Implantação R$ 1.997 + gestão R$ 697/mês · Fundador (3 primeiros): R$ 1.497 + R$ 497/mês",
     cta: "Conhecer o LLY",
     href: "/lly",
-    internal: true
+    internal: true,
+    image: "/images/links/lly.svg",
+    imageAlt: "Arte do LLY, com conversa de atendimento automático no WhatsApp",
+    icon: MessagesSquare,
+    accent: "#059669",
+    accent2: "#16a34a"
   },
   {
     slug: "lly-autoatendimento",
@@ -73,7 +139,12 @@ const PRODUCTS: Product[] = [
     price: "R$ 197/mês no lançamento (preço sujeito a ajuste), sem taxa de implantação",
     cta: "Entrar na lista de acesso antecipado",
     href: "/lly-autoatendimento",
-    internal: true
+    internal: true,
+    image: "/images/links/lly-autoatendimento.svg",
+    imageAlt: "Arte do LLY Autoatendimento, com fluxo de atendimento montado pelo usuário",
+    icon: Sparkles,
+    accent: "#0284c7",
+    accent2: "#2563eb"
   },
   {
     slug: "sprint-497",
@@ -81,7 +152,12 @@ const PRODUCTS: Product[] = [
     description:
       "Google otimizado + WhatsApp Business com catálogo + página de link + 6 posts, com entrega em até 72h após acessos e fotos. Sem mensalidade obrigatória.",
     price: "R$ 497 no Pix",
-    cta: "Quero o sprint"
+    cta: "Quero o sprint",
+    image: "/images/links/sprint-implantacao.svg",
+    imageAlt: "Arte do Sprint de implantação em até 72 horas",
+    icon: Zap,
+    accent: "#ea580c",
+    accent2: "#f59e0b"
   },
   {
     slug: "pacote-mensal-comercios",
@@ -89,20 +165,64 @@ const PRODUCTS: Product[] = [
     description:
       "Perfil no Google + WhatsApp Business + página/cardápio com botão de WhatsApp + 8 a 12 posts e Reels com IA por mês.",
     price: "Valor sob consulta",
-    cta: "Quero conhecer"
-  },
-  {
-    slug: "livro-ia-no-balcao",
-    name: "Livro IA no Balcão",
-    description:
-      "IA no Balcão: como um pequeno comércio vende mais com IA, de Ederson Samuel de Sousa Almeida. À venda na Amazon.",
-    price: "R$ 29,90",
-    cta: "Comprar na Amazon",
-    href: AMAZON_BOOK_URL,
-    image: "/images/links/capa-ia-no-balcao.jpg",
-    imageAlt: "Capa do livro IA no Balcão"
+    cta: "Quero conhecer",
+    image: "/images/links/pacote-mensal-comercios.svg",
+    imageAlt: "Arte do pacote mensal para comércios locais, com fachada de loja",
+    icon: Store,
+    accent: "#e11d48",
+    accent2: "#db2777"
   }
 ];
+
+/* Redes sociais só no final da página, como pedido. */
+const SOCIAL_LINKS: {
+  label: string;
+  handle: string;
+  href: string;
+  icon: LucideIcon;
+  accent: string;
+  accent2: string;
+}[] = [
+  {
+    label: "Instagram",
+    handle: "@edersonalmeidaoficial",
+    href: "https://www.instagram.com/edersonalmeidaoficial",
+    icon: Instagram,
+    accent: "#db2777",
+    accent2: "#f59e0b"
+  },
+  {
+    label: "YouTube",
+    handle: "@edersonalmeidaoficial",
+    href: "https://www.youtube.com/@edersonalmeidaoficial",
+    icon: Youtube,
+    accent: "#dc2626",
+    accent2: "#ea580c"
+  },
+  {
+    label: "TikTok",
+    handle: "@edersonalmeidaoficial",
+    href: "https://www.tiktok.com/@edersonalmeidaoficial",
+    icon: Music2,
+    accent: "#0f172a",
+    accent2: "#0891b2"
+  },
+  {
+    label: "Blog",
+    handle: "edersonprogramador.com.br",
+    href: "https://www.edersonprogramador.com.br",
+    icon: Newspaper,
+    accent: "#2563eb",
+    accent2: "#4f46e5"
+  }
+];
+
+function accentStyle(product: { accent: string; accent2: string }): CSSProperties {
+  return {
+    "--acc": product.accent,
+    "--acc2": product.accent2
+  } as CSSProperties;
+}
 
 export function AgencyLinksPage() {
   const [selected, setSelected] = useState<Product | null>(null);
@@ -113,6 +233,7 @@ export function AgencyLinksPage() {
   const [consent, setConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const rootRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     document.title = "Ederson Almeida — Links e produtos da agência";
@@ -120,9 +241,49 @@ export function AgencyLinksPage() {
     if (meta)
       meta.setAttribute(
         "content",
-        "Links de Ederson Almeida e produtos da agência: e-book IA no Trabalho, pacote de agentes de IA, Lançamento Ponta a Ponta, sprint de implantação, pacote mensal para comércios e o livro IA no Balcão."
+        "Links de Ederson Almeida e produtos da agência: e-book IA no Trabalho, livro IA no Balcão, pacote de agentes de IA, Lançamento Ponta a Ponta, sprint de implantação e pacote mensal para comércios."
       );
   }, []);
+
+  /* Reveal suave ao rolar; sem IntersectionObserver, mostra tudo. */
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const items = Array.from(root.querySelectorAll<HTMLElement>(".reveal"));
+    if (!("IntersectionObserver" in window)) {
+      items.forEach((el) => el.classList.add("in"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+    );
+    items.forEach((el) => observer.observe(el));
+    /* Rede de segurança: nada fica invisível se o observer falhar. */
+    const fallback = window.setTimeout(() => {
+      items.forEach((el) => el.classList.add("in"));
+    }, 3000);
+    return () => {
+      window.clearTimeout(fallback);
+      observer.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!selected) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setSelected(null);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selected]);
 
   function openCapture(product: Product) {
     setSelected(product);
@@ -160,139 +321,170 @@ export function AgencyLinksPage() {
     }
   }
 
-  const inputClass =
-    "w-full rounded-xl border border-blue-200 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-600";
-
   return (
-    <main className="min-h-screen bg-white text-slate-900">
-      <div className="mx-auto max-w-xl px-5 pb-16 pt-12">
-        <header className="text-center">
-          <img
-            src="/images/links/ederson-almeida.jpg"
-            alt="Ederson Samuel de Sousa Almeida"
-            className="mx-auto h-28 w-28 rounded-full border-4 border-blue-100 object-cover"
-          />
-          <h1 className="mt-4 text-2xl font-black text-blue-900">
-            Ederson Samuel de Sousa Almeida
+    <main className="lp" ref={rootRef}>
+      <div className="wrap">
+        <header className="head reveal in">
+          <div className="avatar-ring">
+            <img src="/images/links/ederson-almeida.jpg" alt="Ederson Almeida" />
+          </div>
+          <h1>
+            Ederson <span className="grad">Almeida</span>
           </h1>
-          <p className="mt-1 text-sm font-semibold text-blue-600">
-            @edersonalmeidaoficial
+          <p className="handle">
+            <AtSign size={15} aria-hidden /> edersonalmeidaoficial
           </p>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-600">
+          <p className="bio">
             Agência de IA para pequenos negócios e autor de{" "}
-            <em>IA no Balcão</em>. Links e produtos em um só lugar.
+            <em>IA no Balcão</em>. Produtos e links em um só lugar.
           </p>
+          <div className="chips" aria-label="Áreas de atuação">
+            <span className="chip">
+              <Bot size={14} aria-hidden /> IA para pequenos negócios
+            </span>
+            <span className="chip">
+              <BookMarked size={14} aria-hidden /> Autor
+            </span>
+            <span className="chip">
+              <Rocket size={14} aria-hidden /> Lançamentos
+            </span>
+          </div>
         </header>
 
-        <nav aria-label="Links" className="mt-8 space-y-3">
-          {MAIN_LINKS.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noreferrer"
-              className="block rounded-2xl border border-blue-200 bg-blue-50 px-5 py-3.5 text-center font-bold text-blue-800 transition hover:bg-blue-100"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        <section aria-label="Produtos da agência" className="mt-12">
-          <h2 className="text-center text-xl font-black text-blue-900">
-            Produtos da agência
-          </h2>
-          <div className="mt-6 space-y-4">
-            {PRODUCTS.map((product) => (
-              <article
-                key={product.slug}
-                className={
-                  product.featured
-                    ? "rounded-3xl border-2 border-blue-300 bg-blue-50 p-5 shadow-sm shadow-blue-100"
-                    : "rounded-3xl border border-blue-100 bg-white p-5 shadow-sm shadow-blue-100"
-                }
-              >
-                {product.featured ? (
-                  <span className="mb-3 inline-block rounded-full bg-blue-600 px-3 py-1 text-xs font-black uppercase tracking-wide text-white">
-                    Novo
-                  </span>
-                ) : null}
-                <div className="flex gap-4">
-                  {product.image ? (
+        <section className="section" aria-label="Produtos da agência">
+          <p className="eyebrow reveal">Comece por aqui</p>
+          <h2 className="reveal">Produtos da agência</h2>
+          <p className="sub reveal">
+            Guias, agentes e implantação para o seu negócio vender com IA.
+          </p>
+          <div className="grid">
+            {PRODUCTS.map((product, index) => {
+              const Icon = product.icon;
+              const ctaContent = (
+                <>
+                  {product.cta}
+                  <ArrowRight size={18} aria-hidden />
+                </>
+              );
+              return (
+                <article
+                  key={product.slug}
+                  className={`card reveal${product.featured ? " featured" : ""}`}
+                  style={
+                    {
+                      ...accentStyle(product),
+                      "--d": `${(index % 2) * 90}ms`
+                    } as CSSProperties
+                  }
+                >
+                  <div className={`media${product.imageFit === "contain" ? " contain" : ""}`}>
                     <img
                       src={product.image}
-                      alt={product.imageAlt ?? ""}
-                      className="h-28 w-auto shrink-0 rounded-lg border border-blue-100 object-cover"
-                      loading="lazy"
+                      alt={product.imageAlt}
+                      loading={index < 2 ? "eager" : "lazy"}
                     />
-                  ) : null}
-                  <div>
-                    <h3 className="font-black text-blue-900">{product.name}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                      {product.description}
-                    </p>
-                    <p className="mt-2 text-sm font-bold text-blue-700">
-                      {product.price}
-                    </p>
+                    {product.badge ? (
+                      <span className="badge">{product.badge}</span>
+                    ) : null}
+                    <span className="icon-chip" aria-hidden>
+                      <Icon size={25} />
+                    </span>
                   </div>
-                </div>
-                {product.href && product.internal ? (
-                  <Link
-                    to={product.href}
-                    className="mt-4 block rounded-full bg-blue-600 px-6 py-3 text-center font-bold text-white transition hover:bg-blue-700"
-                  >
-                    {product.cta}
-                  </Link>
-                ) : product.href ? (
-                  <a
-                    href={product.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-4 block rounded-full bg-blue-600 px-6 py-3 text-center font-bold text-white transition hover:bg-blue-700"
-                  >
-                    {product.cta}
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => openCapture(product)}
-                    className="mt-4 w-full rounded-full bg-blue-600 px-6 py-3 font-bold text-white transition hover:bg-blue-700"
-                  >
-                    {product.cta}
-                  </button>
-                )}
-              </article>
-            ))}
+                  <div className="body">
+                    <h3>{product.name}</h3>
+                    <p className="desc">{product.description}</p>
+                    <p className="price">{product.price}</p>
+                    {product.href && product.internal ? (
+                      <Link to={product.href} className="cta">
+                        {ctaContent}
+                      </Link>
+                    ) : product.href ? (
+                      <a
+                        href={product.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="cta"
+                      >
+                        {ctaContent}
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => openCapture(product)}
+                        className="cta"
+                      >
+                        {ctaContent}
+                      </button>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
 
-        <footer className="mt-12 text-center text-xs text-slate-500">
+        <section className="section" aria-label="Redes sociais">
+          <p className="eyebrow reveal">Acompanhe</p>
+          <h2 className="reveal">Redes sociais</h2>
+          <nav className="social-grid" aria-label="Redes sociais e blog">
+            {SOCIAL_LINKS.map((link, index) => {
+              const Icon = link.icon;
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social reveal"
+                  style={
+                    {
+                      ...accentStyle(link),
+                      "--d": `${index * 70}ms`
+                    } as CSSProperties
+                  }
+                >
+                  <span className="s-icon" aria-hidden>
+                    <Icon size={23} />
+                  </span>
+                  <span>
+                    <span className="s-name">{link.label}</span>
+                    <span className="s-handle" style={{ display: "block" }}>
+                      {link.handle}
+                    </span>
+                  </span>
+                  <ArrowUpRight size={18} className="s-arrow" aria-hidden />
+                </a>
+              );
+            })}
+          </nav>
+        </section>
+
+        <footer className="foot reveal">
           <p>Sem promessa milagrosa: resultado depende da sua oferta e das suas decisões.</p>
-          <p className="mt-2">
-            <a href="/privacidade" className="font-semibold text-blue-700 underline">
-              Política de Privacidade
-            </a>
+          <p style={{ marginTop: 8 }}>
+            <a href="/privacidade">Política de Privacidade</a>
           </p>
         </footer>
       </div>
 
       {selected ? (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-blue-950/50 p-4 sm:items-center"
+          className="overlay"
           role="dialog"
           aria-modal="true"
           aria-label={`Quero conhecer: ${selected.name}`}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setSelected(null);
+          }}
         >
-          <div className="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-6 shadow-xl">
+          <div className="modal">
             {done ? (
-              <div className="text-center">
-                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blue-600 text-2xl font-black text-white">
-                  ✓
+              <div style={{ textAlign: "center" }}>
+                <span className="done-check" aria-hidden>
+                  <Check size={32} />
                 </span>
-                <h2 className="mt-4 text-xl font-black text-blue-900">
-                  Obrigado! Dados registrados.
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                <h2 style={{ marginTop: 18 }}>Obrigado! Dados registrados.</h2>
+                <p className="m-text">
                   Recebemos seu interesse em <strong>{selected.name}</strong>.
                   Toque no botão abaixo para entrar no grupo no WhatsApp e
                   falar com a gente por lá.
@@ -301,53 +493,56 @@ export function AgencyLinksPage() {
                   href={WHATSAPP_GROUP_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-6 block rounded-full bg-blue-600 px-6 py-3.5 font-bold text-white transition hover:bg-blue-700"
+                  className="submit"
+                  style={{ "--acc": "#059669", "--acc2": "#16a34a" } as CSSProperties}
                 >
                   Entrar no grupo do WhatsApp
+                  <ArrowRight size={18} aria-hidden />
                 </a>
                 <button
                   type="button"
                   onClick={() => setSelected(null)}
-                  className="mt-3 w-full rounded-full border border-blue-200 px-6 py-3 font-bold text-blue-800 transition hover:bg-blue-50"
+                  className="ghost"
                 >
                   Voltar aos links
                 </button>
               </div>
             ) : (
               <>
-                <div className="flex items-start justify-between gap-4">
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    justifyContent: "space-between",
+                    gap: 16
+                  }}
+                >
                   <div>
-                    <h2 className="text-lg font-black text-blue-900">
-                      Quero conhecer
-                    </h2>
-                    <p className="mt-0.5 text-sm font-semibold text-blue-600">
-                      {selected.name}
-                    </p>
+                    <h2>Quero conhecer</h2>
+                    <p className="m-product">{selected.name}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setSelected(null)}
                     aria-label="Fechar"
-                    className="rounded-full border border-blue-200 px-3 py-1 font-bold text-blue-800 transition hover:bg-blue-50"
+                    className="close"
                   >
-                    ✕
+                    <X size={19} aria-hidden />
                   </button>
                 </div>
-                <form onSubmit={onSubmit} className="mt-5 space-y-4" noValidate>
-                  <label className="block">
-                    <span className="mb-1.5 block text-sm font-semibold">Seu nome</span>
+                <form onSubmit={onSubmit} noValidate>
+                  <label className="field">
+                    <span>Seu nome</span>
                     <input
-                      className={inputClass}
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Como podemos te chamar?"
                       autoComplete="name"
                     />
                   </label>
-                  <label className="block">
-                    <span className="mb-1.5 block text-sm font-semibold">E-mail</span>
+                  <label className="field">
+                    <span>E-mail</span>
                     <input
-                      className={inputClass}
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
@@ -355,12 +550,9 @@ export function AgencyLinksPage() {
                       autoComplete="email"
                     />
                   </label>
-                  <label className="block">
-                    <span className="mb-1.5 block text-sm font-semibold">
-                      WhatsApp com DDD
-                    </span>
+                  <label className="field">
+                    <span>WhatsApp com DDD</span>
                     <input
-                      className={inputClass}
                       type="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
@@ -368,43 +560,44 @@ export function AgencyLinksPage() {
                       autoComplete="tel"
                     />
                   </label>
-                  <label className="flex items-start gap-3 text-sm leading-relaxed text-slate-600">
+                  <label className="consent">
                     <input
                       type="checkbox"
                       checked={consent}
                       onChange={(e) => setConsent(e.target.checked)}
-                      className="mt-1 h-4 w-4 shrink-0 accent-blue-600"
                     />
                     <span>
                       Autorizo o contato por WhatsApp e e-mail sobre este
                       produto e conteúdos relacionados, conforme a{" "}
-                      <a href="/privacidade" className="font-semibold text-blue-700 underline">
-                        Política de Privacidade
-                      </a>
-                      . Posso pedir para sair quando quiser.
+                      <a href="/privacidade">Política de Privacidade</a>. Posso
+                      pedir para sair quando quiser.
                     </span>
                   </label>
                   {error ? (
-                    <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                    <div className="error">
                       <p>{error}</p>
                       <a
                         href={WHATSAPP_GROUP_URL}
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-3 inline-block rounded-full bg-blue-600 px-5 py-2.5 font-bold text-white transition hover:bg-blue-700"
+                        className="submit"
+                        style={
+                          {
+                            "--acc": "#059669",
+                            "--acc2": "#16a34a",
+                            marginTop: 12
+                          } as CSSProperties
+                        }
                       >
                         Entrar direto no grupo
                       </a>
                     </div>
                   ) : null}
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="w-full rounded-full bg-blue-600 px-7 py-3.5 font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
-                  >
+                  <button type="submit" disabled={submitting} className="submit">
                     {submitting ? "Registrando..." : "Enviar e continuar"}
+                    <ArrowRight size={18} aria-hidden />
                   </button>
-                  <p className="text-center text-xs text-slate-500">
+                  <p className="fineprint">
                     Seus dados ficam só com o Ederson. Sem spam e sem venda de dados.
                   </p>
                 </form>
