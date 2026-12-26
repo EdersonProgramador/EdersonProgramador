@@ -23,9 +23,20 @@ type Product = {
   internal?: boolean;
   image?: string;
   imageAlt?: string;
+  featured?: boolean;
 };
 
 const PRODUCTS: Product[] = [
+  {
+    slug: "ia-no-trabalho",
+    name: "IA no Trabalho: 30 prompts para pequenos negócios",
+    description:
+      "E-book com 30 comandos prontos para atendimento, vendas, conteúdo, anúncios e gestão, mais 15 mensagens de WhatsApp de bônus para preencher e revisar.",
+    price: "R$ 27",
+    cta: "Conhecer o e-book",
+    href: "/ia-no-trabalho",
+    featured: true
+  },
   {
     slug: "pacote-agentes",
     name: "Pacote de Agentes de IA em arquivos",
@@ -109,7 +120,7 @@ export function AgencyLinksPage() {
     if (meta)
       meta.setAttribute(
         "content",
-        "Links de Ederson Almeida e produtos da agência: pacote de agentes de IA, Lançamento Ponta a Ponta, sprint de implantação, pacote mensal para comércios e o livro IA no Balcão."
+        "Links de Ederson Almeida e produtos da agência: e-book IA no Trabalho, pacote de agentes de IA, Lançamento Ponta a Ponta, sprint de implantação, pacote mensal para comércios e o livro IA no Balcão."
       );
   }, []);
 
@@ -195,8 +206,17 @@ export function AgencyLinksPage() {
             {PRODUCTS.map((product) => (
               <article
                 key={product.slug}
-                className="rounded-3xl border border-blue-100 bg-white p-5 shadow-sm shadow-blue-100"
+                className={
+                  product.featured
+                    ? "rounded-3xl border-2 border-blue-300 bg-blue-50 p-5 shadow-sm shadow-blue-100"
+                    : "rounded-3xl border border-blue-100 bg-white p-5 shadow-sm shadow-blue-100"
+                }
               >
+                {product.featured ? (
+                  <span className="mb-3 inline-block rounded-full bg-blue-600 px-3 py-1 text-xs font-black uppercase tracking-wide text-white">
+                    Novo
+                  </span>
+                ) : null}
                 <div className="flex gap-4">
                   {product.image ? (
                     <img
