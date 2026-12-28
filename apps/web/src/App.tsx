@@ -26,6 +26,7 @@ import {
 } from "./pages/AgencySitePages";
 import { AgencySalesPage } from "./pages/AgencySalesPage";
 import { AgencyLinksPage } from "./pages/AgencyLinksPage";
+import { AgencyLancamentoPage } from "./pages/AgencyLancamentoPage";
 import { AgencyLlyPage } from "./pages/AgencyLlyPage";
 import { AgencyProductCheckoutPage, AgencyProductThanksPage } from "./pages/AgencyProductCheckoutPage";
 import { LandingPage } from "./pages/LandingPage";
@@ -88,7 +89,7 @@ export default function App() {
         <Route path="l/:slug" element={<LaunchPublicPage />} />
         <Route path="cadastro" element={<CadastroPage />} />
         <Route path="formulario" element={<QualificationFormPage />} />
-        <Route path="lancamento" element={<Navigate to="/vsl" replace />} />
+        <Route path="lancamento" element={<AgencyLancamentoPage />} />
         <Route path="cursos" element={<AcademyPublicSalesPage />} />
         <Route path="cursos/institucional" element={<AcademyCoursesInstitutionalPage />} />
         <Route path="cursos/carrinho" element={<AcademyCartPage />} />

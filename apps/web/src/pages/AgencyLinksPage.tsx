@@ -112,7 +112,9 @@ const PRODUCTS: Product[] = [
     description:
       "Estratégia, posicionamento, páginas de vendas, oferta, scripts e gestão de tráfego, em método de 4 semanas. Verba de mídia do cliente separada, sem garantia de faturamento.",
     price: "Implantação R$ 4.997 + gestão R$ 2.497/mês · Fundador (3 primeiros): R$ 3.497 + R$ 1.997/mês",
-    cta: "Quero conhecer",
+    cta: "Conhecer o Lançamento",
+    href: "/lancamento",
+    internal: true,
     image: "/images/links/lancamento-ponta-a-ponta.svg",
     imageAlt: "Arte do Lançamento Ponta a Ponta, com gráfico de crescimento",
     icon: Rocket,
