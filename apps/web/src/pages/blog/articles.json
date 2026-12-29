@@ -1,0 +1,576 @@
+[
+  {
+    "slug": "perfil-no-google-para-comercio-local",
+    "title": "Perfil no Google para comércio local: o passo a passo que faz o cliente te encontrar",
+    "description": "Como criar e otimizar o Perfil da Empresa no Google do seu comércio: categoria, descrição, fotos, horário, serviços e avaliações — sem promessa de posição, com o básico bem feito.",
+    "category": "Google para comércios",
+    "date": "2026-12-29",
+    "readingMinutes": 6,
+    "accent": "#2563eb",
+    "accent2": "#0891b2",
+    "intro": [
+      "Quando alguém procura um serviço no bairro, a primeira tela que aparece costuma ser o mapa com três comércios. Se o seu não está ali — ou está com telefone errado, sem foto e sem horário — o cliente chama o concorrente. Não é falta de qualidade do seu trabalho: é falta de presença onde a busca acontece.",
+      "O Perfil da Empresa no Google (o antigo Google Meu Negócio) é gratuito e é a base de qualquer presença local. Neste artigo eu mostro, na ordem, o que preencher e o que revisar para o perfil trabalhar por você todos os dias."
+    ],
+    "sections": [
+      {
+        "h": "1. Crie o perfil com o nome certo",
+        "p": [
+          "Acesse business.google.com com a conta Google do comércio e cadastre o nome exatamente como ele aparece na fachada e nas redes sociais. Nome inventado com palavras-chave (“Pizzaria Boa Massa Delivery Barata Belém”) pode gerar suspensão do perfil. Consistência vale mais que truque: o mesmo nome, o mesmo telefone e o mesmo endereço em todo lugar."
+        ]
+      },
+      {
+        "h": "2. Categoria principal: a decisão mais importante",
+        "p": [
+          "A categoria principal diz ao Google para quais buscas o seu comércio é relevante. Escolha a mais específica que descreve o que você faz — “barbearia”, “clínica odontológica”, “loja de materiais de construção” — e adicione categorias secundárias só para serviços que você realmente presta. Categoria errada é o motivo mais comum de um comércio bom não aparecer na busca certa."
+        ]
+      },
+      {
+        "h": "3. Endereço, área de atendimento e horário",
+        "p": [
+          "Se você recebe clientes no local, informe o endereço completo e confira o pino no mapa: pino no lugar errado manda o cliente para a rua de trás. Se você atende na casa do cliente ou só online, cadastre como empresa de área de atendimento, sem expor endereço residencial, e liste as cidades e bairros atendidos.",
+          "Horário desatualizado gera avaliação negativa e ligação perdida. Atualize feriados e horários especiais — o Google mostra “fechado agora” com base no que está cadastrado, não na sua intenção."
+        ]
+      },
+      {
+        "h": "4. Descrição que vende sem exagerar",
+        "p": [
+          "Você tem 750 caracteres. Use os primeiros para dizer o que faz, para quem e onde atende. Depois, os diferenciais concretos: formas de pagamento, entrega, agendamento, especialidades. Evite promessas que não pode provar (“o melhor da cidade”, “resultado garantido”) — além de enfraquecer a confiança, isso pode violar as políticas do Google."
+        ]
+      },
+      {
+        "h": "5. Fotos reais, toda semana se possível",
+        "p": [
+          "Foto de fachada ajuda o cliente a reconhecer o lugar. Foto do interior, da equipe trabalhando e dos produtos ajuda a decidir. Prefira fotos reais do seu comércio a imagens de banco: o cliente percebe a diferença e o Google também. Um perfil com fotos recentes transmite que o negócio está ativo."
+        ]
+      },
+      {
+        "h": "6. Serviços e produtos com preço quando fizer sentido",
+        "p": [
+          "Cadastre os serviços principais com descrição curta e, quando o preço é fechado, o valor. Preço visível filtra curioso e atrai quem já decidiu comprar. Para serviços sob orçamento, descreva o que está incluído para o cliente entender o que está pedindo."
+        ]
+      },
+      {
+        "h": "7. Avaliações: peça, responda, aprenda",
+        "p": [
+          "Avaliação é o fator que mais pesa na decisão de quem nunca comprou de você. Peça no momento certo — logo depois de entregar um bom trabalho — e facilite com o link direto de avaliação do perfil. Responda todas, inclusive as negativas, com educação e sem discutir: quem lê a resposta é o próximo cliente.",
+          "Nunca compre avaliação nem ofereça desconto em troca de cinco estrelas. Além de antiético, o Google remove avaliações incentivadas e pode penalizar o perfil."
+        ]
+      },
+      {
+        "h": "8. Posts e perguntas frequentes",
+        "p": [
+          "O perfil permite publicar posts (novidades, ofertas, eventos) e responder perguntas frequentes. Um post por semana com uma novidade real — um serviço novo, um horário de feriado, um produto que chegou — mantém o perfil vivo. As perguntas que os clientes repetem no balcão viram respostas prontas no perfil."
+        ]
+      },
+      {
+        "h": "O que esperar, com honestidade",
+        "p": [
+          "Perfil otimizado não garante primeira posição nem cliente todo dia. O que ele faz é remover os obstáculos entre a busca e o seu telefone: informação certa, foto real, avaliação respondida e botão de WhatsApp ou ligação a um toque. É a fundação — anúncio e rede social rendem mais quando essa base está pronta."
+        ]
+      }
+    ],
+    "cta": {
+      "text": "Quer esse perfil montado junto com WhatsApp Business, página de link e posts, em até 72 horas após enviar acessos e fotos? Conheça o sprint de implantação.",
+      "label": "Ver o sprint de implantação",
+      "href": "/links"
+    }
+  },
+  {
+    "slug": "whatsapp-business-com-catalogo",
+    "title": "WhatsApp Business com catálogo: como transformar conversa em vitrine",
+    "description": "Catálogo, saudação, respostas rápidas e etiquetas no WhatsApp Business: a configuração que organiza o atendimento do pequeno comércio sem robô e sem disparo em massa.",
+    "category": "WhatsApp Business",
+    "date": "2026-12-29",
+    "readingMinutes": 6,
+    "accent": "#059669",
+    "accent2": "#0891b2",
+    "intro": [
+      "Para muito comércio local, o WhatsApp é a loja: é onde o cliente pergunta preço, pede foto, negocia e fecha. O problema é que, sem organização, ele vira uma caixa de entrada caótica — mensagem perdida, preço dito de cabeça, cliente esperando resposta que nunca vem.",
+      "O WhatsApp Business é gratuito e resolve a maior parte disso com quatro recursos: perfil comercial, catálogo, mensagens automáticas de saudação/ausência e respostas rápidas. Veja como configurar cada um."
+    ],
+    "sections": [
+      {
+        "h": "Perfil comercial completo",
+        "p": [
+          "Em Ferramentas comerciais, preencha nome, categoria, descrição, endereço ou área de atendimento, horário, e-mail e site (ou página de links). Quem recebe sua mensagem pela primeira vez decide em segundos se você é um comércio sério — o perfil completo responde isso antes da primeira conversa."
+        ]
+      },
+      {
+        "h": "Catálogo: sua vitrine dentro da conversa",
+        "p": [
+          "O catálogo permite cadastrar produtos e serviços com foto, nome, preço e descrição. Na conversa, você envia o item com dois toques, em vez de procurar foto na galeria e digitar preço de novo. O cliente também pode abrir o catálogo pelo seu perfil e já chegar perguntando pelo item certo.",
+          "Comece pelos itens que mais vendem ou mais geram pergunta. Foto nítida, nome claro e descrição com o que está incluído. Se o preço varia, descreva o critério (“a partir de”, “sob orçamento conforme metragem”) em vez de deixar em branco."
+        ]
+      },
+      {
+        "h": "Mensagem de saudação e de ausência",
+        "p": [
+          "A saudação automática recebe quem chama pela primeira vez: apresente o comércio, diga o horário de atendimento e ofereça um menu simples de opções (ver catálogo, pedir orçamento, falar com atendente). A mensagem de ausência cobre o fora de horário, para o cliente saber que foi recebido e quando terá resposta.",
+          "Essas mensagens são do próprio WhatsApp Business, enviadas só para quem escreveu primeiro. Nada de disparo frio para lista comprada: além de irritar, coloca seu número em risco de bloqueio."
+        ]
+      },
+      {
+        "h": "Respostas rápidas para o que se repete",
+        "p": [
+          "Preço, formas de pagamento, prazo, endereço, como funciona o agendamento: tudo que você digita dez vezes por semana vira resposta rápida com atalho (por exemplo, /preco, /pagamento, /horario). Você continua atendendo como pessoa, só sem redigitar o mesmo texto — e sem risco de passar informação diferente para cada cliente."
+        ]
+      },
+      {
+        "h": "Etiquetas para não perder cliente",
+        "p": [
+          "Etiquete as conversas por etapa: novo contato, orçamento enviado, aguardando retorno, fechado, pós-venda. No fim do dia, você enxerga quem ficou sem resposta e faz o retorno de quem pediu orçamento e sumiu. É um funil de vendas simples, dentro do aplicativo que você já usa."
+        ]
+      },
+      {
+        "h": "Link direto para a conversa",
+        "p": [
+          "O link wa.me com seu número (e uma mensagem pré-preenchida, se quiser) vai na bio do Instagram, no perfil do Google e na página de links. Cada clique vira uma conversa iniciada pelo cliente, com interesse real — muito diferente de mandar mensagem para quem não pediu."
+        ]
+      },
+      {
+        "h": "O limite honesto da automação",
+        "p": [
+          "Saudação, ausência, catálogo e respostas rápidas organizam o atendimento, mas quem fecha a venda continua sendo você. Automação boa é a que tira o trabalho repetitivo da frente para sobrar tempo para a conversa que importa — não a que tenta substituir o atendimento inteiro e espanta o cliente."
+        ]
+      }
+    ],
+    "cta": {
+      "text": "No sprint de implantação, o WhatsApp Business entra configurado com catálogo, saudação e respostas rápidas, junto do perfil no Google e da página de link.",
+      "label": "Conhecer o sprint",
+      "href": "/links"
+    }
+  },
+  {
+    "slug": "prompts-de-ia-para-pequenos-negocios",
+    "title": "Prompts de IA para pequenos negócios: como pedir do jeito certo",
+    "description": "A estrutura de um bom prompt para o comércio: contexto, tarefa, formato e tom. Exemplos de uso em atendimento, conteúdo e organização — sem precisar ser técnico.",
+    "category": "IA no trabalho",
+    "date": "2026-12-29",
+    "readingMinutes": 6,
+    "accent": "#7c3aed",
+    "accent2": "#c026d3",
+    "intro": [
+      "A maioria dos donos de comércio que testa uma IA e desiste comete o mesmo erro: pede de forma vaga (“faz um texto para minha loja”) e recebe um texto genérico, que não serve para nada. A IA não adivinha o seu negócio. Quem dá o contexto é você — e isso tem técnica simples.",
+      "Neste artigo eu explico a estrutura de prompt que uso e ensino: quatro peças que transformam resposta genérica em material aproveitável para atendimento, conteúdo e organização do comércio."
+    ],
+    "sections": [
+      {
+        "h": "As quatro peças de um bom prompt",
+        "p": [
+          "Um prompt que funciona tem: contexto (quem você é, o que vende, para quem), tarefa (o que exatamente você quer), formato (tamanho, estrutura, onde vai ser usado) e tom (como você fala com o cliente). Faltando contexto, a IA inventa um comércio imaginário. Faltando formato, ela entrega um textão quando você precisava de três linhas para o WhatsApp."
+        ],
+        "list": [
+          "Contexto: “Tenho uma barbearia em Ananindeua, atendo homens de 20 a 45 anos, corte a R$ 35 com agendamento pelo WhatsApp.”",
+          "Tarefa: “Escreva uma mensagem para clientes que não voltam há 40 dias.”",
+          "Formato: “Máximo de 4 linhas, pronta para colar no WhatsApp, sem emoji em excesso.”",
+          "Tom: “Direto e amigável, como eu falo no balcão, sem linguagem de propaganda.”"
+        ]
+      },
+      {
+        "h": "Uso 1: respostas de atendimento",
+        "p": [
+          "Peça à IA para transformar suas respostas repetidas em textos claros: como funciona o agendamento, política de troca, prazo de entrega, formas de pagamento. Você revisa, ajusta com suas palavras e salva como resposta rápida no WhatsApp Business. A IA escreve o rascunho; a informação certa continua sendo sua responsabilidade."
+        ]
+      },
+      {
+        "h": "Uso 2: conteúdo sem travar na página em branco",
+        "p": [
+          "Legenda de post, roteiro curto de vídeo, texto de oferta da semana: dê o produto, o benefício concreto e a chamada para ação, e peça três versões para escolher. Editar uma versão boa é muito mais rápido que criar do zero — e o texto final precisa soar como você, não como robô. Leia em voz alta antes de publicar; se você não falaria aquilo no balcão, reescreva."
+        ]
+      },
+      {
+        "h": "Uso 3: organização e decisão",
+        "p": [
+          "Resumir uma conversa longa com fornecedor, montar uma lista de conferência de abertura da loja, comparar duas propostas colocando prós e contras em tabela, transformar anotações soltas em plano da semana. São tarefas de texto em que a IA economiza tempo real, sem tocar em dinheiro nem em cliente."
+        ]
+      },
+      {
+        "h": "Cuidados que não podem faltar",
+        "p": [
+          "Confira preço, prazo e qualquer número antes de enviar: a IA pode errar com convicção. Não cole dados de clientes, senhas ou documentos em ferramentas que você não conhece. E nunca deixe a IA inventar avaliação, depoimento ou resultado — além de enganar o cliente, isso destrói a confiança que o comércio local vive de construir."
+        ]
+      },
+      {
+        "h": "Do prompt solto para a rotina",
+        "p": [
+          "O ganho de verdade aparece quando os prompts bons viram rotina salva: um arquivo com os pedidos que você usa toda semana, prontos para colar e adaptar. Foi exatamente para isso que montei um guia com 30 prompts prontos para pequenos negócios, organizados por tarefa do dia a dia do comércio."
+        ]
+      }
+    ],
+    "cta": {
+      "text": "O e-book IA no Trabalho traz 30 prompts prontos para copiar, adaptar e usar no seu comércio, por R$ 27.",
+      "label": "Conhecer o e-book",
+      "href": "/ia-no-trabalho"
+    }
+  },
+  {
+    "slug": "como-lancar-um-produto-ponta-a-ponta",
+    "title": "Como lançar um produto ponta a ponta: da oferta à página de vendas",
+    "description": "As etapas de um lançamento bem feito para produto ou serviço: público, posicionamento, oferta, página, scripts e tráfego — na ordem certa, sem pular a fundação.",
+    "category": "Lançamento",
+    "date": "2026-12-29",
+    "readingMinutes": 7,
+    "accent": "#c026d3",
+    "accent2": "#f59e0b",
+    "intro": [
+      "Muita gente boa tem produto bom e não vende. Não é falta de esforço: é ordem errada. Anuncia antes de ter página, posta antes de ter oferta clara, gasta em tráfego para mandar gente para um perfil que não explica o que vende. Lançamento ponta a ponta é o contrário: construir na sequência em que o cliente decide.",
+      "Neste artigo eu abro o método que uso em quatro semanas: entender produto e público, posicionar, montar a oferta e a página, e só então levar gente para ela com conteúdo e anúncio."
+    ],
+    "sections": [
+      {
+        "h": "Semana 1: produto, público e diferenciais",
+        "p": [
+          "Antes de qualquer texto bonito, responda por escrito: o que exatamente está sendo vendido, para quem, qual problema resolve e por que alguém escolheria você e não o concorrente. Diferencial de verdade é concreto — prazo, especialização, atendimento, garantia quando existe — não adjetivo. Se você não consegue explicar a oferta em duas frases, o cliente também não vai entender."
+        ]
+      },
+      {
+        "h": "Semana 2: oferta e posicionamento",
+        "p": [
+          "Oferta não é só preço. É o pacote completo: o que está incluído, o que não está, prazo de entrega, forma de pagamento e o próximo passo para comprar. Posicionamento é decidir para quem você NÃO vende — quem tenta falar com todo mundo não convence ninguém. Preço se ancora no valor do problema resolvido e no custo de continuar sem resolver, não no medo de cobrar."
+        ]
+      },
+      {
+        "h": "Semana 3: página de vendas e scripts",
+        "p": [
+          "A página precisa responder, nesta ordem: o que é, para quem é, o que ganha, o que está incluído, quanto custa, como compra e o que acontece depois. Um vídeo curto explicando a oferta ajuda quem prefere ouvir a ler. Junto da página nascem os scripts: a mensagem de abordagem, as respostas para as objeções mais comuns e o roteiro da conversa de fechamento. Sem script, cada atendimento vira improviso."
+        ]
+      },
+      {
+        "h": "Semana 4: ida ao mercado",
+        "p": [
+          "Com página e oferta prontas, o conteúdo e o anúncio passam a ter destino. Post orgânico aquece quem já segue; anúncio pago leva a oferta para quem ainda não conhece, com segmentação da região ou do interesse certo. A verba de mídia é do cliente e separada do serviço — e nenhum lançamento sério promete faturamento: o que se controla é a qualidade da oferta, da página e do tráfego, e a velocidade de ajustar o que os números mostram."
+        ]
+      },
+      {
+        "h": "Os erros que mais custam caro",
+        "p": [
+          "Anunciar sem página e mandar o clique para o perfil. Copiar a página do concorrente, inclusive as promessas que você não pode cumprir. Esconder o preço de um produto que poderia mostrar. E o clássico: desistir na primeira semana porque “não vendeu”, quando o lançamento ainda estava na fase de aprendizado do anúncio e de ajuste da oferta."
+        ]
+      },
+      {
+        "h": "Lançar é processo, não evento",
+        "p": [
+          "Um lançamento bem montado deixa ativos: página que continua vendendo, scripts que a equipe usa, conteúdo que segue atraindo e dados sobre o que o público responde. É isso que separa uma campanha isolada de uma operação de vendas que melhora a cada ciclo."
+        ]
+      }
+    ],
+    "cta": {
+      "text": "O Lançamento Ponta a Ponta monta esse processo com você em quatro semanas — estratégia, posicionamento, página, oferta, scripts e gestão de tráfego. Condições de fundador para os três primeiros clientes.",
+      "label": "Ver o Lançamento Ponta a Ponta",
+      "href": "/lancamento"
+    }
+  },
+  {
+    "slug": "sprint-de-implantacao-em-72-horas",
+    "title": "Sprint de implantação em 72 horas: o que é e para quem serve",
+    "description": "Google otimizado, WhatsApp Business com catálogo, página de link e seis posts em até 72 horas após acessos e fotos, sem mensalidade obrigatória. Escopo, limites e para quem faz sentido.",
+    "category": "Implantação",
+    "date": "2026-12-29",
+    "readingMinutes": 5,
+    "accent": "#f59e0b",
+    "accent2": "#dc2626",
+    "intro": [
+      "Tem comércio que não precisa de um projeto de meses. Precisa do básico bem feito, rápido: ser encontrado no Google, atender organizado no WhatsApp, ter um link único para divulgar e conteúdo publicado para não parecer abandonado. É para isso que existe o sprint de implantação.",
+      "Neste artigo eu explico exatamente o que entra, o que não entra e o que você precisa enviar para a entrega acontecer em até 72 horas."
+    ],
+    "sections": [
+      {
+        "h": "O que entra no sprint",
+        "p": [
+          "São quatro entregas que se reforçam: o perfil no Google encontra o cliente, o WhatsApp organizado atende, a página de link concentra a divulgação e os posts mostram que o comércio está ativo."
+        ],
+        "list": [
+          "Perfil da Empresa no Google criado ou otimizado: categoria, descrição, horário, fotos, serviços e link de avaliação.",
+          "WhatsApp Business configurado: perfil comercial, catálogo com os principais itens, mensagem de saudação e respostas rápidas essenciais.",
+          "Página de link do comércio, com botão direto para o WhatsApp e os canais principais.",
+          "Seis posts prontos e publicados ou agendados, apresentando o comércio, os serviços e a chamada para o WhatsApp."
+        ]
+      },
+      {
+        "h": "Como funciona o prazo de 72 horas",
+        "p": [
+          "O relógio começa quando chegam os acessos e o material: acesso ao perfil do Google e às redes, fotos reais do comércio e dos produtos, lista de serviços e preços. Com isso em mãos, a implantação é entregue em até 72 horas. Sem foto e sem acesso, nenhum prazo honesto se sustenta — por isso a lista do que enviar vai antes, clara e curta."
+        ]
+      },
+      {
+        "h": "Sem mensalidade obrigatória",
+        "p": [
+          "O sprint é implantação única: você paga uma vez, recebe tudo configurado e pode tocar sozinho a partir daí. Quem quer continuidade — posts toda semana, perfil atualizado, atendimento acompanhado — pode migrar depois para o pacote mensal, mas isso é escolha, não condição para o sprint funcionar."
+        ]
+      },
+      {
+        "h": "Para quem serve — e para quem não serve",
+        "p": [
+          "Serve para o comércio que está invisível ou bagunçado no digital e quer a fundação pronta sem contratar equipe. Não serve para quem espera que configuração, sozinha, encha a agenda: o sprint remove os obstáculos entre o cliente e o seu WhatsApp, mas divulgação contínua e bom atendimento continuam sendo o motor das vendas. Nenhum serviço sério promete o contrário."
+        ]
+      },
+      {
+        "h": "O que você recebe no fim",
+        "p": [
+          "Perfil no ar, catálogo funcionando, página de link para colocar na bio e no balcão, posts publicados e um resumo do que foi configurado, para você saber onde mexer depois. A partir daí, cada busca no Google e cada clique no link encontram um comércio pronto para atender."
+        ]
+      }
+    ],
+    "cta": {
+      "text": "O sprint de implantação custa R$ 497 no Pix, sem mensalidade obrigatória. Veja os produtos e fale com a agência pelo WhatsApp.",
+      "label": "Quero o sprint",
+      "href": "/links"
+    }
+  },
+  {
+    "slug": "ia-no-balcao-livro-para-pequenos-comercios",
+    "title": "IA no Balcão: o livro para o pequeno comércio vender mais com IA",
+    "description": "Conheça IA no Balcão, livro de Ederson Almeida sobre como um pequeno comércio usa inteligência artificial no atendimento, no conteúdo e na organização — sem virar programador.",
+    "category": "Livro",
+    "date": "2026-12-29",
+    "readingMinutes": 5,
+    "accent": "#0891b2",
+    "accent2": "#2563eb",
+    "intro": [
+      "O dono do pequeno comércio não tem tempo de virar especialista em tecnologia. Ele tem balcão para atender, fornecedor para cobrar, funcionário para treinar e conta para pagar. Foi para essa pessoa que escrevi IA no Balcão: um livro direto sobre onde a inteligência artificial realmente ajuda no dia a dia de um comércio — e onde ela só atrapalha.",
+      "Nada de teoria distante: o livro parte das tarefas reais de quem vende no balcão, no WhatsApp e na rede social."
+    ],
+    "sections": [
+      {
+        "h": "Para quem o livro foi escrito",
+        "p": [
+          "Para donos e equipes de comércios e serviços locais que ouvem falar de IA toda semana, mas não sabem por onde começar sem gastar errado. Não exige conhecimento técnico: quem usa WhatsApp e Instagram já tem a base necessária para aplicar o que está no livro."
+        ]
+      },
+      {
+        "h": "O que você encontra nas páginas",
+        "p": [
+          "Como usar IA para responder cliente mais rápido sem perder o tom humano. Como produzir conteúdo de rede social sem travar e sem copiar o concorrente. Como organizar informações do comércio para decidir com menos achismo. E, principalmente, como separar ferramenta útil de modinha cara — porque comércio pequeno não pode pagar para testar tudo."
+        ]
+      },
+      {
+        "h": "IA como funcionário, não como mágica",
+        "p": [
+          "A tese do livro é simples: IA boa no comércio funciona como um funcionário bem treinado. Recebe instrução clara, executa tarefa repetitiva, e o dono revisa o que importa. Quem espera mágica — apertar um botão e vender sozinho — se frustra. Quem coloca a IA para tirar trabalho repetitivo da frente ganha tempo para atender e vender melhor."
+        ]
+      },
+      {
+        "h": "Como ler e aplicar",
+        "p": [
+          "Leia com o celular do lado e aplique capítulo a capítulo no seu próprio comércio: um ajuste no atendimento, um conteúdo produzido com o método, uma rotina organizada. O livro foi feito para sair da leitura direto para a prática da semana, não para ficar na estante."
+        ]
+      }
+    ],
+    "cta": {
+      "text": "IA no Balcão, de Ederson Almeida, está à venda na Amazon por R$ 29,90 em e-book Kindle.",
+      "label": "Ver na Amazon",
+      "href": "https://www.amazon.com.br/dp/B0HWF4NMJJ"
+    }
+  },
+  {
+    "slug": "pacote-mensal-para-comercios-locais",
+    "title": "Pacote mensal para comércios locais: presença digital sem contratar equipe",
+    "description": "Google, WhatsApp Business, página com botão de WhatsApp e 8 a 12 posts ou Reels com IA por mês: como funciona o pacote mensal de R$ 2.000 e o que esperar dele.",
+    "category": "Pacote mensal",
+    "date": "2026-12-29",
+    "readingMinutes": 6,
+    "accent": "#4f46e5",
+    "accent2": "#0891b2",
+    "intro": [
+      "O comércio local vive um dilema: sabe que precisa estar no Google, no Instagram e no WhatsApp de forma profissional, mas não tem tempo de produzir conteúdo toda semana nem orçamento para montar uma equipe de marketing. O pacote mensal existe para ocupar exatamente esse espaço.",
+      "Neste artigo eu detalho o que está incluído, como é a rotina do mês e o que esse tipo de serviço pode — e não pode — entregar."
+    ],
+    "sections": [
+      {
+        "h": "O que está incluído",
+        "p": [
+          "A base é a mesma do sprint, mas mantida viva mês a mês: perfil no Google organizado e atualizado, WhatsApp Business configurado com catálogo, página do comércio com botão de WhatsApp e produção contínua de conteúdo."
+        ],
+        "list": [
+          "Perfil no Google organizado: informações, fotos, serviços e posts de novidade.",
+          "WhatsApp Business configurado: catálogo, saudação, respostas rápidas e etiquetas de atendimento.",
+          "Página do comércio com botão direto para o WhatsApp, para bio, balcão e divulgação.",
+          "De 8 a 12 posts ou Reels com IA por mês, aprovados por você antes de publicar."
+        ]
+      },
+      {
+        "h": "Como é a rotina do mês",
+        "p": [
+          "Você aprova a pauta e os conteúdos antes de irem ao ar — nada é publicado no nome do seu comércio sem o seu ok. A entrega inicial acontece em até 14 dias após acessos e materiais; depois, o conteúdo segue o calendário combinado, com os temas do seu comércio: serviços, bastidores, ofertas reais e datas importantes para o seu público."
+        ]
+      },
+      {
+        "h": "Quanto custa e como paga",
+        "p": [
+          "O pacote mensal custa R$ 2.000 por mês, sem taxa de implantação separada: 50% na aprovação e 50% na primeira entrega. Verba de anúncio, se você quiser impulsionar conteúdo, é separada e definida por você — o serviço não esconde gasto de mídia dentro da mensalidade."
+        ]
+      },
+      {
+        "h": "O que esperar, sem promessa milagrosa",
+        "p": [
+          "Presença profissional e constante: quem procura seu comércio encontra informação certa, quem visita seu perfil vê um negócio ativo, e quem chama no WhatsApp é atendido com organização. Isso aumenta a chance de cada busca e cada visita virarem conversa. O que nenhum pacote honesto promete é posição garantida no Google ou número fechado de clientes — venda depende também de preço, atendimento e do produto que você entrega."
+        ]
+      },
+      {
+        "h": "Sprint ou mensal: qual escolher",
+        "p": [
+          "Se o problema é começar — perfil inexistente, WhatsApp bagunçado, nenhum conteúdo — o sprint de implantação resolve a fundação em dias, sem mensalidade. Se o problema é constância — você já tem a base, mas não consegue manter posts, atualizações e organização toda semana — o mensal é o formato certo. Muita gente começa pelo sprint e migra quando sente falta da rotina."
+        ]
+      }
+    ],
+    "cta": {
+      "text": "Quer o pacote mensal para o seu comércio ou prefere começar pelo sprint? Veja as opções e fale com a agência.",
+      "label": "Ver produtos e falar no WhatsApp",
+      "href": "/links"
+    }
+  },
+  {
+    "slug": "avaliacoes-no-google-como-pedir-e-responder",
+    "title": "Avaliações no Google: como pedir, responder e transformar em cliente",
+    "description": "O roteiro honesto para conseguir avaliações reais no Perfil da Empresa: quando pedir, como facilitar com link, como responder elogio e reclamação sem comprar estrela.",
+    "category": "Google para comércios",
+    "date": "2026-12-29",
+    "readingMinutes": 6,
+    "accent": "#2563eb",
+    "accent2": "#f59e0b",
+    "intro": [
+      "Quem nunca comprou de você decide pela experiência de quem já comprou. No Google, isso aparece em forma de estrelas e comentários — e é um dos fatores que mais pesam quando o cliente compara três comércios no mapa.",
+      "Avaliação boa não se compra: se constrói com atendimento bom, pedido na hora certa e resposta educada para todo mundo. Este artigo mostra o roteiro completo."
+    ],
+    "sections": [
+      {
+        "h": "Peça na hora certa",
+        "p": [
+          "O melhor momento é logo depois de entregar um bom trabalho, quando o cliente está satisfeito e ainda lembra dos detalhes. “Se puder, deixa uma avaliação no Google contando como foi — ajuda muito o comércio” funciona melhor que um cartaz genérico esquecido no balcão."
+        ]
+      },
+      {
+        "h": "Facilite com o link direto",
+        "p": [
+          "No Perfil da Empresa existe um link curto de avaliação. Coloque esse link na página de links do comércio, num QR code no balcão e na mensagem de pós-venda do WhatsApp. Cada passo a menos entre a intenção e a avaliação aumenta a chance de ela acontecer — sem insistência e sem constranger o cliente."
+        ]
+      },
+      {
+        "h": "Responda todas, inclusive as negativas",
+        "p": [
+          "Agradecer elogio pelo nome mostra atenção. Na reclamação, responda com calma: reconheça o problema, peça desculpa pelo transtorno, explique o que foi ajustado e convide para resolver no WhatsApp. Quem lê sua resposta não é só quem reclamou — é o próximo cliente decidindo se confia em você. Nunca discuta, nunca exponha dados do cliente e nunca responda no calor do momento."
+        ]
+      },
+      {
+        "h": "O que nunca fazer",
+        "p": [
+          "Não compre avaliações, não ofereça desconto ou brinde em troca de cinco estrelas e não peça para funcionário ou familiar avaliar como se fosse cliente. Além de enganar quem lê, o Google identifica padrões artificiais, remove as avaliações e pode restringir o perfil. Reputação construída devagar vale mais que estrela comprada."
+        ]
+      },
+      {
+        "h": "Transforme avaliação em melhoria",
+        "p": [
+          "Leia os comentários procurando padrão: demora no atendimento, preço confuso, horário errado no perfil. Avaliação repetindo o mesmo problema é diagnóstico gratuito. Corrija a causa, responda contando o ajuste e o perfil passa a mostrar um comércio que ouve e melhora."
+        ]
+      }
+    ],
+    "cta": {
+      "text": "No sprint de implantação, o perfil no Google entra otimizado e com o link de avaliação pronto para usar no balcão e no WhatsApp.",
+      "label": "Ver o sprint de implantação",
+      "href": "/links"
+    }
+  },
+  {
+    "slug": "respostas-rapidas-whatsapp-que-vendem-sem-pressionar",
+    "title": "Respostas rápidas no WhatsApp: scripts que atendem bem sem pressionar",
+    "description": "Como montar respostas rápidas e scripts de atendimento no WhatsApp Business: saudação, preço, objeções comuns e retorno de orçamento — com tom humano e sem pressão.",
+    "category": "WhatsApp Business",
+    "date": "2026-12-29",
+    "readingMinutes": 6,
+    "accent": "#059669",
+    "accent2": "#2563eb",
+    "intro": [
+      "Atendimento rápido e claro vende. Atendimento apressado e pressionado espanta. A diferença está no script: respostas preparadas para o que se repete, escritas do jeito que você fala, para sobrar atenção para a conversa de verdade.",
+      "Neste artigo, monto a estrutura das respostas rápidas essenciais de um comércio local — as mesmas que configuro no WhatsApp Business dos clientes."
+    ],
+    "sections": [
+      {
+        "h": "Saudação que orienta",
+        "p": [
+          "A primeira mensagem apresenta o comércio, o horário e um menu curto: ver catálogo, pedir orçamento ou falar com atendente. Menu curto orienta sem virar labirinto de robô. Quem quer só o preço chega ao preço; quem quer conversar, conversa."
+        ]
+      },
+      {
+        "h": "Preço com contexto, não preço seco",
+        "p": [
+          "Responder só o número convida a comparar só o número. A resposta rápida de preço inclui o que está dentro: o que o serviço cobre, prazo, forma de pagamento e o próximo passo. O cliente compara valor, não só valor — e você não precisa redigitar a explicação dez vezes por dia."
+        ]
+      },
+      {
+        "h": "Objeções comuns, respostas honestas",
+        "p": [
+          "“Está caro”, “vou pensar”, “o concorrente faz mais barato”: prepare respostas que reconhecem, explicam a diferença concreta do seu trabalho e deixam a porta aberta sem desconto desesperado. Desconto só com contrapartida — prazo, volume, pagamento à vista — e nunca prometendo o que não vai entregar."
+        ]
+      },
+      {
+        "h": "Retorno de orçamento sem perseguição",
+        "p": [
+          "Quem pediu orçamento e sumiu recebe um retorno educado depois de um ou dois dias, outro na semana seguinte, e depois para. Retorno é lembrar, não perseguir: mensagem curta, referência ao que foi pedido e liberdade total para dizer não. Quem disse não sai da lista de retorno — respeito também é estratégia."
+        ]
+      },
+      {
+        "h": "Tom humano, sempre",
+        "p": [
+          "Leia cada script em voz alta. Se você não falaria aquilo no balcão, reescreva. Resposta rápida boa parece você num dia bom: direta, educada e com a informação completa. A automação organiza; quem cria confiança continua sendo a pessoa do outro lado."
+        ]
+      }
+    ],
+    "cta": {
+      "text": "Quer o WhatsApp Business configurado com catálogo, saudação e respostas rápidas junto do Google e da página de link? Conheça o sprint.",
+      "label": "Conhecer o sprint",
+      "href": "/links"
+    }
+  },
+  {
+    "slug": "pagina-de-link-para-comercio-local",
+    "title": "Página de link para comércio local: um endereço para tudo",
+    "description": "Por que todo comércio precisa de uma página de link própria: WhatsApp, catálogo, Google, redes sociais e produtos num endereço só, rápido no celular e sob seu controle.",
+    "category": "IA no trabalho",
+    "date": "2026-12-29",
+    "readingMinutes": 5,
+    "accent": "#7c3aed",
+    "accent2": "#0891b2",
+    "intro": [
+      "Bio do Instagram com um link só, cliente pedindo o WhatsApp, outro pedindo o catálogo, outro querendo saber onde fica. A página de link resolve isso com um endereço único que concentra tudo que o cliente precisa — e que você controla, sem depender de ferramenta de terceiros.",
+      "É a peça que amarra Google, WhatsApp e rede social. Neste artigo, o que uma boa página de link precisa ter."
+    ],
+    "sections": [
+      {
+        "h": "O essencial no topo",
+        "p": [
+          "Nome do comércio, uma frase dizendo o que você faz e para quem, e o botão principal: chamar no WhatsApp. Quem chega com pressa resolve em um toque. Foto real do comércio ou do dono gera mais confiança que logo genérico."
+        ]
+      },
+      {
+        "h": "Produtos e serviços com preço",
+        "p": [
+          "Liste os principais produtos e serviços com preço quando ele é fechado e link para a página ou conversa certa. Preço visível filtra curioso e acelera quem já decidiu. A ordem importa: o que você mais quer vender vem primeiro."
+        ]
+      },
+      {
+        "h": "Google, redes sociais e avaliação",
+        "p": [
+          "Link para o perfil no Google (com o atalho de avaliação), Instagram, YouTube, TikTok e o que mais o comércio usar de verdade. Rede social abandonada fora da página: link morto passa impressão de comércio fechado."
+        ]
+      },
+      {
+        "h": "Rápida no celular, sempre",
+        "p": [
+          "A maioria dos acessos vem do celular, muitas vezes com internet fraca. Página pesada que demora a abrir perde o clique que o anúncio ou o post conquistou. Design bonito e leve não são inimigos: fonte legível, botão grande, imagem otimizada e nada de efeito que trava o aparelho do cliente."
+        ]
+      },
+      {
+        "h": "Sua, no seu domínio",
+        "p": [
+          "Página de link em domínio próprio passa profissionalismo e não some se uma ferramenta gratuita mudar as regras. É um endereço para colocar na bio, no balcão, na embalagem e no perfil do Google — e que continua seu conforme o comércio cresce."
+        ]
+      }
+    ],
+    "cta": {
+      "text": "A página de link faz parte do sprint de implantação e do pacote mensal. Veja como ficou a minha e conheça os produtos.",
+      "label": "Ver minha página de links",
+      "href": "/links"
+    }
+  }
+]

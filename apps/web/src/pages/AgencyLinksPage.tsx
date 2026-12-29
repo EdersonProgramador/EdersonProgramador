@@ -167,8 +167,8 @@ const SOCIAL_LINKS: {
   },
   {
     label: "Blog",
-    handle: "edersonprogramador.com.br",
-    href: "https://www.edersonprogramador.com.br",
+    handle: "edersonprogramador.com.br/blog",
+    href: "/blog",
     icon: Newspaper,
     accent: "#2563eb",
     accent2: "#4f46e5"
@@ -424,6 +424,7 @@ export function AgencyLinksPage() {
         <footer className="foot reveal">
           <p>Sem promessa milagrosa: resultado depende da sua oferta e das suas decisões.</p>
           <p style={{ marginTop: 8 }}>
+            <a href="/blog">Blog</a> · <a href="/sobre">Sobre</a> ·{" "}
             <a href="/privacidade">Política de Privacidade</a>
           </p>
         </footer>

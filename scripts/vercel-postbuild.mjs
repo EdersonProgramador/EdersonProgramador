@@ -107,4 +107,173 @@ for (const { dest, buf } of decoded) {
   console.log(`vercel-postbuild: ${dest} decodificado (${buf.length} bytes).`);
 }
 
+
+/**
+ * Blog (/blog, /blog/<slug>) e /sobre: páginas estáticas geradas a partir
+ * de apps/web/src/pages/blog/articles.json, com title/description/canonical/
+ * Open Graph/JSON-LD próprios e o texto do artigo no HTML — é o que o
+ * crawler do Google/AdSense lê sem executar JavaScript. O React assume a
+ * página no navegador (mesmo conteúdo, com o visual completo).
+ * Novo artigo = novo objeto no JSON; nada mais precisa mudar aqui.
+ * Também gera sitemap.xml e robots.txt.
+ */
+const SITE = "https://www.edersonprogramador.com.br";
+const esc = (t) =>
+  String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+function staticPage(template, { title, description, path, type = "website", jsonLd, bodyHtml }) {
+  const url = `${SITE}${path}`;
+  let html = template
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
+    .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${esc(description)}$2`)
+    .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)
+    .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
+    .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${esc(description)}$2`)
+    .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`)
+    .replace(/(<meta property="og:type" content=")[^"]*(")/, `$1${type}$2`)
+    .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
+    .replace(/(<meta\s+name="twitter:description"\s+content=")[^"]*(")/, `$1${esc(description)}$2`);
+  if (jsonLd) {
+    html = html.replace(
+      "</head>",
+      `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n  </head>`
+    );
+  }
+  return html.replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
+}
+
+function articleBody(a) {
+  const sections = a.sections
+    .map((sec) => {
+      const ps = sec.p.map((t) => `<p>${esc(t)}</p>`).join("");
+      const list = sec.list
+        ? `<ul>${sec.list.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`
+        : "";
+      return `<h2>${esc(sec.h)}</h2>${ps}${list}`;
+    })
+    .join("");
+  return (
+    `<main><nav><a href="/blog">Blog</a> · <a href="/sobre">Sobre</a> · ` +
+    `<a href="/links">Produtos</a></nav><article><p>${esc(a.category)}</p>` +
+    `<h1>${esc(a.title)}</h1><p>Por <a href="/sobre">Ederson Almeida</a> · ` +
+    `<time datetime="${a.date}">${a.date}</time> · ${a.readingMinutes} min de leitura</p>` +
+    a.intro.map((t) => `<p>${esc(t)}</p>`).join("") +
+    sections +
+    `<p>${esc(a.cta.text)} <a href="${esc(a.cta.href)}">${esc(a.cta.label)}</a></p></article>` +
+    `<footer><a href="/privacidade">Política de Privacidade</a></footer></main>`
+  );
+}
+
+function generateBlog() {
+  const articles = JSON.parse(
+    readFileSync(resolve(repoRoot, "apps/web/src/pages/blog/articles.json"), "utf8")
+  );
+  const template = readFileSync(resolve(webDist, "index.html"), "utf8");
+  const pages = [
+    {
+      dest: "blog/index.html",
+      title: "Blog — IA para pequenos negócios | Ederson Almeida",
+      description:
+        "Artigos práticos de inteligência artificial para pequenos comércios: Google, WhatsApp Business, prompts, lançamento de produtos e presença digital sem promessa milagrosa.",
+      path: "/blog",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        name: "Blog — IA para pequenos negócios",
+        url: `${SITE}/blog`,
+        author: { "@type": "Person", name: "Ederson Almeida" },
+        publisher: { "@type": "Organization", name: "Ederson Almeida — Agência de IA" }
+      },
+      bodyHtml:
+        `<main><h1>Blog — IA para pequenos negócios</h1><ul>` +
+        articles
+          .map(
+            (a) =>
+              `<li><a href="/blog/${a.slug}">${esc(a.title)}</a> — ${esc(a.description)}</li>`
+          )
+          .join("") +
+        `</ul><footer><a href="/sobre">Sobre</a> · <a href="/links">Produtos</a> · ` +
+        `<a href="/privacidade">Política de Privacidade</a></footer></main>`
+    },
+    {
+      dest: "sobre/index.html",
+      title: "Sobre — Ederson Almeida, Agência de IA",
+      description:
+        "Quem é Ederson Almeida: agência de IA para pequenos negócios em Ananindeua/Belém, autor de IA no Balcão. Google, WhatsApp Business, conteúdo e lançamento de produtos.",
+      path: "/sobre",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: "Ederson Almeida",
+        jobTitle: "Fundador da Ederson Almeida — Agência de IA",
+        url: `${SITE}/sobre`
+      },
+      bodyHtml:
+        `<main><h1>Ederson Almeida — Agência de IA</h1>` +
+        `<p>Eu ajudo pequenos comércios a parar de perder cliente por falta de presença ` +
+        `digital: perfil no Google organizado, WhatsApp Business com catálogo, página de ` +
+        `link, conteúdo com inteligência artificial e lançamento de produtos.</p>` +
+        `<p>Sou de Ananindeua, na região metropolitana de Belém (Pará), desenvolvedor e ` +
+        `autor do livro IA no Balcão. Contato: WhatsApp (91) 98453-3302.</p>` +
+        `<p><a href="/blog">Blog</a> · <a href="/links">Produtos</a> · ` +
+        `<a href="/privacidade">Política de Privacidade</a></p></main>`
+    },
+    ...articles.map((a) => ({
+      dest: `blog/${a.slug}/index.html`,
+      title: `${a.title} | Blog Ederson Almeida`,
+      description: a.description,
+      path: `/blog/${a.slug}`,
+      type: "article",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: a.title,
+        description: a.description,
+        datePublished: a.date,
+        author: { "@type": "Person", name: "Ederson Almeida", url: `${SITE}/sobre` },
+        publisher: { "@type": "Organization", name: "Ederson Almeida — Agência de IA" },
+        mainEntityOfPage: `${SITE}/blog/${a.slug}`
+      },
+      bodyHtml: articleBody(a)
+    }))
+  ];
+
+  for (const page of pages) {
+    const html = staticPage(template, page);
+    for (const base of [rootDist, webDist]) {
+      const target = resolve(base, page.dest);
+      mkdirSync(dirname(target), { recursive: true });
+      writeFileSync(target, html);
+    }
+  }
+
+  const urls = [
+    "/",
+    "/links",
+    "/blog",
+    "/sobre",
+    "/lancamento",
+    "/ia-no-trabalho",
+    "/privacidade",
+    ...articles.map((a) => `/blog/${a.slug}`)
+  ];
+  const sitemap =
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n") +
+    `\n</urlset>\n`;
+  const robots =
+    `User-agent: *\nAllow: /\nDisallow: /agencia/admin\nDisallow: /academia\n\n` +
+    `Sitemap: ${SITE}/sitemap.xml\n`;
+  for (const base of [rootDist, webDist]) {
+    writeFileSync(resolve(base, "sitemap.xml"), sitemap);
+    writeFileSync(resolve(base, "robots.txt"), robots);
+  }
+  console.log(
+    `vercel-postbuild: blog estático gerado (${articles.length} artigos) + sitemap.xml + robots.txt.`
+  );
+}
+
+generateBlog();
+
 console.log("vercel-postbuild: dist publicado em ./dist (cópia de apps/web/dist).");
