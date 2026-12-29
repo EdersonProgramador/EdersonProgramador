@@ -258,7 +258,7 @@ export function AgencyLancamentoPage() {
               </label>
               <label className="consent">
                 <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-                <span>Autorizo o contato sobre o Lançamento Ponta a Ponta, conforme a <Link to="/privacidade">política de privacidade</Link>.</span>
+                <span>Autorizo o contato sobre o Lançamento Ponta a Ponta, conforme a <a href="/privacidade">política de privacidade</a>.</span>
               </label>
               {error ? <p className="error" role="alert">{error}</p> : null}
               <button type="submit" className="cta primary" disabled={submitting}>
@@ -273,7 +273,7 @@ export function AgencyLancamentoPage() {
           <p>
             Ederson Almeida · Agência de IA ·{" "}
             <Link to="/links">todos os produtos</Link> ·{" "}
-            <Link to="/privacidade">privacidade</Link>
+            <a href="/privacidade">privacidade</a>
           </p>
         </footer>
       </div>
