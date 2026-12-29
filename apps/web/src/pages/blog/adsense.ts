@@ -19,7 +19,7 @@
  *    antes de esperar receita. Dados de pagamento e impostos são preenchidos
  *    pelo próprio Ederson no painel — nunca no código nem no chat.
  */
-export const ADSENSE_PUBLISHER_ID = "";
+export const ADSENSE_PUBLISHER_ID = "ca-pub-8362283475665630";
 
 /** Slot padrão de anúncio no corpo do artigo (preencher após aprovação). */
 export const ADSENSE_ARTICLE_SLOT = "";
