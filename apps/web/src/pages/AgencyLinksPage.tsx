@@ -15,11 +15,9 @@ import {
   Bot,
   Check,
   Instagram,
-  MessagesSquare,
   Music2,
   Newspaper,
   Rocket,
-  Sparkles,
   Store,
   X,
   Youtube,
@@ -92,21 +90,6 @@ const PRODUCTS: Product[] = [
     imageFit: "contain"
   },
   {
-    slug: "pacote-agentes",
-    name: "Pacote de Agentes de IA em arquivos",
-    description:
-      "19 agentes em 6 times (Pesquisa, Copy, Criação, Mídia, Tecnologia e Dados) para Claude, Cursor, Muse e OpenBot, com guia de instalação e o Guia 50 Claude Skills de bônus de lançamento.",
-    price: "R$ 397",
-    cta: "Conhecer e comprar",
-    href: "/vendas",
-    internal: true,
-    image: "/images/agentes/mockup-notebook-agentes.webp",
-    imageAlt: "Notebook com os agentes de IA do pacote",
-    icon: Bot,
-    accent: "#2563eb",
-    accent2: "#4f46e5"
-  },
-  {
     slug: "lancamento-ponta-a-ponta",
     name: "Lançamento Ponta a Ponta",
     description:
@@ -120,36 +103,6 @@ const PRODUCTS: Product[] = [
     icon: Rocket,
     accent: "#9333ea",
     accent2: "#c026d3"
-  },
-  {
-    slug: "lly",
-    name: "LLY — Atendimento Especializado para Sua Empresa",
-    description:
-      "Atendimento automático no WhatsApp oficial da empresa: resposta na hora, qualificação e follow-up, com implantação em até 7 dias úteis e garantia de entrega.",
-    price: "Implantação R$ 1.997 + gestão R$ 697/mês · Fundador (3 primeiros): R$ 1.497 + R$ 497/mês",
-    cta: "Conhecer o LLY",
-    href: "/lly",
-    internal: true,
-    image: "/images/links/lly.svg",
-    imageAlt: "Arte do LLY, com conversa de atendimento automático no WhatsApp",
-    icon: MessagesSquare,
-    accent: "#059669",
-    accent2: "#16a34a"
-  },
-  {
-    slug: "lly-autoatendimento",
-    name: "LLY Autoatendimento",
-    description:
-      "Você cria a conta, conecta o WhatsApp oficial da sua empresa e monta o fluxo por conta própria, com tutoriais. Acesso antecipado por ordem de cadastro, sem cobrança agora.",
-    price: "R$ 197/mês no lançamento (preço sujeito a ajuste), sem taxa de implantação",
-    cta: "Entrar na lista de acesso antecipado",
-    href: "/lly-autoatendimento",
-    internal: true,
-    image: "/images/links/lly-autoatendimento.svg",
-    imageAlt: "Arte do LLY Autoatendimento, com fluxo de atendimento montado pelo usuário",
-    icon: Sparkles,
-    accent: "#0284c7",
-    accent2: "#2563eb"
   },
   {
     slug: "sprint-497",
@@ -168,8 +121,8 @@ const PRODUCTS: Product[] = [
     slug: "pacote-mensal-comercios",
     name: "Pacote mensal para comércios locais",
     description:
-      "Perfil no Google + WhatsApp Business + página/cardápio com botão de WhatsApp + 8 a 12 posts e Reels com IA por mês.",
-    price: "Valor sob consulta",
+      "Perfil no Google organizado + WhatsApp Business configurado + página do comércio com botão de WhatsApp + 8 a 12 posts e Reels com IA por mês. 50% na aprovação e 50% na primeira entrega.",
+    price: "R$ 2.000/mês",
     cta: "Quero conhecer",
     image: "/images/links/pacote-mensal-comercios.svg",
     imageAlt: "Arte do pacote mensal para comércios locais, com fachada de loja",
@@ -246,7 +199,7 @@ export function AgencyLinksPage() {
     if (meta)
       meta.setAttribute(
         "content",
-        "Links de Ederson Almeida e produtos da agência: e-book IA no Trabalho, livro IA no Balcão, pacote de agentes de IA, Lançamento Ponta a Ponta, sprint de implantação e pacote mensal para comércios."
+        "Links de Ederson Almeida e produtos da agência: e-book IA no Trabalho, livro IA no Balcão, Lançamento Ponta a Ponta, sprint de implantação e pacote mensal para comércios."
       );
   }, []);
 
@@ -360,7 +313,7 @@ export function AgencyLinksPage() {
           <p className="eyebrow reveal">Comece por aqui</p>
           <h2 className="reveal">Produtos da agência</h2>
           <p className="sub reveal">
-            Guias, agentes e implantação para o seu negócio vender com IA.
+            Guias, lançamento e implantação para o seu negócio vender com IA.
           </p>
           <div className="grid">
             {PRODUCTS.map((product, index) => {
