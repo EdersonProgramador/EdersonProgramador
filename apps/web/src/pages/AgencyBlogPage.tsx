@@ -19,7 +19,10 @@ import "./agency-blog.css";
  * o sitemap e os metadados a partir dele).
  */
 
-export type BlogArticle = (typeof articlesData)[number];
+export type BlogArticle = (typeof articlesData)[number] & {
+  /** ID do vídeo do YouTube do tema (opcional): player após a introdução. */
+  youtubeId?: string;
+};
 
 export const BLOG_ARTICLES: BlogArticle[] = articlesData;
 const SITE = "https://www.edersonprogramador.com.br";
@@ -280,7 +283,20 @@ export function AgencyBlogArticlePage() {
             "@type": "Organization",
             name: "Ederson Almeida — Agência de IA"
           },
-          mainEntityOfPage: `${SITE}/blog/${article.slug}`
+          mainEntityOfPage: `${SITE}/blog/${article.slug}`,
+          ...(article.youtubeId
+            ? {
+                video: {
+                  "@type": "VideoObject",
+                  name: article.title,
+                  description: article.description,
+                  thumbnailUrl: `https://i.ytimg.com/vi/${article.youtubeId}/hqdefault.jpg`,
+                  uploadDate: article.date,
+                  embedUrl: `https://www.youtube-nocookie.com/embed/${article.youtubeId}`,
+                  contentUrl: `https://youtu.be/${article.youtubeId}`
+                }
+              }
+            : {})
         }
       : undefined
   });
@@ -312,6 +328,31 @@ export function AgencyBlogArticlePage() {
               {paragraph}
             </p>
           ))}
+          {article.youtubeId ? (
+            <figure className="blog-video">
+              <div className="blog-video-frame">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${article.youtubeId}`}
+                  title={`Vídeo: ${article.title}`}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+              </div>
+              <figcaption>
+                Prefere assistir? O mesmo tema em vídeo no canal{" "}
+                <a
+                  href={`https://youtu.be/${article.youtubeId}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  @edersonalmeidaoficial
+                </a>
+                .
+              </figcaption>
+            </figure>
+          ) : null}
           {article.sections.map((section, i) => (
             <section key={section.h}>
               <h2>{section.h}</h2>
