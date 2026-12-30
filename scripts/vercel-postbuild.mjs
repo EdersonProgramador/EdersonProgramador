@@ -158,6 +158,13 @@ function articleBody(a) {
     `<h1>${esc(a.title)}</h1><p>Por <a href="/sobre">Ederson Almeida</a> · ` +
     `<time datetime="${a.date}">${a.date}</time> · ${a.readingMinutes} min de leitura</p>` +
     a.intro.map((t) => `<p>${esc(t)}</p>`).join("") +
+    (a.youtubeId
+      ? `<figure><iframe src="https://www.youtube-nocookie.com/embed/${esc(a.youtubeId)}" ` +
+        `title="Vídeo: ${esc(a.title)}" loading="lazy" allowfullscreen ` +
+        `referrerpolicy="strict-origin-when-cross-origin"></iframe>` +
+        `<figcaption>Prefere assistir? O mesmo tema em vídeo no canal ` +
+        `<a href="https://youtu.be/${esc(a.youtubeId)}">@edersonalmeidaoficial</a>.</figcaption></figure>`
+      : "") +
     sections +
     `<p>${esc(a.cta.text)} <a href="${esc(a.cta.href)}">${esc(a.cta.label)}</a></p></article>` +
     `<footer><a href="/privacidade">Política de Privacidade</a></footer></main>`
@@ -232,7 +239,20 @@ function generateBlog() {
         datePublished: a.date,
         author: { "@type": "Person", name: "Ederson Almeida", url: `${SITE}/sobre` },
         publisher: { "@type": "Organization", name: "Ederson Almeida — Agência de IA" },
-        mainEntityOfPage: `${SITE}/blog/${a.slug}`
+        mainEntityOfPage: `${SITE}/blog/${a.slug}`,
+        ...(a.youtubeId
+          ? {
+              video: {
+                "@type": "VideoObject",
+                name: a.title,
+                description: a.description,
+                thumbnailUrl: `https://i.ytimg.com/vi/${a.youtubeId}/hqdefault.jpg`,
+                uploadDate: a.date,
+                embedUrl: `https://www.youtube-nocookie.com/embed/${a.youtubeId}`,
+                contentUrl: `https://youtu.be/${a.youtubeId}`
+              }
+            }
+          : {})
       },
       bodyHtml: articleBody(a)
     }))
