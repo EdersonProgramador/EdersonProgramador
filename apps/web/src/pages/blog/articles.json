@@ -573,5 +573,198 @@
       "label": "Ver minha página de links",
       "href": "/links"
     }
+  },
+  {
+    "slug": "gemini-helium-o-que-muda-para-pequeno-comercio",
+    "title": "Gemini Helium: a IA mais rápida e barata do Google e o que ela muda para o pequeno comércio",
+    "description": "O Google anunciou o Gemini Helium em 18/12/2026, modelo rápido para tarefas em volume. Entenda o fato, o preço divulgado e como isso pode baratear atendimento e rotina no pequeno negócio.",
+    "category": "Novidades de IA",
+    "date": "2026-12-30",
+    "readingMinutes": 6,
+    "accent": "#2563eb",
+    "accent2": "#7c3aed",
+    "intro": [
+      "Nem toda novidade de inteligência artificial importa para quem tem uma loja, uma oficina ou um salão. Modelo novo costuma vir acompanhado de gráfico difícil e promessa grande. Mas quando o lançamento fala em velocidade e custo menor para tarefas repetidas, vale parar e traduzir: é exatamente esse tipo de tarefa que consome o dia de um pequeno comércio.",
+      "Foi esse o anúncio do Google em 18 de dezembro de 2026, no blog oficial da empresa: o Gemini Helium, um modelo pensado para trabalhos em volume, com resposta mais rápida e custo menor que o modelo anterior da mesma linha. Neste artigo eu separo o fato confirmado da minha leitura prática, para você decidir se isso muda alguma coisa na sua rotina — sem pressa e sem trocar de ferramenta por impulso."
+    ],
+    "sections": [
+      {
+        "h": "O fato: o que o Google anunciou",
+        "p": [
+          "Segundo o blog oficial do Google, publicado em 18/12/2026 e atualizado em 23/12/2026, o Gemini Helium foi lançado para tarefas de alto volume e trabalhos do dia a dia que exigem várias etapas. A empresa afirma que, no nível padrão de raciocínio, ele entrega desempenho comparável ao do Gemini Hydrogen usando mais de 40% menos tokens de saída — token é a unidade que mede quanto texto a IA lê e escreve, e é por ela que o uso via API costuma ser cobrado.",
+          "O preço divulgado pelo Google, conferido em 30/12/2026, é de US$ 1,50 por milhão de tokens de entrada e US$ 7,50 por milhão de tokens de saída, com janela de contexto de 1 milhão de tokens. O modelo começou a ser liberado na API do Gemini, no Google AI Studio, no Gemini para empresas, no aplicativo Gemini e, para assinantes dos planos Google AI Pro e Ultra, no Modo IA da Busca. Disponibilidade e preço podem mudar; o que vale é sempre a página oficial no dia da contratação."
+        ]
+      },
+      {
+        "h": "Traduzindo para a linguagem do balcão",
+        "p": [
+          "Pense em dois funcionários: um especialista caro, que você chama para o problema difícil, e um auxiliar rápido e barato, que resolve o serviço repetido sem travar a fila. A proposta do Helium é ser esse auxiliar. Ele não foi feito para substituir o modelo mais forte nas decisões complexas, e sim para dar conta, com qualidade aceitável e custo menor, daquilo que se repete dezenas de vezes por semana.",
+          "No pequeno comércio, tarefa repetida é o que não falta: responder as mesmas perguntas de horário, endereço e forma de pagamento; transformar anotação bagunçada em descrição de produto; resumir conversa longa com fornecedor; montar a lista de posts da semana a partir das fotos que você já tem. Se cada uma dessas tarefas fica mais rápida e mais barata de automatizar, o dono ganha tempo — e tempo, no balcão, é o recurso mais escasso."
+        ]
+      },
+      {
+        "h": "O que isso muda na prática para o seu negócio",
+        "p": [
+          "Minha leitura, como agência que implanta IA em comércio local, é simples: custo menor por tarefa muda a conta de automatizar. Antes, muita automação só fazia sentido para empresa grande, porque o volume de mensagens pagava a ferramenta. Com modelos rápidos e baratos, responder pergunta frequente, organizar pedidos e gerar rascunho de conteúdo passam a caber no orçamento de quem vende pelo WhatsApp.",
+          "Isso não significa que você precise contratar API amanhã. Para a maioria dos comércios, o caminho continua sendo usar a IA pelo aplicativo, com bons prompts, e só pensar em automação conectada quando o volume de conversa justificar. O lançamento importa porque empurra o preço para baixo em toda a cadeia: ferramentas de atendimento que usam esses modelos tendem a ficar mais acessíveis, e quem já tem a base arrumada — perfil no Google, catálogo, respostas rápidas — aproveita primeiro."
+        ]
+      },
+      {
+        "h": "Cuidados antes de sair usando",
+        "p": [
+          "Primeiro: número de benchmark é número do fabricante, medido nos testes dele. Não é garantia de resultado no seu comércio. Segundo: modelo mais barato não corrige informação errada. Se o catálogo está desatualizado ou o preço mudou e ninguém avisou, a IA responde rápido — e errado. Terceiro: dado de cliente pede cuidado. Nome, telefone e endereço não devem ser colados em qualquer ferramenta sem você saber como ela trata essas informações.",
+          "A regra que eu repito para todo cliente continua valendo: comece por um problema concreto, teste com calma, revise antes de enviar e meça o tempo economizado. IA boa no balcão é IA supervisionada, com a informação certa alimentando a resposta."
+        ],
+        "list": [
+          "Escolha uma tarefa repetida da semana e teste a IA nela por sete dias.",
+          "Revise toda resposta antes de enviar ao cliente nas primeiras semanas.",
+          "Mantenha preço, horário e catálogo atualizados na fonte que a IA consulta.",
+          "Não cole dados pessoais de clientes sem necessidade e sem saber onde ficam."
+        ]
+      },
+      {
+        "h": "Vale a pena acompanhar?",
+        "p": [
+          "Vale, do mesmo jeito que vale acompanhar preço de insumo: sem obsessão, mas sabendo para onde o custo está indo. O Gemini Helium é um sinal de que a IA de uso diário está ficando mais rápida e mais barata, e isso favorece quem já organizou a casa digital. Quem ainda não tem perfil, catálogo e rotina de conteúdo não precisa de modelo novo — precisa da base. Com a base pronta, cada lançamento desses vira economia real, e não só manchete."
+        ]
+      }
+    ],
+    "cta": {
+      "text": "Quer a base pronta para aproveitar a IA sem desperdício? Veja os produtos da agência e comece pelo que cabe no seu momento.",
+      "label": "Ver produtos da agência",
+      "href": "/links"
+    }
+  },
+  {
+    "slug": "5-prompts-para-responder-cliente-sem-perder-tom-humano",
+    "title": "5 prompts para responder cliente sem perder o tom humano",
+    "description": "Cinco modelos de pedido para a IA ajudar a responder clientes com clareza e calor humano: preço, prazo, reclamação, retorno e agradecimento — sempre com revisão antes do envio.",
+    "category": "IA no trabalho",
+    "date": "2026-12-30",
+    "readingMinutes": 6,
+    "accent": "#7c3aed",
+    "accent2": "#059669",
+    "intro": [
+      "Quem atende pelo WhatsApp conhece a cena: a loja cheia, o telefone vibrando e três conversas esperando resposta. A tentação é responder seco, com uma palavra só, ou deixar para depois e perder a venda. A inteligência artificial ajuda justamente aí — não para falar no seu lugar, mas para montar o rascunho da resposta enquanto você atende quem está na frente.",
+      "O segredo está no pedido, o famoso prompt. Pedido vago gera resposta robótica, cheia de frase pronta que nenhum cliente acredita. Pedido bem feito, com contexto e tom definidos, gera texto que parece escrito por você num dia calmo. Abaixo estão cinco modelos que você pode copiar, adaptar ao seu comércio e guardar como resposta rápida. Em todos eles, a última palavra continua sendo sua: leia, ajuste e só então envie."
+    ],
+    "sections": [
+      {
+        "h": "Antes dos prompts: as três regras do tom humano",
+        "p": [
+          "Primeira regra: dê contexto. Diga à IA qual é o seu negócio, quem é o cliente e o que ele perguntou. Segunda: defina o tom com exemplos, não com adjetivo solto. Em vez de pedir texto simpático, mostre uma frase do jeito que você fala. Terceira: proíba o que você não quer — promessa que não pode cumprir, desconto que não autorizou, prazo que não confirmou. IA sem limite inventa; IA com limite ajuda.",
+          "Com essas três regras, qualquer um dos prompts abaixo funciona em qualquer ferramenta de IA que você já use. Troque os trechos entre colchetes pelas informações reais do seu comércio e salve as versões que funcionarem melhor."
+        ]
+      },
+      {
+        "h": "1. Responder pergunta de preço sem espantar",
+        "p": [
+          "Cliente que pergunta preço quer preço, mas também quer saber se vale. O prompt: “Você ajuda no atendimento da minha [loja de roupas] em [Ananindeua]. O cliente perguntou o preço de [camiseta básica]. O valor é [R$ X], aceito [Pix e cartão] e tenho [tamanhos P ao GG]. Escreva uma resposta curta e acolhedora, com o preço logo no início, um benefício concreto do produto e uma pergunta final que convide a continuar a conversa. Não ofereça desconto.”",
+          "A resposta sai com o preço claro, sem enrolação, e termina com pergunta — que é o que mantém a conversa viva. Se o cliente sumir depois disso, pelo menos não foi por falta de informação."
+        ]
+      },
+      {
+        "h": "2. Avisar prazo ou atraso sem perder o cliente",
+        "p": [
+          "Atraso comunicado cedo é profissionalismo; atraso descoberto pelo cliente é reclamação. O prompt: “Preciso avisar que o pedido de [nome do produto] vai atrasar de [data original] para [nova data], porque [motivo simples e verdadeiro]. Escreva uma mensagem honesta, sem desculpa exagerada, assumindo o atraso, confirmando a nova data e oferecendo [alternativa real, se houver]. Tom de quem respeita o tempo do cliente.”",
+          "Repare no detalhe: o motivo precisa ser verdadeiro e simples. A IA escreve bem, mas quem sustenta a relação é você. Nunca peça para ela inventar justificativa."
+        ]
+      },
+      {
+        "h": "3. Responder reclamação com calma",
+        "p": [
+          "Reclamação respondida no calor do momento costuma piorar tudo. Aqui a IA funciona como uma pausa: você cola a reclamação, respira e recebe um rascunho equilibrado. O prompt: “Um cliente reclamou de [resumo da reclamação]. Escreva uma resposta que acolha sem admitir o que ainda não verifiquei, peça as informações necessárias para resolver [número do pedido, foto, data] e diga em quanto tempo retorno com a solução: [prazo real]. Sem frase pronta de call center.”",
+          "Depois de resolver, volte à conversa e feche o ciclo. Cliente que teve problema resolvido com atenção costuma voltar — e indicar."
+        ]
+      },
+      {
+        "h": "4. Retomar conversa que esfriou",
+        "p": [
+          "Muita venda morre no silêncio: o cliente pediu orçamento, você respondeu e ele não voltou. Retomar sem pressionar é arte. O prompt: “Há [três dias] enviei orçamento de [produto/serviço] para um cliente e ele não respondeu. Escreva uma mensagem curta de retorno, sem cobrança, lembrando o benefício principal e deixando a porta aberta. Ofereça responder qualquer dúvida e termine sem urgência falsa.”",
+          "Sem urgência falsa é a parte importante. Nada de “últimas unidades” se não for verdade. Confiança vende mais que pressão, principalmente em comércio de bairro, onde o cliente volta toda semana."
+        ]
+      },
+      {
+        "h": "5. Agradecer e pedir avaliação sem constranger",
+        "p": [
+          "Depois da compra, o agradecimento fecha a experiência e abre a próxima. O prompt: “O cliente acabou de comprar [produto] e saiu satisfeito. Escreva um agradecimento breve e genuíno, com uma dica de uso ou cuidado, e um convite leve para avaliar no Google, deixando claro que só se ele quiser. Nada de pedir cinco estrelas.”",
+          "Pedir avaliação é legítimo; condicionar ou comprar avaliação, não. O convite leve, no momento certo, traz as avaliações verdadeiras que fazem o próximo cliente confiar."
+        ]
+      },
+      {
+        "h": "Como transformar isso em rotina",
+        "p": [
+          "Salve os cinco prompts num bloco de notas e, conforme usar, ajuste as palavras até soarem como você. As respostas que mais se repetem viram respostas rápidas do WhatsApp Business, e aí nem prompt você precisa abrir: dois toques e a mensagem sai, personalizada com o nome do cliente.",
+          "O ganho não é responder mais rápido a qualquer custo. É responder bem mesmo no dia corrido, sem perder o jeito humano que faz o cliente escolher o seu balcão e não o do concorrente. A IA monta o rascunho; quem atende continua sendo você."
+        ]
+      }
+    ],
+    "cta": {
+      "text": "Quer mais modelos prontos para a rotina do comércio? O e-book IA no Trabalho traz 30 prompts para copiar e adaptar, por R$ 27.",
+      "label": "Conhecer o e-book",
+      "href": "/ia-no-trabalho"
+    }
+  },
+  {
+    "slug": "ia-como-funcionario-bem-treinado-no-balcao",
+    "title": "IA como funcionário bem treinado: o que isso muda no balcão",
+    "description": "Tratar a IA como funcionário novo — com treinamento, limite e supervisão — muda o resultado no pequeno comércio. Entenda a ideia central do livro IA no Balcão e como aplicar.",
+    "category": "Livro",
+    "date": "2026-12-30",
+    "readingMinutes": 6,
+    "accent": "#0891b2",
+    "accent2": "#f59e0b",
+    "intro": [
+      "Quando um funcionário novo entra na loja, ninguém entrega a chave do caixa no primeiro dia. Você mostra onde fica cada produto, explica como atender, acompanha as primeiras vendas e corrige o que sair do padrão. Só depois de treinado é que ele atende sozinho — e mesmo assim, com você por perto.",
+      "Com inteligência artificial, muita gente faz o contrário: abre a ferramenta, faz uma pergunta qualquer, recebe uma resposta genérica e conclui que IA não serve para o negócio dela. O problema raramente é a ferramenta. É a falta de treinamento. Essa é a ideia central que eu desenvolvo no livro IA no Balcão: IA rende quando é tratada como funcionário bem treinado, com função clara, informação certa e supervisão de quem conhece o cliente."
+    ],
+    "sections": [
+      {
+        "h": "Funcionário sem treinamento erra com confiança",
+        "p": [
+          "Imagine o funcionário novo que não sabe o preço, não conhece o estoque e, mesmo assim, responde ao cliente sem hesitar. Ele não é mau funcionário; ele só não foi treinado — e a confiança dele engana. A IA faz igual: sem informação do seu comércio, ela completa as lacunas com o que parece plausível. Inventa prazo, sugere desconto que você não dá, descreve produto que você não vende.",
+          "Por isso o primeiro passo nunca é a pergunta esperta. É o material de treinamento: lista de produtos com preço, formas de pagamento, horário, área de entrega, política de troca e o jeito que você gosta de atender. Com esse material na mão, a mesma IA que inventava passa a responder dentro da realidade da sua loja."
+        ]
+      },
+      {
+        "h": "Defina a função antes de delegar a tarefa",
+        "p": [
+          "Funcionário bom tem função definida: um cuida do caixa, outro da vitrine, outro das entregas. Com IA, a lógica é a mesma. Em vez de pedir “me ajuda no marketing”, defina cargos: a IA que rascunha respostas de atendimento, a que monta a legenda do post a partir da foto, a que resume a conversa com o fornecedor e aponta o que decidir.",
+          "Cargo definido tem limite definido. A IA do atendimento não promete desconto; a do conteúdo não inventa promoção; a do resumo não decide compra por você. Limite claro é o que separa ajuda de risco — e é o que permite delegar sem medo, porque você sabe exatamente onde a autonomia dela termina."
+        ]
+      },
+      {
+        "h": "Supervisão no começo, autonomia com o tempo",
+        "p": [
+          "Nenhum dono sensato deixa o funcionário novo fechar venda grande sem conferir. Com IA, comece revisando tudo: cada resposta antes do envio, cada legenda antes do post, cada resumo antes da decisão. Essa revisão não é perda de tempo; é o treinamento acontecendo. Cada correção que você faz ensina o padrão — e, salvando as versões aprovadas, você monta a biblioteca de respostas e textos do seu comércio.",
+          "Com o tempo, as tarefas repetidas e de baixo risco ganham autonomia: a resposta de horário, o agradecimento padrão, o rascunho da lista de compras. As decisões que mexem com dinheiro e reputação continuam passando por você. Autonomia em camadas é como qualquer equipe boa funciona, seja ela de pessoas, seja de IA."
+        ]
+      },
+      {
+        "h": "O que muda no dia a dia do balcão",
+        "p": [
+          "Na prática, muda a distribuição do seu tempo. O atendimento repetido deixa de roubar a manhã; o conteúdo da semana sai de um roteiro, não do improviso da sexta-feira; a conversa longa com fornecedor vira resumo de meia página com os pontos de decisão destacados. Você continua sendo quem vende, quem decide e quem conhece o cliente pelo nome — só que sem gastar energia no que é repetição.",
+          "Também muda a qualidade do que sai da loja. Resposta revisada tem tom consistente, preço certo e próximo passo claro. Post com roteiro tem começo, meio e convite. É a diferença entre comércio que depende do humor do dia e comércio com processo — e processo é o que permite crescer sem contratar uma equipe inteira de uma vez."
+        ]
+      },
+      {
+        "h": "Comece pequeno, treine bem",
+        "p": [
+          "Não tente automatizar a loja inteira numa semana. Escolha uma função, treine com o material real do seu comércio, supervisione por alguns dias e só então amplie. Quem começa pequeno constrói confiança na ferramenta e, principalmente, constrói o acervo de textos, respostas e rotinas que fazem a IA trabalhar do seu jeito.",
+          "IA não substitui o dono que conhece o cliente, o bairro e o produto. Ela substitui a repetição que cansava esse dono. Tratada como funcionário bem treinado, ela vira o que todo pequeno comércio precisa: ajuda boa, no ritmo do balcão, sem folha de pagamento nova."
+        ],
+        "list": [
+          "Separe o material de treinamento: produtos, preços, pagamentos, horários e políticas.",
+          "Defina uma função por vez, com limite claro do que a IA pode e não pode prometer.",
+          "Revise tudo no começo e salve as versões aprovadas como padrão da loja.",
+          "Amplie a autonomia só nas tarefas repetidas e de baixo risco."
+        ]
+      }
+    ],
+    "cta": {
+      "text": "Essa forma de pensar a IA no comércio está desenvolvida no livro IA no Balcão, de Ederson Almeida, à venda na Amazon por R$ 29,90 em e-book Kindle.",
+      "label": "Ver na Amazon",
+      "href": "https://www.amazon.com.br/dp/B0HWF4NMJJ"
+    }
   }
 ]
