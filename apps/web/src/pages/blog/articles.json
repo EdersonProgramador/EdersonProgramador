@@ -769,5 +769,197 @@
       "label": "Ver na Amazon",
       "href": "https://www.amazon.com.br/dp/B0HWF4NMJJ"
     }
+  },
+  {
+    "slug": "muse-image-2-video-2-meta-pequeno-comercio",
+    "title": "Muse Image 2 e Video 2: o que a novidade da Meta muda para o pequeno comércio",
+    "description": "A Meta anunciou os modelos Muse Image 2 e Muse Video 2 para criar e editar imagens e vídeos. Entenda o fato confirmado, onde os recursos aparecem e como um pequeno comércio pode testar sem perder a identidade.",
+    "category": "Novidades de IA",
+    "date": "2026-12-31",
+    "readingMinutes": 6,
+    "accent": "#2563eb",
+    "accent2": "#db2777",
+    "intro": [
+      "Produzir imagem e vídeo deixou de ser tarefa só de quem tem equipe de marketing. A Meta anunciou, em 16 de dezembro de 2026, no seu canal oficial de notícias, os modelos Muse Image 2 e Muse Video 2, voltados à criação e edição de imagens e vídeos dentro do Muse e do Meta AI. A própria empresa cita criadores e pequenos negócios como público que pode usar as ferramentas para produzir anúncios e conteúdo e compartilhar nos seus canais.",
+      "Neste artigo eu separo o que foi confirmado pela Meta do que é leitura prática para o balcão. A ideia não é correr atrás de toda novidade, e sim entender onde esse tipo de ferramenta economiza tempo de verdade — e onde ela pode atrapalhar se for usada sem critério. Fonte consultada em 31/12/2026: anúncio oficial da Meta, “Tell Your Story With New Muse Image and Video Features”, publicado em 16/12/2026."
+    ],
+    "sections": [
+      {
+        "h": "O que a Meta anunciou, sem exagero",
+        "p": [
+          "Segundo o anúncio oficial, o Muse Video 2 gera clipes individuais de até 30 segundos, com áudio sincronizado ao que acontece na cena. Para histórias mais longas, a ferramenta pode criar clipes de várias cenas e juntá-los. Também é possível estender um clipe gerando novo trecho que mantém movimento, iluminação e áudio, e usar uma imagem ou vídeo de referência para preservar personagens e estilo entre cenas.",
+          "Já o Muse Image 2 melhora a geração e a edição de imagens no Muse e no Meta AI, com mais realismo, segundo a empresa. A Meta afirma ainda que os modelos vão alimentar a geração de imagens no Advantage+ creative e a geração de vídeo no Ads Creative Studio, ferramentas de anúncio da própria plataforma. Preço e condições comerciais específicas para pequenos negócios não foram detalhados no anúncio consultado, então qualquer decisão de uso precisa conferir o que aparece na sua conta."
+        ]
+      },
+      {
+        "h": "Onde os recursos aparecem",
+        "p": [
+          "O anúncio diz que os novos modelos estão chegando a Instagram, Edits, WhatsApp e Messenger. No Instagram, a proposta inclui transformar uma foto em vídeo curto estilizado para Stories. No Edits, novos efeitos a partir dos modelos. No WhatsApp, Messenger e Instagram Direct, o novo modelo de imagem melhora a criação e edição dentro da conversa com o Meta AI.",
+          "Para o pequeno comércio, o ponto prático é simples: a criação de conteúdo está migrando para dentro dos aplicativos que o dono já usa para atender e vender. Isso reduz o atrito de aprender uma ferramenta nova do zero, mas não elimina a necessidade de conferir o resultado antes de publicar. Disponibilidade pode variar por conta, região e versão do aplicativo; o que vale é o que estiver liberado no seu aparelho."
+        ]
+      },
+      {
+        "h": "O que isso muda para o seu comércio",
+        "p": [
+          "Na minha leitura, muda principalmente o custo de testar formatos. Um comércio que nunca fez vídeo pode transformar a foto de um produto em um clipe curto para Stories, variar o fundo de uma imagem de divulgação ou montar uma sequência simples de cenas mostrando o serviço. Antes, isso exigia gravação, edição e tempo; agora, parte desse caminho pode começar com uma descrição e uma foto de referência.",
+          "Isso não significa que o conteúdo fica bom automaticamente. Vídeo gerado sem direção costuma sair genérico, e genérico não vende comércio local: o cliente compra de quem ele reconhece. A ferramenta acelera a produção, mas a escolha do que mostrar — fachada, produto real, bastidor, rosto de quem atende — continua sendo decisão do dono."
+        ]
+      },
+      {
+        "h": "Como testar sem perder a identidade",
+        "p": [
+          "Comece por um teste pequeno e comparável. Pegue uma foto real de um produto ou do ambiente e peça uma variação curta para Stories, mantendo o produto reconhecível. Confira três coisas antes de publicar: o produto continua igual ao que você vende, o texto ou preço exibido está correto e o resultado parece com a sua loja, não com uma loja qualquer.",
+          "Evite gerar imagem de produto que você não tem, prometer resultado que não entrega ou usar rosto de pessoa real sem autorização. A Meta informa que imagens e vídeos gerados no Muse ou no Meta AI carregam o Content Seal, marca d'água invisível que ajuda a identificar conteúdo gerado por IA nos aplicativos da empresa. Transparência com o cliente continua sendo regra da casa, com ou sem marca."
+        ],
+        "list": [
+          "Teste com foto real do seu produto, não com produto inventado",
+          "Confira preço, texto e detalhes antes de publicar",
+          "Mantenha cores, logo e jeito de falar da sua loja",
+          "Compare o desempenho com um post comum antes de escalar"
+        ]
+      },
+      {
+        "h": "O que não muda",
+        "p": [
+          "Não muda a base: perfil no Google atualizado, catálogo no WhatsApp organizado, atendimento que responde e oferta clara. Ferramenta de imagem e vídeo entra depois dessa fundação, como acelerador de conteúdo. Comércio que pula a base e aposta só no vídeo bonito continua difícil de encontrar e de comprar.",
+          "Também não muda a necessidade de constância. Um vídeo isolado, por melhor que seja, não constrói presença. O ganho real aparece quando a ferramenta entra numa rotina simples: conteúdo toda semana, sempre ligado ao que a loja vende e ao atendimento que recebe o cliente depois do clique."
+        ]
+      }
+    ],
+    "cta": {
+      "text": "Quer a base pronta — perfil, catálogo e página de link — para o conteúdo ter para onde levar o cliente? Veja os produtos da agência.",
+      "label": "Ver produtos da agência",
+      "href": "/links"
+    }
+  },
+  {
+    "slug": "acessos-e-fotos-antes-da-implantacao",
+    "title": "Os acessos e fotos que o comércio precisa separar antes da implantação",
+    "description": "Implantação rápida depende de material separado antes: acessos, fotos, lista de produtos e informações da loja. Veja o checklist completo para não travar os 72 horas do sprint.",
+    "category": "Implantação",
+    "date": "2026-12-31",
+    "readingMinutes": 6,
+    "accent": "#059669",
+    "accent2": "#2563eb",
+    "intro": [
+      "Quando um comércio contrata uma implantação digital rápida, o prazo de entrega quase nunca trava na parte técnica. Trava no material: senha que ninguém lembra, foto que está no celular de outra pessoa, lista de produtos sem preço, horário que ninguém confirmou. O trabalho de montar perfil no Google, catálogo no WhatsApp e página de link é direto; o que consome dia é caçar informação.",
+      "Este artigo é o checklist do que separar antes de começar, para a implantação andar no ritmo prometido. Vale para quem vai contratar o Sprint de 72 horas e também para quem vai arrumar a casa sozinho: a lógica é a mesma, só muda quem executa."
+    ],
+    "sections": [
+      {
+        "h": "Acessos: o que precisa estar na mão",
+        "p": [
+          "Separe o acesso à conta Google que vai administrar o Perfil da Empresa — de preferência uma conta do comércio, não a conta pessoal de um funcionário que pode sair amanhã. Se já existe um perfil criado e ninguém sabe quem é o dono, isso precisa ser resolvido antes, porque perfil sem dono não se edita, não se responde avaliação e não se atualiza horário.",
+          "No WhatsApp, o número comercial precisa estar ativo no aparelho que vai atender, com o WhatsApp Business instalado. Se o número vai mudar, decida antes: trocar de número depois de divulgar catálogo e link significa refazer divulgação. Senha e código de verificação nunca vão por mensagem para terceiros; o acesso se faz com o dono presente ou por convite de administrador, conforme a plataforma."
+        ],
+        "list": [
+          "Conta Google do comércio, com acesso confirmado",
+          "Dono do Perfil da Empresa identificado, se já existir",
+          "Número comercial ativo no WhatsApp Business",
+          "Instagram e Facebook da loja, se forem entrar na página de link"
+        ]
+      },
+      {
+        "h": "Fotos: o mínimo que sustenta perfil e catálogo",
+        "p": [
+          "Foto de celular bem tirada resolve. O que o perfil e o catálogo precisam é de imagem clara, com luz do dia, sem filtro pesado e mostrando o que o cliente vai encontrar: fachada com a placa legível, interior organizado, equipe atendendo se houver autorização, e os produtos ou serviços principais um a um.",
+          "Para o catálogo, cada item pede foto própria, de preferência em fundo limpo e sempre no mesmo padrão. Foto baixada da internet de produto parecido é problema: o cliente recebe uma coisa, viu outra, e a avaliação negativa vem com razão. Se o produto é seu, a foto tem que ser dele."
+        ],
+        "list": [
+          "Fachada durante o dia, placa visível",
+          "Interior e balcão de atendimento",
+          "Produtos principais, um por foto",
+          "Serviços em execução, com autorização de quem aparece"
+        ]
+      },
+      {
+        "h": "Informações da loja, decididas antes",
+        "p": [
+          "Nome exato da loja, endereço completo com ponto de referência, horário de funcionamento de cada dia, formas de pagamento aceitas, área e taxa de entrega se houver, e política simples de troca. Parece óbvio, mas é aqui que a implantação espera resposta: cada item não decidido vira uma pergunta, e cada pergunta vira um dia de atraso quando o dono está no balcão.",
+          "Decida também o que entra primeiro. Catálogo completo de uma vez raramente é o melhor começo; os itens que mais vendem e os que mais geram pergunta no WhatsApp são o núcleo. O restante entra depois, com a estrutura já no ar e vendendo."
+        ]
+      },
+      {
+        "h": "Lista de produtos com preço, sem achismo",
+        "p": [
+          "Para cada item do catálogo: nome curto e claro, descrição de uma ou duas linhas dizendo o que é e para quem serve, preço vigente ou faixa quando o preço depende de avaliação, e variações que mudam o valor, como tamanho e sabor. Preço desatualizado no catálogo gera conversa que começa com desconfiança.",
+          "Se algum item não tem preço fechado, escreva isso na descrição e diga como o cliente pede orçamento. Transparência sobre o que é fixo e o que é sob consulta economiza mais tempo do que esconder o preço e responder a mesma pergunta trinta vezes."
+        ]
+      },
+      {
+        "h": "Como o material separado muda o prazo",
+        "p": [
+          "Com acessos, fotos e informações prontos, a implantação vira execução: perfil configurado e verificado, catálogo montado, respostas rápidas salvas, página de link publicada e primeiros posts no ar. É esse o desenho do Sprint: implantação única em até 72 horas depois que acessos e fotos são entregues, sem mensalidade obrigatória.",
+          "Sem o material, nenhum prazo se sustenta — nem com agência, nem sozinho. Por isso o checklist vem antes da contratação, não depois. Quem separa tudo numa tarde entrega a loja pronta para ser encontrada, e o tempo que sobra vai para atender quem chega."
+        ]
+      }
+    ],
+    "cta": {
+      "text": "O Sprint de implantação monta Google, WhatsApp Business com catálogo, página de link e os primeiros posts em até 72 horas após acessos e fotos, por R$ 497 no Pix, sem mensalidade obrigatória.",
+      "label": "Conhecer o Sprint",
+      "href": "/links"
+    }
+  },
+  {
+    "slug": "perguntas-frequentes-no-perfil-do-google",
+    "title": "Perguntas frequentes no perfil do Google: responda antes de o cliente perguntar",
+    "description": "As dúvidas que se repetem no WhatsApp podem ser respondidas no próprio perfil do Google. Veja quais perguntas priorizar, como escrever respostas curtas e manter tudo atualizado.",
+    "category": "Google para comércios",
+    "date": "2026-12-31",
+    "readingMinutes": 5,
+    "accent": "#d97706",
+    "accent2": "#0891b2",
+    "intro": [
+      "Todo comércio tem um conjunto de perguntas que se repete todos os dias: abre no sábado, entrega no bairro tal, aceita Pix, tem estacionamento, precisa agendar. Cada vez que essa pergunta chega no WhatsApp, alguém para o que está fazendo para responder a mesma coisa. Parte dessas dúvidas pode ser respondida antes, no próprio perfil do Google, onde o cliente já está olhando antes de chamar.",
+      "Este artigo mostra como transformar as perguntas repetidas do atendimento em respostas públicas no perfil, com texto curto e atualizado. Não é truque de posicionamento: é economia de tempo e cliente chegando mais decidido."
+    ],
+    "sections": [
+      {
+        "h": "Comece pelas perguntas que você já responde",
+        "p": [
+          "A fonte da pauta é o seu próprio atendimento. Abra as conversas recentes do WhatsApp e anote as dúvidas que aparecem mais de uma vez. Em geral são cinco a oito temas: horário, entrega, pagamento, agendamento, localização, prazo e troca. São essas que merecem resposta pública, porque são as que travam a decisão de quem está comparando lojas no Google.",
+          "Evite inventar pergunta que ninguém faz só para encher o perfil. Resposta pública boa é a que o cliente reconhece como a dúvida dele. Se a pergunta nunca chegou no atendimento, ela provavelmente não é prioridade."
+        ]
+      },
+      {
+        "h": "Escreva resposta curta, completa e sem enrolação",
+        "p": [
+          "Resposta de perfil se lê em segundos, na tela do celular, muitas vezes na rua. Vá direto: primeiro a resposta, depois o detalhe. Em vez de contar a história da loja, diga o horário, a área de entrega e a taxa, ou o que precisa para agendar. Se houver exceção, como horário diferente em feriado, mencione onde conferir a atualização.",
+          "Use as palavras que o cliente usa. Quem procura “entrega no Jardim Amazônia” precisa ler esse nome na resposta, não uma descrição genérica de “atendemos a região”. Linguagem concreta ajuda o cliente a decidir e ajuda o Google a entender o que a sua loja faz."
+        ],
+        "list": [
+          "Resposta na primeira frase, detalhe depois",
+          "Nomes reais de bairros, serviços e produtos",
+          "Preço ou faixa quando for fixo; quando não for, diga como pedir orçamento",
+          "Nada de promessa que a loja não cumpre todos os dias"
+        ]
+      },
+      {
+        "h": "Onde essas respostas vivem no perfil",
+        "p": [
+          "As respostas aparecem em diferentes pontos do perfil: na descrição da empresa, nos serviços cadastrados, nos posts e na seção de perguntas e respostas, quando disponível para a sua categoria. O importante não é decorar o nome de cada campo, e sim garantir que a informação esteja no perfil de forma consistente, sem contradição entre um campo e outro.",
+          "Horário errado em um lugar e certo em outro é o erro clássico. Antes de publicar respostas novas, confira o básico: horário de cada dia, telefone e WhatsApp clicáveis, endereço e categoria principal. Resposta frequente não compensa informação principal errada."
+        ]
+      },
+      {
+        "h": "Mantenha vivo: pergunta nova vira resposta nova",
+        "p": [
+          "Perfil parado envelhece. Quando uma dúvida nova começar a se repetir no atendimento, ela entra na lista de respostas públicas. Quando preço, horário ou área de entrega mudar, a resposta correspondente muda no mesmo dia. Esse cuidado leva minutos e evita o cliente que chega com informação velha e sai frustrado.",
+          "Vale revisar o conjunto uma vez por mês, junto com fotos e posts. É o tipo de manutenção que cabe na rotina de quem atende sozinho e que, somada, faz o perfil trabalhar como um funcionário que responde o básico a qualquer hora, inclusive com a loja fechada."
+        ]
+      },
+      {
+        "h": "O que esperar, sem promessa",
+        "p": [
+          "Responder perguntas frequentes não garante posição no Google nem venda automática. O que faz, de forma verificável no seu dia, é reduzir pergunta repetida no WhatsApp e aumentar a chance de o cliente chamar já sabendo horário, entrega e pagamento. Conversa que começa decidida fecha mais rápido e consome menos do seu tempo.",
+          "Se o perfil ainda não existe ou está incompleto, a ordem é: primeiro a fundação — perfil verificado, catálogo e página de link — depois o refinamento das respostas. É essa fundação que a implantação organiza de uma vez, para o refinamento virar rotina simples, não projeto parado."
+        ]
+      }
+    ],
+    "cta": {
+      "text": "Quer o perfil, o catálogo e a página de link montados de uma vez para depois só manter? Veja o Sprint e os demais produtos da agência.",
+      "label": "Ver produtos da agência",
+      "href": "/links"
+    }
   }
 ]
