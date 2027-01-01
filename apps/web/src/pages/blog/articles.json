@@ -962,5 +962,192 @@
       "label": "Ver produtos da agência",
       "href": "/links"
     }
+  },
+  {
+    "slug": "revisar-perfil-e-catalogo-no-primeiro-dia-do-ano",
+    "title": "O que revisar no seu perfil e no catálogo no primeiro dia do ano",
+    "description": "Horário, telefone, preços e fotos envelhecem sem avisar. Veja a revisão de começo de ano que evita cliente perdido por informação velha no Google e no WhatsApp.",
+    "category": "Pacote mensal",
+    "date": "2027-01-01",
+    "readingMinutes": 5,
+    "accent": "#4f46e5",
+    "accent2": "#059669",
+    "intro": [
+      "O primeiro dia do ano é um bom momento para uma tarefa chata e valiosa: conferir se o que o cliente lê sobre a sua loja continua verdade. Horário de funcionamento, telefone, área de entrega, preço no catálogo e foto da fachada são informações que mudam na vida real e esquecem de mudar na internet. Cada divergência custa uma conversa, um deslocamento perdido ou uma venda que nem chega a começar.",
+      "Esta revisão não exige ferramenta nova nem tarde inteira. Com o celular na mão e uma lista curta, você confere os pontos que o cliente realmente usa para decidir. É o tipo de manutenção que, repetida todo mês, mantém a presença digital confiável — e é exatamente o trabalho recorrente que um pacote mensal organiza para quem não tem tempo de lembrar sozinho."
+    ],
+    "sections": [
+      {
+        "h": "Comece pelo que faz o cliente desistir",
+        "p": [
+          "Antes de pensar em foto bonita, confira os dados que encerram a decisão: horário de cada dia da semana, endereço, telefone e WhatsApp clicáveis e formas de pagamento aceitas. Se a loja passou a fechar mais cedo, mudou o número ou parou de aceitar uma forma de pagamento, o perfil precisa dizer isso hoje, não quando alguém reclamar.",
+          "Faça o teste como cliente: pesquise o nome da loja no Google, toque no botão de ligar e no de mensagem e veja para onde cada um leva. Número antigo que ninguém atende é um dos erros mais comuns e mais silenciosos, porque o cliente que não consegue falar raramente avisa — ele simplesmente chama o concorrente."
+        ],
+        "list": [
+          "Horário de segunda a domingo, incluindo feriado próximo",
+          "Telefone e WhatsApp que realmente atendem",
+          "Endereço e ponto de referência corretos",
+          "Formas de pagamento e área de entrega atualizadas"
+        ]
+      },
+      {
+        "h": "Catálogo: preço velho é promessa quebrada",
+        "p": [
+          "No catálogo do WhatsApp, o risco maior é o item que continua à venda sem existir, ou com preço do ano passado. O cliente monta o pedido, chama no atendimento e descobre que aquele produto acabou ou custa mais. A conversa começa com frustração, e a loja perde a confiança justamente no momento em que deveria fechar.",
+          "Passe item por item nos mais pedidos: nome claro, preço vigente, foto que mostra o produto real e descrição com tamanho, prazo ou condição quando isso influencia a compra. Produto sazonal de dezembro que não volta agora deve sair da vitrine ou ser marcado como indisponível. Catálogo enxuto e verdadeiro vende melhor que catálogo grande e desatualizado."
+        ]
+      },
+      {
+        "h": "Fotos e descrição contam a loja de hoje",
+        "p": [
+          "Foto de fachada antiga, com placa trocada ou pintura nova, faz o cliente passar na frente sem reconhecer a loja. Foto de interior vazia ou escura passa impressão de comércio parado. A revisão de janeiro pede poucas fotos novas, feitas com luz do dia: fachada como ela está, interior organizado e os produtos ou serviços que você quer vender neste começo de ano.",
+          "Na descrição da empresa, troque frases genéricas por informação concreta: o que vende, para quem, em que bairro atende e o que diferencia o atendimento. Se algum serviço novo entrou ou algum antigo saiu, a descrição acompanha. Texto curto e verdadeiro ajuda o cliente a decidir e ajuda o Google a entender o que a loja faz."
+        ]
+      },
+      {
+        "h": "Transforme a revisão em rotina mensal",
+        "p": [
+          "Revisão boa uma vez por ano resolve janeiro; o resto do ano continua mudando preço, horário e estoque. Por isso vale transformar a lista em rotina mensal de poucos minutos: conferir horário e contato, atualizar catálogo, responder avaliações novas e publicar um post simples com o que a loja tem de novo.",
+          "Quem atende sozinho sabe que o problema não é saber o que fazer, é lembrar e ter tempo no meio do balcão. É essa constância que o pacote mensal de R$ 2.000/mês entrega: perfil, WhatsApp Business, página de link e conteúdo recorrente cuidados de forma organizada, sem você precisar contratar equipe. Se a base ainda nem existe, o primeiro passo é montar essa fundação de uma vez e só depois manter."
+        ]
+      },
+      {
+        "h": "O que esperar, sem promessa",
+        "p": [
+          "Revisar perfil e catálogo não garante posição no Google nem venda automática. O ganho verificável é outro: menos cliente perdido por informação errada, menos conversa começando com correção de preço e mais gente chamando já sabendo horário, entrega e pagamento.",
+          "Comece hoje pelos quatro itens da lista, corrija o que estiver velho e anote a data da revisão. Presença digital confiável não é projeto de uma vez só: é manutenção pequena e repetida, igual à vitrine física que você arruma antes de abrir a loja."
+        ]
+      }
+    ],
+    "cta": {
+      "text": "Quer perfil, catálogo e conteúdo cuidados todo mês sem virar mais uma tarefa no seu balcão? Conheça o pacote mensal de R$ 2.000/mês e os demais produtos da agência.",
+      "label": "Ver produtos da agência",
+      "href": "/links"
+    }
+  },
+  {
+    "slug": "etiquetas-whatsapp-funil-simples-quem-atende-sozinho",
+    "title": "Etiquetas no WhatsApp: o funil simples de quem atende sozinho",
+    "description": "Sem etiqueta, conversa importante se perde no meio das outras. Veja um conjunto enxuto de etiquetas para saber quem pediu preço, quem espera retorno e quem já comprou.",
+    "category": "WhatsApp Business",
+    "date": "2027-01-01",
+    "readingMinutes": 5,
+    "accent": "#059669",
+    "accent2": "#f59e0b",
+    "intro": [
+      "Quem atende sozinho no WhatsApp conhece a cena: no fim do dia, a lista de conversas virou uma pilha. Alguém pediu preço de manhã e ficou sem retorno, outro prometeu confirmar o pedido, um terceiro já pagou e espera a entrega. Sem um jeito visual de separar essas situações, o atendimento depende da memória — e memória, com balcão cheio, falha.",
+      "As etiquetas do WhatsApp Business resolvem isso com um funil simples, montado em minutos. Neste artigo, um conjunto enxuto de etiquetas pensado para comércio pequeno, como aplicar sem burocracia e o erro que faz a etiqueta virar enfeite em vez de ferramenta."
+    ],
+    "sections": [
+      {
+        "h": "Poucas etiquetas, cada uma com uma ação",
+        "p": [
+          "O erro mais comum é criar etiqueta demais: uma para cada produto, bairro e situação imaginável. Em uma semana ninguém lembra o que cada cor significa e o sistema morre. Funil bom tem poucas etapas, e cada etapa responde a uma pergunta prática: o que eu preciso fazer com esta conversa agora?",
+          "Um conjunto que funciona para a maioria dos comércios tem cinco etiquetas: Novo contato, Pediu preço, Aguardando cliente, Pedido fechado e Pós-venda. Se o seu atendimento tem entrega ou agendamento, troque ou acrescente uma etapa só, como Aguardando entrega. Mais que seis etiquetas costuma ser sinal de complicação, não de organização."
+        ],
+        "list": [
+          "Novo contato: chamou e ainda não foi atendido por completo",
+          "Pediu preço: recebeu valor e precisa de retorno",
+          "Aguardando cliente: a bola está com ele, com data para retomar",
+          "Pedido fechado: pagou ou confirmou, falta entregar ou executar",
+          "Pós-venda: comprou, merece agradecimento e convite para avaliar"
+        ]
+      },
+      {
+        "h": "Etiqueta se aplica no fim da conversa, não depois",
+        "p": [
+          "O hábito que sustenta o funil é simples: antes de sair de uma conversa, aplique ou troque a etiqueta conforme o próximo passo. Pediu preço e você respondeu? Etiqueta Pediu preço. Cliente disse que vai pensar? Aguardando cliente. Fechou e pagou? Pedido fechado. Leva segundos e elimina a revisão noturna da pilha inteira.",
+          "Quando uma conversa muda de etapa, troque a etiqueta em vez de acumular várias. Conversa com três etiquetas não diz qual é a ação de agora. A regra é uma etiqueta principal por conversa: a que representa o próximo passo. O histórico continua na conversa; a etiqueta só aponta o que fazer."
+        ]
+      },
+      {
+        "h": "Retorno com hora marcada, sem pressionar",
+        "p": [
+          "Etiqueta Pediu preço sem retorno é dinheiro parado. Reserve dois momentos curtos do dia — por exemplo, no meio da tarde e antes de fechar — para abrir só as conversas dessa etiqueta e mandar uma mensagem breve e útil: confirmar se ficou alguma dúvida, lembrar o prazo ou a condição que já foi combinada, sem inventar urgência que não existe.",
+          "Mensagem de retorno boa ajuda a decidir, não encurrala. Pergunte se a pessoa quer que você reserve, se prefere outra opção ou se ficou alguma dúvida sobre entrega e pagamento. Quem não quer, responde que não; quem estava só ocupado, agradece o lembrete. Nos dois casos, a conversa sai do limbo e a etiqueta muda."
+        ]
+      },
+      {
+        "h": "Pós-venda: a etiqueta que traz a próxima venda",
+        "p": [
+          "Depois da entrega, mova a conversa para Pós-venda e mande um agradecimento curto, perguntando se deu tudo certo. Se a resposta for positiva, esse é o momento natural de pedir uma avaliação no Google, com o link pronto para tocar. Avaliação pedida na hora certa, para cliente satisfeito, vale mais que qualquer campanha de pedido genérico.",
+          "Guarde também quem comprou e sumiu há semanas: uma mensagem ocasional, relevante e sem disparo em massa para quem nunca pediu contato. Etiqueta não autoriza spam; ela organiza o relacionamento com quem já conversou com a loja. Respeitar quem não quer receber mensagem faz parte do atendimento profissional."
+        ]
+      },
+      {
+        "h": "Comece hoje com as conversas abertas",
+        "p": [
+          "Não tente etiquetar o histórico inteiro. Comece pelas conversas dos últimos dias que ainda pedem alguma ação e aplique o conjunto de cinco etiquetas. Em uma semana de uso consistente, você passa a enxergar o atendimento como funil: quantos pediram preço, quantos esperam retorno e quantos fecharam.",
+          "Esse enxergar muda a rotina de quem atende sozinho, porque o dia começa com uma lista clara em vez de uma pilha. Se o WhatsApp ainda está sem catálogo, saudação e respostas rápidas, vale montar a base completa de uma vez: é o que o Sprint de implantação organiza junto do perfil no Google e da página de link."
+        ]
+      }
+    ],
+    "cta": {
+      "text": "Quer o WhatsApp Business configurado com catálogo, saudação e respostas rápidas, junto do Google e da página de link? Conheça o Sprint de implantação por R$ 497 no Pix.",
+      "label": "Conhecer o Sprint",
+      "href": "/links"
+    }
+  },
+  {
+    "slug": "resumir-conversa-com-fornecedor-com-ia",
+    "title": "Como resumir conversa com fornecedor e decidir sem achismo",
+    "description": "Conversa longa com fornecedor esconde preço, prazo e condição. Veja como usar IA para resumir, comparar propostas e decidir com os números na frente.",
+    "category": "IA no trabalho",
+    "date": "2027-01-01",
+    "readingMinutes": 5,
+    "accent": "#7c3aed",
+    "accent2": "#0891b2",
+    "intro": [
+      "Negociar com fornecedor pelo WhatsApp é prático e perigoso ao mesmo tempo. A conversa mistura preço, prazo, condição de pagamento, foto de produto e assunto pessoal, tudo na mesma tela. Na hora de decidir, o dono do comércio rola a conversa para cima tentando lembrar o que foi combinado — e decide no achismo, com risco de lembrar errado justamente o número que importa.",
+      "A inteligência artificial ajuda nessa tarefa de um jeito simples e seguro: resumir a conversa em tópicos claros e montar a comparação entre propostas. Neste artigo, o passo a passo para fazer isso sem expor dado sensível e sem deixar a IA decidir por você."
+    ],
+    "sections": [
+      {
+        "h": "Primeiro, separe o que pode ir para a IA",
+        "p": [
+          "Antes de colar qualquer conversa em uma ferramenta de IA, retire o que não precisa sair da loja: dados pessoais de clientes, documentos, senhas e informações bancárias nunca entram. Para resumir negociação, o que importa é preço, quantidade, prazo, frete e condição de pagamento — e isso pode ser copiado sem expor ninguém.",
+          "Se a conversa tiver nome e telefone do fornecedor, você pode manter só o nome da empresa ou trocar por Fornecedor A e Fornecedor B. Esse cuidado leva um minuto e transforma a IA em assistente de organização, sem transformar a sua negociação em dado espalhado."
+        ]
+      },
+      {
+        "h": "Peça o resumo no formato de decisão",
+        "p": [
+          "Resumo bom não é texto corrido: é lista conferível. Peça para a IA organizar a conversa em tópicos fixos — produto e quantidade, preço unitário e total, frete, prazo de entrega, condição de pagamento, validade da proposta e pontos que ficaram em aberto. Com esse formato, qualquer proposta nova entra no mesmo molde e a comparação fica visual.",
+          "Um pedido simples funciona: resuma esta conversa nos tópicos produto, preço, frete, prazo, pagamento, validade e dúvidas em aberto, sem inventar nada que não esteja no texto. A última parte é essencial: IA pode completar lacuna com suposição plausível, e em negociação suposição vira prejuízo. O que não estiver na conversa deve aparecer como não informado."
+        ],
+        "list": [
+          "Produto, modelo e quantidade exatos",
+          "Preço unitário, total e frete separados",
+          "Prazo de entrega e condição de pagamento",
+          "Validade da proposta e o que ficou em aberto"
+        ]
+      },
+      {
+        "h": "Compare propostas pelo custo total, não pelo preço da vitrine",
+        "p": [
+          "Com dois ou três resumos no mesmo formato, peça uma tabela comparativa e confira cada número na conversa original antes de decidir. O fornecedor mais barato no unitário pode ser o mais caro no total, quando entram frete, quantidade mínima e prazo que obriga compra emergencial depois.",
+          "Olhe também o que a tabela não mostra: confiabilidade de entrega, facilidade de troca e histórico de cumprimento. IA organiza número; quem conhece o fornecedor é você. A decisão final continua humana, mas agora apoiada em comparação escrita, não em lembrança de conversa rolada na pressa."
+        ]
+      },
+      {
+        "h": "Use o resumo para negociar melhor",
+        "p": [
+          "Resumo organizado também melhora a próxima mensagem. Com os pontos em aberto listados, você pergunta exatamente o que falta: o frete está incluso, o prazo conta dias úteis, a condição vale para a próxima compra também. Pergunta precisa recebe resposta precisa e evita o mal-entendido que só aparece na entrega.",
+          "Depois de fechar, guarde o resumo junto do pedido, com a data. Se algo vier diferente do combinado, você tem o registro do que foi acertado sem precisar caçar na conversa inteira. Esse arquivo simples, repetido a cada compra, vira o histórico de negociação da loja — útil para renegociar e para treinar quem ajuda no atendimento."
+        ]
+      },
+      {
+        "h": "Um hábito pequeno, toda semana",
+        "p": [
+          "Resumir conversa com fornecedor leva poucos minutos e paga o tempo na primeira decisão melhor. O mesmo molde serve para orçamento de serviço, proposta de aluguel de equipamento e qualquer negociação longa por mensagem: tópicos fixos, número conferido na fonte e dúvida em aberto nomeada.",
+          "Esse é o espírito de usar IA no trabalho do pequeno comércio: não substituir o dono, e sim tirar da cabeça dele a tarefa de organizar informação. Quem quer mais modelos prontos para a rotina — atendimento, conteúdo, organização — encontra no e-book IA no Trabalho uma coleção de prompts para copiar, adaptar e usar no dia a dia da loja."
+        ]
+      }
+    ],
+    "cta": {
+      "text": "Quer mais modelos prontos para a rotina do comércio? O e-book IA no Trabalho traz 30 prompts para copiar e adaptar, por R$ 27.",
+      "label": "Conhecer o e-book",
+      "href": "/ia-no-trabalho"
+    }
   }
 ]
