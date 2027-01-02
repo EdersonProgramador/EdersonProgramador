@@ -1150,5 +1150,191 @@
       "label": "Conhecer o e-book",
       "href": "/ia-no-trabalho"
     }
+  },
+  {
+    "accent": "#0891b2",
+    "accent2": "#2563eb",
+    "category": "Livro",
+    "cta": {
+      "href": "https://www.amazon.com.br/dp/B0HWF4NMJJ",
+      "label": "Ver o livro na Amazon",
+      "text": "Quer o passo a passo completo dessa rotina? IA no Balcão, de Ederson Samuel de Sousa Almeida, está na Amazon por R$ 29,90."
+    },
+    "date": "2027-01-02",
+    "description": "O tempo do pequeno comércio não some nas grandes tarefas, e sim nas interrupções repetidas. Veja onde ele se perde antes da IA e o que muda quando a rotina ganha ajuda organizada.",
+    "intro": [
+      "Pergunte a qualquer dono de pequeno comércio onde o dia foi parar e a resposta raramente aponta para uma grande tarefa. O tempo se perde em pedaços: responder a mesma pergunta sobre horário, procurar foto de produto na galeria, reescrever preço, lembrar o que foi combinado com o fornecedor e parar o atendimento presencial para digitar no celular.",
+      "É esse vazamento silencioso que o livro IA no Balcão coloca no centro. Inteligência artificial, para o pequeno comércio, não começa com robô futurista nem com promessa de venda automática. Começa quando as tarefas repetidas param de interromper quem vende, atende e decide. Neste artigo, o antes e o depois dessa rotina, sem exagero."
+    ],
+    "readingMinutes": 5,
+    "sections": [
+      {
+        "h": "Antes: o dono vira a central de tudo",
+        "p": [
+          "No balcão sem organização digital, cada canal cobra um pedaço de atenção. O cliente do WhatsApp pergunta preço, o do Instagram pede endereço, o que achou a loja no Google quer saber se abre no sábado. Como as respostas não estão escritas em lugar nenhum, cada uma nasce do zero, digitada na pressa, muitas vezes com informação diferente da que foi dada ontem.",
+          "O problema não é falta de esforço. É que a memória do dono virou o sistema da loja: preço, prazo, forma de pagamento e regra de troca moram na cabeça de uma pessoa só. Quando ela está ocupada, doente ou atendendo alguém no balcão, a loja inteira desacelera junto."
+        ]
+      },
+      {
+        "h": "Onde o tempo realmente se perde",
+        "list": [
+          "Pergunta repetida respondida do zero, várias vezes ao dia",
+          "Foto, preço e prazo espalhados em conversas e aparelhos",
+          "Post e legenda começando sempre de uma tela em branco",
+          "Acordo fechado sem resumo, relido na pressa depois"
+        ],
+        "p": [
+          "Vale mapear uma semana comum antes de comprar qualquer ferramenta. Anote, nem que seja no papel, quantas vezes você parou para responder pergunta repetida, procurar informação que já tinha ou refazer texto que já tinha escrito. Na maioria dos comércios pequenos, o vazamento está em quatro lugares bem concretos.",
+          "O primeiro é a pergunta repetida sem resposta pronta. O segundo é a informação espalhada: foto num aparelho, preço numa conversa, horário em outro lugar. O terceiro é o retrabalho de conteúdo, quando cada post começa de uma tela em branco. O quarto é a decisão sem registro, que obriga reler conversa inteira para lembrar um número."
+        ]
+      },
+      {
+        "h": "Depois: a IA entra como ajudante de rotina",
+        "p": [
+          "Com a base organizada, a IA passa a fazer o trabalho de rascunho e organização. Ela ajuda a transformar as respostas mais comuns em textos prontos e revisados, resumir conversa longa em tópicos conferíveis, montar a primeira versão de uma legenda a partir de uma foto e listar o que falta decidir numa negociação.",
+          "Repare no limite: a IA prepara, o dono aprova. Preço, prazo e promessa continuam sendo decisão de quem conhece o estoque e o caixa. O ganho não é a máquina vender sozinha, e sim o dono deixar de gastar energia com digitação repetida para gastar com atendimento, compra bem feita e relação com o cliente."
+        ]
+      },
+      {
+        "h": "O que muda na prática, semana a semana",
+        "p": [
+          "Na primeira semana, a mudança visível é simples: respostas rápidas salvas, catálogo com foto e preço conferidos e perfil no Google com horário certo. Só isso já corta boa parte das interrupções, porque o cliente encontra sozinho o que antes precisava perguntar.",
+          "Nas semanas seguintes, entra o hábito: resumir a negociação antes de decidir, guardar o resumo do pedido, reaproveitar o tema de um post em outro formato e revisar uma vez por semana o que está desatualizado. Nada disso exige equipe nova. Exige uma rotina curta e repetida, que é exatamente o que um comércio pequeno consegue sustentar."
+        ]
+      },
+      {
+        "h": "Comece pelo vazamento maior, não pela ferramenta da moda",
+        "p": [
+          "A ordem importa. Quem compra ferramenta antes de organizar a base só automatiza a bagunça: resposta rápida com preço errado continua errada, só que mais rápida. Por isso o caminho sensato é mapear onde o tempo se perde, organizar a informação uma vez e só então colocar a IA para ajudar a manter aquilo vivo.",
+          "Essa é a tese do IA no Balcão, o livro de Ederson Samuel de Sousa Almeida para o pequeno comércio: tecnologia boa é a que devolve tempo para o balcão, sem promessa milagrosa e sem tirar do dono o comando da loja. Quem quer o passo a passo completo encontra o livro na Amazon, em edição digital."
+        ]
+      }
+    ],
+    "slug": "balcao-antes-e-depois-da-ia-onde-o-tempo-se-perde",
+    "title": "O balcão antes e depois da IA: onde o tempo realmente se perde"
+  },
+  {
+    "accent": "#2563eb",
+    "accent2": "#0891b2",
+    "category": "Google para comércios",
+    "cta": {
+      "href": "/links",
+      "label": "Ver os produtos",
+      "text": "Quer o perfil, o catálogo e a página de link arrumados de uma vez? Conheça o Sprint de implantação e os produtos prontos da agência."
+    },
+    "date": "2027-01-02",
+    "description": "Cliente que chega e encontra a porta fechada não volta para conferir. Veja como manter o horário do Perfil da Empresa no Google certo, inclusive em feriado e horário especial.",
+    "intro": [
+      "Poucas coisas frustram tanto quanto sair de casa, chegar ao comércio e encontrar a porta fechada — ainda mais quando o Google dizia que estava aberto. O cliente não pensa que o perfil estava desatualizado. Ele pensa que a loja não é confiável, e na próxima vez escolhe o concorrente sem nem comparar preço.",
+      "Horário de funcionamento parece detalhe administrativo, mas é um dos dados mais consultados do Perfil da Empresa no Google. Manter esse campo certo leva minutos e evita a visita perdida, a avaliação negativa e a mensagem irritada. Neste artigo, como cuidar disso sem virar escravo do painel."
+    ],
+    "readingMinutes": 5,
+    "sections": [
+      {
+        "h": "Por que o horário errado custa mais do que parece",
+        "p": [
+          "Quem pesquisa um comércio no Google geralmente está perto de comprar: quer saber se está aberto, onde fica e como chegar. Se o horário exibido não bate com a realidade, a venda se perde no momento de maior intenção — e não aparece em relatório nenhum. O dono nunca fica sabendo quantos clientes desistiram na porta.",
+          "Há ainda o efeito contrário, igualmente silencioso: a loja abre mais cedo ou fecha mais tarde, mas o perfil mostra horário menor. Nesse caso o cliente nem sai de casa, porque o Google disse que já fechou. Nos dois sentidos, horário errado é vitrine apagada em horário de movimento."
+        ]
+      },
+      {
+        "h": "Confira o horário comum, dia a dia",
+        "list": [
+          "Horário de segunda a sexta conferido com a prática real",
+          "Sábado e domingo revisados, sem copiar o dia útil",
+          "Intervalo de almoço cadastrado como pausa, se houver",
+          "Dia fechado marcado como fechado, nunca em branco"
+        ],
+        "p": [
+          "O primeiro passo é abrir o Perfil da Empresa e conferir o horário de cada dia da semana, um por um, comparando com o funcionamento real da loja. Preste atenção especial no sábado e no domingo, que costumam mudar com o tempo e ficar esquecidos no cadastro antigo, e no horário de almoço, se a loja fecha no meio do dia.",
+          "Se a loja funciona em dois turnos, cadastre os dois períodos no mesmo dia em vez de um bloco único que inclui o intervalo fechado. E se algum dia a loja não abre, marque como fechado em vez de deixar o campo vazio ou repetir o horário dos outros dias. Informação precisa é o que o cliente usa para decidir."
+        ]
+      },
+      {
+        "h": "Use o horário especial para feriado e data diferente",
+        "p": [
+          "Feriado, véspera de festa, inventário, reforma e dia de evento são os momentos em que o cliente mais consulta o Google — e em que o horário comum mais engana. Para esses dias existe o horário especial, que vale só para aquela data e não altera a rotina da semana.",
+          "O hábito que funciona é cadastrar o horário especial com antecedência, assim que a decisão de abrir ou fechar for tomada, e não na véspera à noite. Vale também repetir a informação num post do perfil e no status do WhatsApp, porque nem todo cliente lê o campo de horário antes de sair de casa."
+        ]
+      },
+      {
+        "h": "Alinhe Google, WhatsApp e a porta da loja",
+        "p": [
+          "Horário certo num canal e errado em outro gera a mesma frustração. Depois de ajustar o Google, confira a mensagem de saudação e o perfil do WhatsApp Business, a página de link e qualquer placa ou adesivo na porta. O cliente compara as fontes sem perceber; quando elas divergem, ele acredita na pior.",
+          "Essa conferência cruzada leva poucos minutos e pode entrar na revisão mensal da loja, junto com preço do catálogo e foto da fachada. O objetivo é um só: qualquer caminho que o cliente use para chegar à loja conta a mesma história."
+        ]
+      },
+      {
+        "h": "Crie o lembrete que impede o esquecimento",
+        "p": [
+          "Quase ninguém erra o horário por descuido com o cliente; erra porque a rotina engole a tarefa. A solução é transformar a conferência em lembrete fixo: uma vez por mês, revisar horário comum; a cada feriado próximo, cadastrar o especial; sempre que o funcionamento mudar, atualizar no mesmo dia.",
+          "Quem prefere não cuidar disso sozinho pode delegar a fundação e a manutenção da presença digital. No Sprint de implantação, o perfil no Google entra arrumado junto com WhatsApp Business com catálogo e página de link, e no pacote mensal a revisão vira rotina acompanhada. O importante é que o cliente nunca mais encontre a porta fechada com o Google dizendo o contrário."
+        ]
+      }
+    ],
+    "slug": "horario-de-funcionamento-errado-no-google-afasta-cliente",
+    "title": "Horário de funcionamento errado afasta cliente: como manter o perfil atualizado"
+  },
+  {
+    "accent": "#f59e0b",
+    "accent2": "#dc2626",
+    "category": "Implantação",
+    "cta": {
+      "href": "/links",
+      "label": "Conhecer o Sprint",
+      "text": "Quer essa arrumação feita na ordem certa, sem você parar a loja? O Sprint de implantação custa R$ 497 no Pix, sem mensalidade obrigatória."
+    },
+    "date": "2027-01-02",
+    "description": "Arrumar a presença digital fora de ordem gera retrabalho. Veja a sequência prática entre perfil no Google, catálogo no WhatsApp e página de link para o pequeno comércio.",
+    "intro": [
+      "Quando um pequeno comércio decide se organizar no digital, a tentação é começar pelo que aparece mais: a página de link bonita, o post caprichado, a foto nova. O problema é que aparência sem base vira retrabalho. Link que aponta para catálogo vazio e perfil com horário errado só espalham a bagunça com visual melhor.",
+      "Existe uma ordem que evita esse vai e volta: primeiro a informação oficial da loja, depois a vitrine de produtos e por último o endereço que junta tudo. Neste artigo, a sequência prática usada numa implantação bem feita, e o porquê de cada etapa vir antes da seguinte."
+    ],
+    "readingMinutes": 5,
+    "sections": [
+      {
+        "h": "Primeiro o perfil no Google: a ficha oficial da loja",
+        "p": [
+          "O Perfil da Empresa no Google é onde o cliente confere se a loja existe, onde fica, quando abre e o que outras pessoas acharam dela. Por isso ele vem primeiro: nome, categoria, endereço, horário, telefone e fotos precisam estar certos antes de qualquer divulgação apontar para a loja.",
+          "Arrumar o perfil primeiro também obriga a decidir a informação oficial uma única vez. O horário que vale, o número que atende e o nome que aparece são definidos aqui e depois copiados para os outros canais, em vez de cada canal inventar a sua versão."
+        ]
+      },
+      {
+        "h": "Depois o catálogo no WhatsApp: a vitrine que atende",
+        "list": [
+          "Produtos principais com foto real e nome que o cliente entende",
+          "Preço conferido no dia do cadastro, sem valor antigo esquecido",
+          "Descrição curta com tamanho, variação ou condição importante",
+          "Respostas rápidas para as perguntas que se repetem todo dia"
+        ],
+        "p": [
+          "Com a ficha oficial pronta, o passo seguinte é o WhatsApp Business com catálogo. É nele que a conversa vira pedido: foto do produto, nome claro, preço conferido e descrição curta que responde a dúvida mais comum antes de ela ser feita.",
+          "O catálogo vem antes da página de link por um motivo simples: ele é o destino principal dos botões. Não adianta divulgar um endereço único se, ao clicar para conversar, o cliente encontra conversa vazia, sem produto para ver e sem preço para comparar. Vitrine primeiro, placa depois."
+        ]
+      },
+      {
+        "h": "Por último a página de link: um endereço para tudo",
+        "p": [
+          "A página de link fecha a sequência porque ela só organiza o que já existe. Nela entram os botões que importam: conversar no WhatsApp, ver o catálogo, abrir a rota no Google, conhecer o produto ou serviço principal e, quando fizer sentido, a rede social da loja.",
+          "Com perfil e catálogo prontos, montar a página leva pouco tempo e o resultado nasce consistente: cada botão leva a um lugar que funciona. É esse endereço único que vai para a bio do Instagram, para a assinatura da mensagem e para o adesivo no balcão, sem precisar trocar a cada campanha."
+        ]
+      },
+      {
+        "h": "Os posts entram depois da casa arrumada",
+        "p": [
+          "Conteúdo vem em seguida, não antes. Post bom chamando para perfil desatualizado desperdiça o alcance que custou esforço para conquistar. Com a base pronta, cada post passa a ter destino claro: quem se interessou clica, encontra catálogo com preço e conversa com a loja em poucos toques.",
+          "Isso não significa esperar a perfeição para divulgar. Significa cumprir a ordem mínima: informação oficial certa, vitrine montada, endereço único funcionando. A partir daí, post, avaliação pedida com educação e revisão mensal mantêm a casa em ordem sem recomeçar do zero a cada mês."
+        ]
+      },
+      {
+        "h": "Como essa ordem vira implantação em 72 horas",
+        "p": [
+          "É exatamente essa sequência que o Sprint de implantação executa para o pequeno comércio: perfil no Google arrumado, WhatsApp Business com catálogo, página de link e os primeiros posts, numa implantação única com prazo de até 72 horas após o envio dos acessos e das fotos.",
+          "Quem já tem parte da casa pronta não precisa refazer tudo: basta conferir em que etapa está e completar o que falta, na ordem. O erro caro não é começar pequeno, é divulgar antes de arrumar. Casa digital em ordem transforma visita em conversa — e conversa bem atendida é o começo de qualquer venda."
+        ]
+      }
+    ],
+    "slug": "pagina-de-link-catalogo-e-perfil-ordem-certa-de-arrumar",
+    "title": "Página de link, catálogo e perfil: a ordem certa de arrumar a casa digital"
   }
 ]
